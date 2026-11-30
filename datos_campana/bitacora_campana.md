@@ -36,8 +36,27 @@ Registro de intentos fallidos, intervenciones físicas y cambios de código de a
 ### Observaciones pendientes
 
 - `main_control_rec.py` abre los servidores con `cmd /c start powershell -NoExit`; los `.kill()` del final no los cierran y quedan corriendo entre corridas. Mientras no se corrija, el operador cierra todas las ventanas de servidores antes de cada corrida.
-- Esos servidores se ejecutan desde `C:/Users/PC2/OneDrive/Documents/Códigos Sistema de Control/` (repositorio original), no desde el worktree de la campaña; el `commit` del meta no los cubre.
+- Los servidores se lanzan desde `C:/Users/PC2/OneDrive/Documents/Códigos Sistema de Control/`. En el PC esa carpeta tiene en uso la rama `campana-identificacion-p5` (el autor ejecuta y sincroniza la campaña desde ahí), así que los servidores son los de la rama y el `commit` del meta los cubre. Corrige una observación anterior de esta bitácora, que suponía otra carpeta.
 
 ### Decisión del autor sobre reintentos `[AUTOR, 2026-11-30]`
 
 Los intentos fallidos de la piloto P **no consumen N** (§7 de P5, N = 1 por corrida planificada). Motivos: P y PS son piloto y no entran al E-set (encabezado de P5); en la metodología los reintentos se cuentan por corridas INV, que son corridas del E-set que violan V1–V4; y ninguno de los dos intentos alcanzó a producir σ_T4, por lo que repetir no permite elegir un resultado. Es una interpretación del texto congelado: N y su alcance no cambian, y no se emite una nueva versión de P5. Los intentos quedan reportados en esta bitácora.
+
+### P réplica 1, intento 3 (10:21, P5 v1.5, commit `a0e9c14`): incompleta, detenida por el vigilante
+
+- Archivos: `P5v1.5_P_r1_run_18_Test_taken_at_2026-11-30_10-21-27_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_P_r1.txt`.
+- Inicio del tramo en t = 628.7 s (reposo de 629 s). Los mensajes de caudal dejaron de llegar a las 11:08:44; a los 21 s el vigilante detuvo la corrida en t = 2858.7 s (t_corrida = 2227.8 de 2500 s) y ejecutó la rutina de apagado. Tercera caída del servidor de caudal en el día.
+- Hasta el corte: comando idéntico a `comando_P.csv` salvo el escalón declarado en t = 0; máscara sin discrepancias (856 muestras fuera de ± 3 s de una transición); caudal medido − comando tras 900 s: +3.9 ± 15.7 L/h; T1–T4 máx. 34.3 °C; T inlet media 20.23 °C.
+
+### P réplica 2 (11:16, P5 v1.5, commit `6ebd930`): completa
+
+- Archivos: `P5v1.5_P_r2_run_18_Test_taken_at_2026-11-30_11-16-29_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_P_r2.txt`.
+- Inicio del tramo en t = 625.1 s; termina con «Fin de la corrida P: 2500 s». Comando idéntico salvo el escalón de t = 0; máscara sin discrepancias (982 muestras); caudal medido − comando tras 900 s: +3.3 ± 17.3 L/h; T1–T4 máx. 34.1 °C; T inlet media 20.06 °C.
+
+### σ_T4 y n_rep `[AUTOR, 2026-11-30: opción A]`
+
+- Cálculo: T4 de cada réplica interpolada linealmente a una grilla común de 1 s en t_corrida; σ_T4 = RMSE(T4_r1 − T4_r2)/√2.
+- Ventana disponible: 900–2228 s (**1328 s de los 1600 s** que define P5, §2.5), por el corte de la réplica 1.
+- **σ_T4 = 0.121 °C** (RMSE de la diferencia 0.172 °C; diferencia media +0.023 °C; máx. |diferencia| 0.57 °C). Con grilla de 2.2 s: igual a tres decimales.
+- Cota: para que σ_T4 sobre los 1600 s superara 0.25 °C, los 272 s faltantes tendrían que tener una diferencia RMS de 0.77 °C, mayor que la máxima diferencia puntual observada en la ventana.
+- **Desviación aceptada por el autor:** σ_T4 sobre 1328 s en lugar de 1600 s. **n_rep = 3** por máscara, registrado antes de la primera corrida de identificación.
