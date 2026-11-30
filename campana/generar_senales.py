@@ -2,7 +2,7 @@
 """Genera los comandos de caudal y las máscaras de potencia de la campaña (P5 v1.5).
 
 Salidas en campana/senales/:
-  comando_{IS,IP,K,NL,P}.csv ....... t [s], sp [L/h], cada 1 s
+  comando_{IS,IP,K,NL,P,V}.csv ..... t [s], sp [L/h], cada 1 s
   mascara_{A,B,C,PS,K,NL,P}.csv .... t, p1, p2, p3, p4 (formato de fast_cloud_data)
   manifiesto.json .................. semillas, parámetros, verificaciones y hashes
 
@@ -41,6 +41,9 @@ DATOS_PS = Path(__file__).parent.parent / "datos_campana" / "crudos" / (
     "P5v1.4_PS_r1_run_18_Test_taken_at_2026-11-27_10-22-01_part_1.csv")
 INICIO_P = 1000            # s de la PS réplica 1, tras el transitorio del PI
 DURACION_P = 2500          # s
+DATOS_PS2 = Path(__file__).parent.parent / "datos_campana" / "crudos" / (
+    "P5v1.5_PS_r2_run_18_Test_taken_at_2026-11-30_12-59-44_part_1.csv")
+INICIO_V = 1000            # s de la PS réplica 2 (P5 §2.1: tramo t = 1000–7000 s)
 
 
 def senal_suave(rng):
@@ -142,20 +145,29 @@ def corrida_nl(rng):
     return sp, filas, orden
 
 
-def corrida_p(filas_ps):
-    """Piloto P: tramo [INICIO_P, INICIO_P + DURACION_P) de la PS réplica 1.
+def comando_desde_ps(ruta, inicio, duracion):
+    """Comando que el PI envió en cada muestra de una PS (columna sp F1), en [inicio, inicio + duracion].
 
-    El comando es el que el PI envió en cada muestra (columna sp F1), retenido hasta la muestra
-    siguiente y llevado a 1 s; la máscara es la de PS en el mismo intervalo, desplazada a t = 0.
+    Cada valor se retiene hasta la muestra siguiente y se lleva a una grilla de 1 s desplazada a t = 0.
     """
-    with DATOS_PS.open(encoding="utf-8") as f:
+    with ruta.open(encoding="utf-8") as f:
         muestras = [(float(r["t_corrida (s)"]), float(r["sp F1"]))
                     for r in csv.DictReader(f) if r["fase"] == "ensayo"]
     tiempos = [t for t, _ in muestras]
     sp = []
-    for t in range(INICIO_P, INICIO_P + DURACION_P + 1):
+    for t in range(inicio, inicio + duracion + 1):
         i = bisect.bisect_right(tiempos, t) - 1
         sp.append(round(muestras[i][1], 1))
+    return sp
+
+
+def corrida_p(filas_ps):
+    """Piloto P: tramo [INICIO_P, INICIO_P + DURACION_P) de la PS réplica 1.
+
+    El comando sale de comando_desde_ps; la máscara es la de PS en el mismo intervalo,
+    desplazada a t = 0.
+    """
+    sp = comando_desde_ps(DATOS_PS, INICIO_P, DURACION_P)
     fin = INICIO_P + DURACION_P
     estado = next(f[1:] for f in reversed(filas_ps) if f[0] <= INICIO_P)
     filas = [[0.0] + estado]
@@ -260,6 +272,20 @@ def main():
         "comando_P.csv", ["t", "sp"], [[t, v] for t, v in enumerate(sp)])
     manifiesto["archivos"]["mascara_P.csv"] = escribir(
         "mascara_P.csv", ["t", "p1", "p2", "p3", "p4"], filas)
+
+    # Validación (VB, VC): tramo t = 1000–7000 s de la PS réplica 2 (P5 v1.5, §2.1)
+    sp = comando_desde_ps(DATOS_PS2, INICIO_V, DURACION)
+    assert COMANDO_MIN <= min(sp) and max(sp) <= COMANDO_MAX
+    pasos = [abs(b - a) for a, b in zip(sp, sp[1:])]
+    manifiesto["verificaciones"]["V"] = {
+        "origen": DATOS_PS2.name, "sha256_origen": hashlib.sha256(DATOS_PS2.read_bytes()).hexdigest(),
+        "tramo_s": [INICIO_V, INICIO_V + DURACION], "comando_min_L_h": min(sp),
+        "comando_max_L_h": max(sp), "comando_medio_L_h": round(sum(sp) / len(sp), 1),
+        "paso_max_L_h_por_s": round(max(pasos), 1),
+        "fraccion_en_200_pct": round(100 * sum(v <= 200.5 for v in sp) / len(sp), 1),
+        "fraccion_en_400_pct": round(100 * sum(v >= 399.5 for v in sp) / len(sp), 1)}
+    manifiesto["archivos"]["comando_V.csv"] = escribir(
+        "comando_V.csv", ["t", "sp"], [[t, v] for t, v in enumerate(sp)])
 
     ruta = SALIDA / "manifiesto.json"
     ruta.write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2), encoding="utf-8")

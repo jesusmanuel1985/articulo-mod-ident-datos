@@ -20,7 +20,8 @@
     "comando_NL.csv": "96bee0e8e1287248dbced038056dd57f4b7e8f40a2912125c96fd7496235426a",
     "mascara_NL.csv": "ac8fc41a9c5427075faea36242258dfd2b13edd42e70535a52d9d76163b235a5",
     "comando_P.csv": "cb5478c883c9cc974a62be5de4e894802f7189c3b53577cafd04f55d06731911",
-    "mascara_P.csv": "87a28d0a877507324e51de455aadd779c3b054e0f1026b0971d525b808996e10"
+    "mascara_P.csv": "87a28d0a877507324e51de455aadd779c3b054e0f1026b0971d525b808996e10",
+    "comando_V.csv": "f7deff90d907ce6abac885682b0baa2c51df40062be27b55e6f7bf631e455128"
   },
   "verificaciones": {
     "C2_IS": {
@@ -144,6 +145,20 @@
       "comando_max_L_h": 292.3,
       "comando_medio_L_h": 229.3,
       "transiciones_mascara": 17
+    },
+    "V": {
+      "origen": "P5v1.5_PS_r2_run_18_Test_taken_at_2026-11-30_12-59-44_part_1.csv",
+      "sha256_origen": "3faf0a0ca6be1c57f6763e386f31c7cc16dcc0d9dbe2422f455345ab195116bb",
+      "tramo_s": [
+        1000,
+        7000
+      ],
+      "comando_min_L_h": 200.0,
+      "comando_max_L_h": 400.0,
+      "comando_medio_L_h": 324.1,
+      "paso_max_L_h_por_s": 4.1,
+      "fraccion_en_200_pct": 3.0,
+      "fraccion_en_400_pct": 3.8
     }
   }
 }

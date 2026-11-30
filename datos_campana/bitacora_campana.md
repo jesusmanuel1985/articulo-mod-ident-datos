@@ -60,3 +60,16 @@ Los intentos fallidos de la piloto P **no consumen N** (§7 de P5, N = 1 por cor
 - **σ_T4 = 0.121 °C** (RMSE de la diferencia 0.172 °C; diferencia media +0.023 °C; máx. |diferencia| 0.57 °C). Con grilla de 2.2 s: igual a tres decimales.
 - Cota: para que σ_T4 sobre los 1600 s superara 0.25 °C, los 272 s faltantes tendrían que tener una diferencia RMS de 0.77 °C, mayor que la máxima diferencia puntual observada en la ventana.
 - **Desviación aceptada por el autor:** σ_T4 sobre 1328 s en lugar de 1600 s. **n_rep = 3** por máscara, registrado antes de la primera corrida de identificación.
+
+### PS réplica 2 (12:59, P5 v1.5, commit `9eba2d8`): completa, apta para validación
+
+- Archivos: `P5v1.5_PS_r2_run_18_Test_taken_at_2026-11-30_12-59-44_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_PS_r2.txt` y logs de los servidores en `logs_servidores_PS_r2/`. Primera corrida con los servidores sin ventana.
+- Inicio del tramo en t = 570.3 s. Consigna 25.52 °C (T inlet 20.02 °C + 5.5 °C). Termina con «Fin de la corrida PS: 7000 s». Muestreo de 2.21 s (mediana), sin huecos > 5 s; máscara sin discrepancias (3026 muestras fuera de ± 3 s de una transición); 1.90 resistencias encendidas en promedio.
+- Comando del PI en t = 1000–7000 s: 200–400 L/h, media 324 L/h; 3.0 % del tiempo en 200 L/h y 3.8 % en 400 L/h; variación máxima entre muestras 1.8 L/h·s. Por octavos del rango (200–400 L/h): 6, 3, 10, 13, 11, 19, 22 y 16 %. Caudal medido − comando tras 900 s: −1.7 ± 23.5 L/h.
+- T4: media 25.29 °C, error RMS respecto de la consigna 3.39 °C; T1–T4 máx. 32.7 °C. T inlet 19.4–20.3 °C, T amb media 23.9 °C. El seguimiento de la consigna no se evalúa: la validación solo usa el comando.
+- **Apta para validación** (a diferencia de la réplica 1): el comando recorre todo el rango de H0 y casi no satura. `comando_V.csv` generado con `campana/generar_senales.py` (sp F1 retenido entre muestras y llevado a 1 s; 6001 valores, media 324.1 L/h), con el hash del CSV de origen en `manifiesto.json`. Los demás archivos de señales no cambiaron (hashes iguales). Copiado a `senales_p5/` de la rama de campaña. El primer valor (361.8 L/h) produce un escalón desde los 300 L/h del reposo en t = 0, como en P.
+- `server_reg_valve_1.log` tiene un `TypeError` (`len() of unsized object`). Ocurre en la rutina de apagado: `main_control_rec.py` publica un 0 escalar en el canal de la válvula y el servidor espera una lista. El servidor termina un instante antes de que `detener_servidores()` lo cierre. Es el mismo comportamiento de antes, que no se veía porque quedaba en una ventana. No afecta los datos. Los otros dos logs están vacíos: el servidor de caudal no tuvo caídas.
+
+### Cambio de etiqueta de versión
+
+- `campana_p5.py`: `VERSION_P5 = "v1.6"`. Desde NL, los nombres de archivo y el meta llevan la versión congelada vigente. La v1.6 solo cambia el análisis de NL (§5.5); las señales y el código de adquisición no cambian.

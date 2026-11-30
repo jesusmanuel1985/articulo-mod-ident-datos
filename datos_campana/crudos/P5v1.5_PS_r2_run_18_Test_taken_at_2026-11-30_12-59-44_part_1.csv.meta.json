@@ -1,0 +1,10 @@
+{
+  "version_P5": "v1.5",
+  "corrida": "PS",
+  "replica": "2",
+  "commit": "9eba2d80013fefb6ea52df34c2b75aaccfc415ee",
+  "senales": [
+    "mascara_PS.csv"
+  ],
+  "duracion_s": 7000
+}
