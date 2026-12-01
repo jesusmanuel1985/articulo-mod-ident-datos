@@ -141,3 +141,29 @@ Es una interpretación del texto congelado: el criterio de K (8 comparaciones de
 - **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.1 %). Se pueden correr corridas del E-set hoy.
 - Con R4 sola, el canal de R4 es más ruidoso de lo habitual: DE 0.24 A, 8.69–9.64 A (326–369 cuentas), y la subida no es tan suave como la del filtro RC. En la prueba de diagnóstico de las 08:50 la DE fue 0.04 A, y con las 4 encendidas en esta misma K es 0.04 A. Ninguna lectura en 0 ni en fondo de escala. No afecta el criterio, pero el contacto del canal de R4 puede seguir siendo marginal: se revisa en los datos de NL.
 - `server_flow_measurement.log`: a las 09:40:31 (t_corrida ≈ 667 s, etapa final apagada) falló una lectura de caudal por Modbus (`ModbusIOException`). El servidor se reconectó y recuperó la lectura en 3 s, sin que actuara el vigilante: es la recuperación agregada en `9eba2d8`.
+
+### Pruebas de los cuatro canales de corriente (11:16–11:23)
+
+- `prueba_resistencia_corriente.py` con cada resistencia, antes de NL (`pruebas_resistencia_2026-12-01/R{1..4}_11-*`). Corriente encendida desde los 25 s: R1 9.40 A (DE 0.10), R2 8.97 A (DE 0.03), R3 9.45 A (DE 0.04), R4 9.15 A (DE 0.02). Ninguna lectura en 0 ni en fondo de escala.
+
+### NL réplica 1, intento 1 (11:25, P5 v1.6, commit `8279c4b`): **INV**, causa física (red eléctrica)
+
+- Archivos: `P5v1.6_NL_r1_run_18_Test_taken_at_2026-12-01_11-25-32_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_NL_r1_intento1.txt`, logs en `logs_servidores_NL_r1_intento1/`.
+- Inicio del tramo en t = 399.9 s, a las 11:32:12 (turno de las 11:30). T inlet al inicio 20.74 °C (≤ 23 °C).
+- A las ≈ 12:59:45 (t_corrida ≈ 5250 s, en la meseta encendida del bloque de 400 L/h) se conectó una herramienta eléctrica en la misma red con las 4 resistencias encendidas, y las protecciones de la red cortaron la alimentación del banco (relato del autor). En los últimos 20 s registrados las 4 corrientes bajan ≈ 2 %. El LOGO dejó de responder: `main_control_rec.py` se detuvo con «ERROR EN EL LAZO» (`ModbusIOException` al leer la válvula solenoide). La rutina de apagado no pudo escribir en el LOGO, que ya estaba sin alimentación; no hay línea «Client stopped by user».
+- Antes, el servidor de caudal tuvo 3 errores de lectura Modbus aislados (12:37:37, 12:37:49 y 12:59:49), recuperados en 3 s los dos primeros.
+- Hasta el corte: muestreo de 2.22 s (mediana), un hueco de 5.8 s; máscara sin discrepancias; T1–T4 máx. 40.1 °C. Canal de R4 estable en las dos mesetas encendidas (DE 0.02 y 0.06 A, sin lecturas en 0 ni en fondo de escala).
+- **INV por V4**: faltan las ventanas [5700, 6000) s del bloque de 400 L/h y las tres del bloque de 300 L/h. La corrida se descarta completa del E-set. No se calculan K ni el cociente con estos datos. Por decisión del autor, este intento **no consume N** (ver más abajo).
+- Observación previa al corte, sin efecto en la validez: con comando de 400 L/h, el caudal registrado (`Flow1`, que es el sensor `flow3`) promedia 379 L/h y el sensor `flow4` 410 L/h; con 200 L/h, 199 y 207 L/h. La misma diferencia aparece en la PS réplica 2 con comando ≥ 395 L/h (377 y 404 L/h). Los dos caudalímetros difieren ≈ 4 % a 200 L/h y ≈ 8 % a 400 L/h.
+
+### Decisión del autor sobre N `[AUTOR, 2026-12-01]`
+
+Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodología no admite modificar N tras una corrida INV, y la campaña tiene la K réplica 1 INV del 27-11).
+
+### Decisión del autor: la interrupción de NL no consume N `[AUTOR, 2026-12-01: opción A]`
+
+- El intento 1 de NL se interrumpió por la pérdida de alimentación del laboratorio, causada por una carga ajena al banco: una herramienta conectada al mismo circuito. Según el autor, el circuito queda al límite con las 4 resistencias encendidas (≈ 4.9 kW, ≈ 22–23 A a 220 V), y cualquier carga adicional activa las protecciones.
+- El autor decide que este intento **no consume N**. NL conserva su reintento (N = 1).
+- **Desviación declarada:** la metodología (sección P5, retorno INV) establece que toda corrida INV consume un intento de N, sin excepción por causa externa, y que N no puede modificarse tras una INV. La decisión se aparta de esa regla y se informa en el artículo junto con la corrida interrumpida.
+- Se consideró una alternativa (opción B): aplicar la excepción solo desde la v1.7, contando el intento de hoy. El autor eligió la opción A.
+- El riesgo afecta a todas las corridas del E-set, no solo a NL. Tiempo con 3 y con 4 resistencias encendidas por máscara: A 1418 y 246 s; B 1384 y 764 s; C 1311 y 120 s.

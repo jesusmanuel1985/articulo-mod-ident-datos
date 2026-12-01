@@ -19,6 +19,10 @@
     "mascara_K.csv": "0511e81006860bea096bfebd432205c6f8ef921e98e5441f231654002dea7bdd",
     "comando_NL.csv": "96bee0e8e1287248dbced038056dd57f4b7e8f40a2912125c96fd7496235426a",
     "mascara_NL.csv": "ac8fc41a9c5427075faea36242258dfd2b13edd42e70535a52d9d76163b235a5",
+    "comando_NL200.csv": "ad2db82cd88009c003b872951b57f9b5f7bb3b45a6a3f35a90869473f17dafbf",
+    "comando_NL400.csv": "c80bfcc6c3bc4898ea60c1c0f232041698d1119a3fa2507713280f088ca0b05c",
+    "comando_NL300.csv": "0e1ec94eb24923cc989dea0e5d82eba4372b789d3ee65ab76012bd1932ec6d95",
+    "mascara_NLparte.csv": "6dae6b4725f3b790fb7cbcf019205875910fdd036cdcdb037c640c4db7bb66eb",
     "comando_P.csv": "cb5478c883c9cc974a62be5de4e894802f7189c3b53577cafd04f55d06731911",
     "mascara_P.csv": "87a28d0a877507324e51de455aadd779c3b054e0f1026b0971d525b808996e10",
     "comando_V.csv": "f7deff90d907ce6abac885682b0baa2c51df40062be27b55e6f7bf631e455128"
@@ -134,6 +138,15 @@
       400,
       300
     ],
+    "partes_NL": {
+      "orden": [
+        "NL200",
+        "NL400",
+        "NL300"
+      ],
+      "duracion_s": 3600,
+      "identicas_a_los_bloques_de_NL": true
+    },
     "P": {
       "origen": "P5v1.4_PS_r1_run_18_Test_taken_at_2026-11-27_10-22-01_part_1.csv",
       "sha256_origen": "34e101a2b6eca12a89806a599a29db7c03be18cac16cc1dc2e38f555b4776489",

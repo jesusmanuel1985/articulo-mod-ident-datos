@@ -1,0 +1,5 @@
+[2026-12-01 12:37:37] ERROR en la lectura de caudal (1 seguidos): AttributeError("'ModbusIOException' object has no attribute 'registers'"); se reconecta
+[2026-12-01 12:37:40] lectura de caudal recuperada tras 1 errores
+[2026-12-01 12:37:49] ERROR en la lectura de caudal (1 seguidos): AttributeError("'ModbusIOException' object has no attribute 'registers'"); se reconecta
+[2026-12-01 12:37:52] lectura de caudal recuperada tras 1 errores
+[2026-12-01 12:59:49] ERROR en la lectura de caudal (1 seguidos): AttributeError("'ModbusIOException' object has no attribute 'registers'"); se reconecta

@@ -3,6 +3,8 @@
 
 Salidas en campana/senales/:
   comando_{IS,IP,K,NL,P,V}.csv ..... t [s], sp [L/h], cada 1 s
+  comando_NL{200,400,300}.csv ...... NL en tres corridas (P5 v1.7), cada 1 s
+  mascara_NLparte.csv .............. máscara de cada parte de NL (P5 v1.7)
   mascara_{A,B,C,PS,K,NL,P}.csv .... t, p1, p2, p3, p4 (formato de fast_cloud_data)
   manifiesto.json .................. semillas, parámetros, verificaciones y hashes
 
@@ -145,6 +147,28 @@ def corrida_nl(rng):
     return sp, filas, orden
 
 
+def partes_nl(sp_nl, filas_nl, orden):
+    """NL en tres corridas (P5 v1.7): cada bloque de 3600 s de la corrida NL, desplazado a t = 0.
+
+    Comprueba que comando y máscara de cada parte son idénticos al bloque de la corrida única.
+    """
+    duracion = 3 * MESETA_NL
+    mascara = [[0.0, 0, 0, 0, 0]]
+    for t, antes, despues in [(MESETA_NL, 0, 1), (2 * MESETA_NL, 1, 0)]:
+        mascara.append([t - DT_TRANSICION] + [antes] * 4)
+        mascara.append([float(t)] + [despues] * 4)
+    mascara.append([float(duracion), 0, 0, 0, 0])
+    comandos = {}
+    for k, caudal in enumerate(orden):
+        inicio = k * duracion
+        sp = [float(caudal)] * (duracion + 1)
+        assert sp[:-1] == sp_nl[inicio:inicio + duracion], f"comando de NL{caudal} distinto del bloque"
+        bloque = [[round(f[0] - inicio, 2)] + f[1:] for f in filas_nl if inicio < f[0] < inicio + duracion]
+        assert bloque == mascara[1:-1], f"máscara de NL{caudal} distinta del bloque"
+        comandos[caudal] = sp
+    return comandos, mascara
+
+
 def comando_desde_ps(ruta, inicio, duracion):
     """Comando que el PI envió en cada muestra de una PS (columna sp F1), en [inicio, inicio + duracion].
 
@@ -260,6 +284,17 @@ def main():
         "comando_NL.csv", ["t", "sp"], [[t, v] for t, v in enumerate(sp)])
     manifiesto["archivos"]["mascara_NL.csv"] = escribir(
         "mascara_NL.csv", ["t", "p1", "p2", "p3", "p4"], filas)
+
+    # P5 v1.7: NL en tres corridas, una por bloque, en el mismo orden sorteado
+    comandos, mascara_parte = partes_nl(sp, filas, orden)
+    manifiesto["verificaciones"]["partes_NL"] = {
+        "orden": [f"NL{c}" for c in orden], "duracion_s": 3 * MESETA_NL,
+        "identicas_a_los_bloques_de_NL": True}
+    for caudal, sp_parte in comandos.items():
+        manifiesto["archivos"][f"comando_NL{caudal}.csv"] = escribir(
+            f"comando_NL{caudal}.csv", ["t", "sp"], [[t, v] for t, v in enumerate(sp_parte)])
+    manifiesto["archivos"]["mascara_NLparte.csv"] = escribir(
+        "mascara_NLparte.csv", ["t", "p1", "p2", "p3", "p4"], mascara_parte)
 
     sp, filas = corrida_p(filas_ps)
     assert COMANDO_MIN <= min(sp) and max(sp) <= COMANDO_MAX
