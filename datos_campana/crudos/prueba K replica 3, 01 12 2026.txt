@@ -1,0 +1,11 @@
+> Esta es la prueba K, tercera réplica, del primero de diciembre del 2026.
+> Se encendió la resistencia uno.
+> El sensor de potencia indica: 221 voltios, 9.53 amperios, 1.6 kilovatios.
+> Se apagó la resistencia uno.
+> Se encendió la resistencia dos.
+> El sensor de potencia indica, de la resistencia dos: 217 voltios, 9.06 amperios, 1.6 kilovatios.
+> Se encendió la resistencia tres.
+> El sensor de potencia de esa resistencia indica, de la resistencia tres: 219 voltios, 9.45 amperios, 1.6 kilovatios.
+> Se encendió la resistencia cuatro.
+> Los valores de esta resistencia indican: 223 voltios, 9.04 amperios, 1.5 kilovatios.
+> Se acaban de encender todas las resistencias a la vez. Procedo con la lectura de todos los sensores de potencia. Para el sensor de potencia número uno indica la lectura: 215 voltios, 8.81 amperios, 1.3 kilovatios. Para el sensor de potencia número dos indica: 205 voltios, 8.3 amperios, 1.4 kilovatios. Repito: 205 voltios, 8.3 amperios, 1.4 kilovatios. Para el sensor tres: 207 voltios, 8.61 amperios, 1.3 kilovatios. Y para el sensor cuatro: 215 voltios, 8.46 amperios, 1.3 kilovatios.

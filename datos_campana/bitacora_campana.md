@@ -73,3 +73,71 @@ Los intentos fallidos de la piloto P **no consumen N** (§7 de P5, N = 1 por cor
 ### Cambio de etiqueta de versión
 
 - `campana_p5.py`: `VERSION_P5 = "v1.6"`. Desde NL, los nombres de archivo y el meta llevan la versión congelada vigente. La v1.6 solo cambia el análisis de NL (§5.5); las señales y el código de adquisición no cambian.
+
+## 2026-12-01
+
+### K réplica 3 (07:50, P5 v1.6, commit `94b9deb`): no cumple, causa física en el canal de R4
+
+- Archivos: `P5v1.6_K_r3_run_18_Test_taken_at_2026-12-01_07-50-59_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r3.txt`, lecturas de los medidores DIN en `prueba K replica 3, 01 12 2026.txt`, logs en `logs_servidores_K_r3/`.
+- Inicio del tramo en t = 452.3 s; termina con «Fin de la corrida K: 690 s». Caudal medio 301.8 L/h; T inlet 20.46 °C; T amb 21.83 °C.
+- Corriente del transmisor (media desde los 25 s de la etapa, calibración del 27-11) frente al medidor DIN:
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.59 / 9.53 | 9.02 / 9.06 | 9.40 / 9.45 | 11.51 / 9.04 |
+| Sola: diferencia | +0.7 % | −0.4 % | −0.5 % | +27.3 % |
+| Las 4: transmisor / DIN (A) | 8.88 / 8.81 | 8.35 / 8.30 | 8.68 / 8.61 | 9.37 / 8.46 |
+| Las 4: diferencia | +0.8 % | +0.6 % | +0.8 % | +10.7 % |
+
+- **Criterio no cumplido** (2 de 8 comparaciones fuera del 5 %, ambas de R4). R1–R3 dentro del 0.8 %.
+- La lectura de R4 no tiene un error de escala: con R4 encendida, el canal (AI2) salta entre 1 y 1000 cuentas de una muestra a otra (DE ≈ 10 A). Con R4 apagada lee 2–4 cuentas, estable. El medidor DIN indica 9.04 A, así que R4 calienta en forma normal y la falla es de la medición. Es la misma falla de la P réplica 1, intento 1 (2026-11-30).
+- En la PS réplica 2 (2026-11-30, hasta ≈ 15:30) el canal estaba bien: 1383 muestras con R4 encendida, mediana 333 cuentas (p5–p95: 322–344), ninguna en 0 ni en fondo de escala. La intervención del 30-11 no fue permanente; la causa probable sigue siendo un contacto intermitente en el canal de R4.
+
+### Intervención en el canal de corriente de R4 y prueba de diagnóstico (antes de las 08:50)
+
+- El autor ajustó las conexiones del sensor de corriente 4.
+- `prueba_resistencia_corriente.py 4` a las 08:50 (`pruebas_resistencia_2026-12-01/R4_08-50-52`): encendida, desde los 25 s, media 9.13 A, DE 0.042 A (9.00–9.19), 0 lecturas en 0 o fondo de escala de 337. Curva de subida y bajada suave, la del filtro RC.
+
+### K réplica 4 (08:55, P5 v1.6, commit `7f4dea1`): no cumple por una comparación de R4
+
+- Archivos: `P5v1.6_K_r4_run_18_Test_taken_at_2026-12-01_08-55-21_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r4.txt`, lecturas de los medidores DIN en `prueba K replica 4, 01 12 2026.txt` (escritas, no grabadas), logs en `logs_servidores_K_r4/`.
+- Inicio del tramo en t = 315.2 s; termina con «Fin de la corrida K: 690 s». Caudal medio 305.4 L/h; T inlet 20.51 °C; T amb 22.46 °C. Ninguna lectura de corriente en 0 ni en fondo de escala.
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.53 / 9.54 | 9.02 / 9.06 | 9.42 / 9.52 | 9.09 / 9.13 |
+| Sola: diferencia | −0.2 % | −0.4 % | −1.0 % | −0.4 % |
+| Las 4: transmisor / DIN (A) | 8.88 / 8.86 | 8.32 / 8.32 | 8.69 / 8.66 | 8.47 / 8.98 |
+| Las 4: diferencia | +0.2 % | 0.0 % | +0.4 % | **−5.7 %** |
+
+- **Criterio no cumplido** (1 de 8 comparaciones fuera del 5 %: R4 con las 4 encendidas). El canal de R4 quedó reparado: es estable en las dos etapas (DE 0.02 y 0.04 A).
+- Observaciones sobre la comparación fallida, que no cambian el resultado:
+  - El transmisor de R4 se mantiene entre 8.40 y 8.61 A durante toda la etapa con las 4 encendidas; nunca se acerca a 8.98 A.
+  - De la etapa sola a la de las 4, el transmisor baja 0.62 A en R4 y 0.65–0.73 A en R1–R3. Según el medidor DIN, R4 bajaría solo 0.15 A y su tensión solo 5 V (R1–R3: 10–12 V).
+  - En la K réplica 3, con tensiones casi iguales en R1–R3 (215, 205 y 207 V frente a 215, 205 y 208 V hoy), el medidor de R4 marcó 215 V y 8.46 A con las 4 encendidas; hoy marca 219 V y 8.98 A.
+  - Esto apunta a una lectura del medidor DIN de R4 tomada fuera de la etapa o mal anotada, pero no está demostrado: las lecturas se escribieron y no quedó grabación.
+
+### Decisión del autor sobre la repetición de K `[AUTOR, 2026-12-01]`
+
+K réplica 5 se corre **sin recalibrar**, con la calibración del 27-11. El §2.1 de P5 dice que, si K no cumple, «se recalibra ese día y se repite K». La recalibración corrige un error de escala, y aquí no se observa ninguno:
+- K réplica 3 falló por una falta de continuidad en el canal de R4, ya reparada.
+- En K réplica 4, 7 de 8 comparaciones están entre −1.0 % y +0.4 %, y la prueba de R4 dio 9.13 A frente a 9.13 A del medidor DIN.
+- La única comparación fallida apunta a la lectura del medidor DIN de R4, no al transmisor.
+
+Es una interpretación del texto congelado: el criterio de K (8 comparaciones dentro del 5 %) y la regla de no correr el E-set hasta que K cumpla no cambian, y no se emite una nueva versión de P5. Si K réplica 5 no cumple, se recalibra según el texto. Las lecturas del medidor DIN de K réplica 5 se respaldan con foto o grabación.
+
+### K réplica 5 (09:23, P5 v1.6, commit `091ad02`): **cumple**
+
+- Archivos: `P5v1.6_K_r5_run_18_Test_taken_at_2026-12-01_09-23-48_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r5.txt`, lecturas de los medidores DIN (grabadas y transcritas) en `prueba K replica 5, 01 12 2026.txt`, logs en `logs_servidores_K_r5/`.
+- Inicio del tramo en t = 316.2 s; termina con «Fin de la corrida K: 690 s». Caudal medio 301.8 L/h; T inlet 20.60 °C; T amb 22.52 °C. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.59 / 9.55 | 9.01 / 9.02 | 9.50 / 9.48 | 9.08 / 9.16 |
+| Sola: diferencia | +0.4 % | −0.1 % | +0.2 % | −0.9 % |
+| Las 4: transmisor / DIN (A) | 8.83 / 8.83 | 8.30 / 8.21 | 8.67 / 8.64 | 8.42 / 8.46 |
+| Las 4: diferencia | 0.0 % | +1.1 % | +0.3 % | −0.4 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.1 %). Se pueden correr corridas del E-set hoy.
+- Con R4 sola, el canal de R4 es más ruidoso de lo habitual: DE 0.24 A, 8.69–9.64 A (326–369 cuentas), y la subida no es tan suave como la del filtro RC. En la prueba de diagnóstico de las 08:50 la DE fue 0.04 A, y con las 4 encendidas en esta misma K es 0.04 A. Ninguna lectura en 0 ni en fondo de escala. No afecta el criterio, pero el contacto del canal de R4 puede seguir siendo marginal: se revisa en los datos de NL.
+- `server_flow_measurement.log`: a las 09:40:31 (t_corrida ≈ 667 s, etapa final apagada) falló una lectura de caudal por Modbus (`ModbusIOException`). El servidor se reconectó y recuperó la lectura en 3 s, sin que actuara el vigilante: es la recuperación agregada en `9eba2d8`.

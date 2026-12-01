@@ -1,0 +1,15 @@
+> Se inicia la corrida K, réplica cinco.
+> Se encendió la resistencia uno.
+> El valor del sensor de corriente y potencia es el siguiente para la resistencia uno: 225 voltios, 9.55 amperios, 1.6 kilovatios.
+> Se encendió la resistencia dos.
+> La lectura del sensor de potencia es el siguiente... es la siguiente, del sensor dos: 217 voltios, 9.02 amperios, 1.6 kilovatios.
+> Se encendió la resistencia tres.
+> La lectura de ese sensor es la siguiente: 219 voltios, 9.48 amperios, 1.6 kilovatios.
+> Se encendió la resistencia cuatro.
+> La lectura del sensor cuatro es la siguiente: 225 voltios, 9.16 amperios, 1.5 kilovatios. Repito: 225 voltios, 9.16 amperios, 1.5 kilovatios.
+> Se encendieron todas las resistencias. Procedo a leer los sensores.
+> Sensor de potencia uno indica: 215 voltios, 8.83 amperios, 1.3 kilovatios.
+> Sensor de potencia dos: 204 voltios, 8.21 amperios, 1.4 kilovatios.
+> Sensor de potencia tres: 207 voltios, 8.64 amperios, 1.3 kilovatios.
+> Sensor de potencia cuatro: 215 voltios, 8.46 amperios, 1.3 kilovatios.
+>

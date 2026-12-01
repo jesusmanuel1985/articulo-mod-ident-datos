@@ -1,0 +1,2 @@
+[2026-12-01 09:40:31] ERROR en la lectura de caudal (1 seguidos): AttributeError("'ModbusIOException' object has no attribute 'bits'"); se reconecta
+[2026-12-01 09:40:34] lectura de caudal recuperada tras 1 errores
