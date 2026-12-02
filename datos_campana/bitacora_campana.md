@@ -270,3 +270,8 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 
 - `random.Random(20261110).sample(["IS", "IP"], 2)` con Python 3, semilla `SEMILLA_BASE + 6` de `campana/generar_senales.py` (las semillas +0 a +5 ya están usadas). Resultado: **IP y luego IS**.
 - La K del día es la réplica 6 (07:36, cumple), así que no se repite K antes de IP e IS (§2.1: K al inicio de cada día de campaña).
+
+### IP réplica 1, intento 1 (02-12, tarde): **INV por corte externo** (§7.1)
+
+- Interrumpida por pérdida de alimentación del laboratorio; datos no conservados. No se calcula nada. Se repite el 03-12 tras K r7.
+- Causa anotada por el autor el 02-12: el banco perdió la alimentación por una carga ajena al banco. Se aplica §7.1: **no consume N**; interrupción por corte externo 1 de 3 de IP.
