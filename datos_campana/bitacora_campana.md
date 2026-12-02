@@ -227,3 +227,46 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
   - Desfase a potencia cero T4 − T inlet: −1.25 y −1.14 °C (en NL200, −0.41 y −0.88 °C).
   - Con comando de 400 L/h, Flow1 da 389–398 L/h y flow4 416–429 L/h (≈ 7 %).
   - Flow1 se registra en pasos de ≈ 23.5 L/h (375.6, 399.0, 422.5…), así que con comando de 400 L/h una lectura un paso arriba ya supera los 420 L/h de §3. Es un riesgo de V4 para las corridas con mucho tiempo a 400 L/h (IP, VB, VC), aunque bajo: con comando ≥ 395 L/h tras los 900 s, ninguna muestra superó 420 L/h en la PS réplica 2 (166) ni en el intento 1 de NL (737), y aquí 4 de 1228.
+
+### NL300 réplica 1 (10:20, P5 v1.7, commit `0ac97c8`): completa, válida
+
+- Archivos: `P5v1.7_NL300_r1_run_18_Test_taken_at_2026-12-02_10-20-19_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_NL300_r1.txt`, logs en `logs_servidores_NL300_r1/`.
+- Reposo de 301 s a 300 L/h. Inicio del tramo a las 10:25:34 (t = 315.2 s). T inlet al inicio 20.20 °C (≤ 23 °C); T amb 22.89 °C. Termina con «Fin de la corrida NL300: 3600 s».
+- Validez:
+  - Muestreo de 2.22 s (mediana), máximo 2.57 s, sin huecos.
+  - Consigna de caudal 300 L/h en todo el tramo.
+  - Máscara: una muestra en t = 2400.1 s registra R1–R3 apagadas y R4 aún encendida; es la muestra del cambio 1 → 0, como en NL400, y queda fuera de las ventanas.
+  - Exclusiones de §3 tras los 900 s: 0 de 1208.
+  - T1–T4 máx. 31.99 °C. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente en la meseta encendida sin lecturas en 0 ni en fondo de escala. La DE es mayor que en NL200 y NL400 en los cuatro canales por igual (0.07–0.10 A; R4 0.09 A), y Q̄ es menor (4.82 frente a 4.94 y 5.00 kW): apunta a variación de la tensión de red, no al canal de R4.
+
+| Ventana (s del bloque) | n | T4 (°C) | Q̄ (kW) | T inlet (°C) | T amb (°C) | Flow1 / flow4 (L/h) | T4 − T inlet (°C) |
+|---|---|---|---|---|---|---|---|
+| Apagada 1 [900, 1200) | 136 | 19.040 | 0 | 20.226 | 23.01 | 305.0 / 319.1 | −1.19 |
+| Encendida [2100, 2400) | 134 | 31.732 | 4.816 | 20.172 | 23.14 | 295.3 / 306.9 | 11.56 |
+| Apagada 2 [3300, 3600) | 135 | 18.999 | 0 | 20.186 | 23.17 | 303.4 / 317.8 | −1.19 |
+
+- Estimación del bloque (§5.5): ΔQ = 4.816 kW; K_enc = 2.635 °C/kW, K_apag = 2.644 °C/kW; **K(300) = 2.640 °C/kW**, u_esc = 0.004, u_ruido = 0.017, **u(K) = 0.018 °C/kW**. Diferencias de T inlet media entre ventanas: −0.05 °C (enc − apag1), +0.01 °C (apag2 − enc), −0.04 °C (apag2 − apag1).
+
+### Evaluación de C7 (§5.5), NL200 + NL400 + NL300 del 02-12
+
+- Las tres partes son réplica 1, del mismo día y en el orden sorteado (200 → 400 → 300), con K r6 cumplida antes. Cálculo con `campana/analisis_bloque_nl.py` sobre los CSV de `crudos/`.
+
+| Bloque | Inicio | T inlet inicial (°C) | K_enc (°C/kW) | K_apag (°C/kW) | K_b (°C/kW) | u(K_b) (°C/kW) |
+|---|---|---|---|---|---|---|
+| 200 L/h | 08:09:42 | 20.04 | 3.994 | 3.904 | 3.949 | 0.047 |
+| 400 L/h | 09:18:32 | 21.39 | 1.946 | 2.079 | 2.012 | 0.067 |
+| 300 L/h | 10:25:34 | 20.20 | 2.635 | 2.644 | 2.640 | 0.018 |
+
+- **R = K(200)/K(400) = 1.963**, u(R) = 0.069, **U = 0.138** (k = 2); intervalo **[1.824, 2.101]**.
+- **K decreciente:** K(200) > K(300) > K(400) (3.949 > 2.640 > 2.012). Las dos diferencias quedan fuera de ±2·u: 200 − 300 = 1.310 (2u = 0.101) y 300 − 400 = 0.627 (2u = 0.138).
+- **Resultado según la regla de C7 (§5): sostenido.** Límite inferior R − U = 1.824 > 1.5 y K decreciente. El intervalo contiene el 2 de la hipótesis sin pérdidas (R + U = 2.101): el resultado es compatible con el término bilineal y con pérdidas al ambiente pequeñas.
+- T1–T4 máx. de los tres bloques: 40.14 °C (NL200).
+- Desfase a potencia cero T4 − T inlet (informativo): NL200 −0.41 / −0.88 °C; NL400 −1.25 / −1.14 °C; NL300 −1.19 / −1.19 °C.
+- Informativo, no entra en C7: con Flow1 medio de la meseta encendida y ṁ·cp sin pérdidas, K medido / K ideal = 0.86 (200), 0.90 (300) y 0.91 (400). Es más que el ≈ 80 % del reposo de las pilotos, y el cociente varía poco con el caudal, como un error de escala común (§5.5, riesgo conocido); la causa sigue sin demostrar.
+- Desviaciones que se informan junto con C7 (§8): el intento 1 de NL del 01-12 (INV por corte externo) no consumió N, y NL se dividió en tres corridas (v1.7).
+
+### Sorteo del orden de IS e IP (11:40, antes de correrlas)
+
+- `random.Random(20261110).sample(["IS", "IP"], 2)` con Python 3, semilla `SEMILLA_BASE + 6` de `campana/generar_senales.py` (las semillas +0 a +5 ya están usadas). Resultado: **IP y luego IS**.
+- La K del día es la réplica 6 (07:36, cumple), así que no se repite K antes de IP e IS (§2.1: K al inicio de cada día de campaña).
