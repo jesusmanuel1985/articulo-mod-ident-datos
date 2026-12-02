@@ -1,0 +1,11 @@
+{
+  "version_P5": "v1.7",
+  "corrida": "NL200",
+  "replica": "1",
+  "commit": "d2e41c767d656a03aec1f36398da9b967ea8ac75",
+  "senales": [
+    "comando_NL200.csv",
+    "mascara_NLparte.csv"
+  ],
+  "duracion_s": 3600
+}

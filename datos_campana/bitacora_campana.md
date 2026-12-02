@@ -185,3 +185,21 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 - **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.4 %). Se pueden correr corridas del E-set hoy.
 - Los cuatro canales son estables en las dos etapas (DE 0.02–0.04 A), sin lecturas en 0 ni en fondo de escala. El canal de R4 sola tiene DE 0.03 A (en K réplica 5 fue 0.24 A).
 - Logs: sin errores en los servidores de caudal y PWM. El servidor de válvulas termina con el `TypeError` de apagado ya conocido (PS réplica 2), sin efecto en los datos.
+
+### NL200 réplica 1 (08:04, P5 v1.7, commit `d2e41c7`): completa, válida
+
+- Archivos: `P5v1.7_NL200_r1_run_18_Test_taken_at_2026-12-02_08-04-08_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_NL200_r1.txt`, logs en `logs_servidores_NL200_r1/`.
+- Reposo de 320 s a 300 L/h. Inicio del tramo a las 08:09:42 (t = 333.8 s). T inlet al inicio 20.04 °C (≤ 23 °C); T amb 21.85 °C. Termina con «Fin de la corrida NL200: 3600 s».
+- Validez: muestreo de 2.22 s (mediana), máximo 3.05 s, sin huecos; máscara sin discrepancias; consigna de caudal 200 L/h en todo el tramo (solo la muestra de t = 0 conserva los 300 L/h del reposo); 0 muestras excluidas por §3 tras los 900 s; T1–T4 máx. 40.14 °C (< 48 °C). Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canal de R4 estable en la meseta encendida (DE 0.05 A), sin lecturas en 0 ni en fondo de escala, igual que R1–R3 (DE 0.04–0.05 A).
+
+| Ventana (s del bloque) | n | T4 (°C) | Q̄ (kW) | T inlet (°C) | T amb (°C) | Flow1 / flow4 (L/h) | T4 − T inlet (°C) |
+|---|---|---|---|---|---|---|---|
+| Apagada 1 [900, 1200) | 136 | 20.292 | 0 | 20.704 | 22.25 | 194.9 / 200.0 | −0.41 |
+| Encendida [2100, 2400) | 136 | 40.025 | 4.940 | 21.592 | 22.95 | 188.3 / 194.5 | 18.43 |
+| Apagada 2 [3300, 3600) | 136 | 20.737 | 0 | 21.620 | 22.82 | 197.1 / 205.2 | −0.88 |
+
+- Estimación del bloque (§5.5): ΔQ = 4.940 kW; K_enc = 3.994 °C/kW, K_apag = 3.904 °C/kW; **K(200) = 3.949 °C/kW**, u_esc = 0.045, u_ruido = 0.015, **u(K) = 0.047 °C/kW**. Diferencias de T inlet media entre ventanas: +0.89 °C (enc − apag1), +0.03 °C (apag2 − enc), +0.92 °C (apag2 − apag1). C7 se evalúa con las tres partes.
+- Observaciones informativas, que no entran en C7:
+  - Desfase a potencia cero T4 − T inlet: −0.41 y −0.88 °C.
+  - Con la consigna fija en 200 L/h, el caudal registrado baja en la meseta encendida (Flow1 188 frente a 195–197 L/h apagada).
