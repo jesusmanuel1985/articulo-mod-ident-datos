@@ -203,3 +203,27 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 - Observaciones informativas, que no entran en C7:
   - Desfase a potencia cero T4 − T inlet: −0.41 y −0.88 °C.
   - Con la consigna fija en 200 L/h, el caudal registrado baja en la meseta encendida (Flow1 188 frente a 195–197 L/h apagada).
+
+### NL400 réplica 1 (09:11, P5 v1.7, commit `b42e906`): completa, válida
+
+- Archivos: `P5v1.7_NL400_r1_run_18_Test_taken_at_2026-12-02_09-11-22_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_NL400_r1.txt`, logs en `logs_servidores_NL400_r1/`.
+- Reposo de 416 s a 300 L/h. Inicio del tramo a las 09:18:32 (t = 430.4 s). T inlet al inicio 21.39 °C (≤ 23 °C); T amb 22.76 °C. Termina con «Fin de la corrida NL400: 3600 s».
+- Validez:
+  - Muestreo de 2.19 s (mediana), máximo 2.48 s, sin huecos.
+  - Consigna de caudal 400 L/h en todo el tramo (solo la muestra de t = 0 conserva los 300 L/h del reposo).
+  - Máscara: una muestra en t = 2401.8 s registra R1–R2 apagadas y R3–R4 aún encendidas. Es la muestra del cambio 1 → 0 tomada mientras se escribían las bobinas; la siguiente ya está toda apagada. Queda fuera de las ventanas.
+  - Exclusiones de §3 tras los 900 s: 4 de 1228 muestras (0.3 %), todas en la ventana apagada 2 con Flow1 = 422.5 L/h (> 420 L/h, regla de saturación). La ventana pierde 4 de 137 (2.9 % < 5 %): no hay INV por V4.
+  - T1–T4 máx. 29.89 °C. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente estables en la meseta encendida (DE 0.03–0.05 A; R4 0.05 A), sin lecturas en 0 ni en fondo de escala.
+
+| Ventana (s del bloque) | n | T4 (°C) | Q̄ (kW) | T inlet (°C) | T amb (°C) | Flow1 / flow4 (L/h) | T4 − T inlet (°C) |
+|---|---|---|---|---|---|---|---|
+| Apagada 1 [900, 1200) | 137 | 19.803 | 0 | 21.054 | 22.84 | 390.3 / 416.5 | −1.25 |
+| Encendida [2100, 2400) | 137 | 29.541 | 5.004 | 20.815 | 23.14 | 388.8 / 415.5 | 8.73 |
+| Apagada 2 [3300, 3600) | 133 | 19.140 | 0 | 20.281 | 22.97 | 398.3 / 428.9 | −1.14 |
+
+- Estimación del bloque (§5.5): ΔQ = 5.004 kW; K_enc = 1.946 °C/kW, K_apag = 2.079 °C/kW; **K(400) = 2.012 °C/kW**, u_esc = 0.066, u_ruido = 0.007, **u(K) = 0.067 °C/kW**. Diferencias de T inlet media entre ventanas: −0.24 °C (enc − apag1), −0.53 °C (apag2 − enc), −0.77 °C (apag2 − apag1). T inlet baja durante el bloque (en NL200 subió); la asimetría K_enc/K_apag es mayor que en NL200 y queda en u_esc. C7 se evalúa con las tres partes.
+- Observaciones informativas, que no entran en C7:
+  - Desfase a potencia cero T4 − T inlet: −1.25 y −1.14 °C (en NL200, −0.41 y −0.88 °C).
+  - Con comando de 400 L/h, Flow1 da 389–398 L/h y flow4 416–429 L/h (≈ 7 %).
+  - Flow1 se registra en pasos de ≈ 23.5 L/h (375.6, 399.0, 422.5…), así que con comando de 400 L/h una lectura un paso arriba ya supera los 420 L/h de §3. Es un riesgo de V4 para las corridas con mucho tiempo a 400 L/h (IP, VB, VC), aunque bajo: con comando ≥ 395 L/h tras los 900 s, ninguna muestra superó 420 L/h en la PS réplica 2 (166) ni en el intento 1 de NL (737), y aquí 4 de 1228.
