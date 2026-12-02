@@ -167,3 +167,21 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 - **Desviación declarada:** la metodología (sección P5, retorno INV) establece que toda corrida INV consume un intento de N, sin excepción por causa externa, y que N no puede modificarse tras una INV. La decisión se aparta de esa regla y se informa en el artículo junto con la corrida interrumpida.
 - Se consideró una alternativa (opción B): aplicar la excepción solo desde la v1.7, contando el intento de hoy. El autor eligió la opción A.
 - El riesgo afecta a todas las corridas del E-set, no solo a NL. Tiempo con 3 y con 4 resistencias encendidas por máscara: A 1418 y 246 s; B 1384 y 764 s; C 1311 y 120 s.
+
+## 2026-12-02
+
+### K réplica 6 (07:36, P5 v1.7, commit `64f5041`): **cumple**
+
+- Archivos: `P5v1.7_K_r6_run_18_Test_taken_at_2026-12-02_07-36-04_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r6.txt`, lecturas de los medidores DIN (grabadas y transcritas) en `prueba K replica 6, 02 12 2026.txt`, logs en `logs_servidores_K_r6/`.
+- Inicio del tramo en t = 459.5 s; termina con «Fin de la corrida K: 690 s». Caudal medio 302.5 L/h; T inlet 20.12 °C; T amb 21.75 °C. Muestreo de 2.16 s (mediana), máximo 2.84 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.45 / 9.32 | 8.91 / 8.97 | 9.38 / 9.43 | 9.12 / 9.10 |
+| Sola: diferencia | +1.4 % | −0.6 % | −0.5 % | +0.2 % |
+| Las 4: transmisor / DIN (A) | 8.80 / 8.78 | 8.29 / 8.25 | 8.63 / 8.55 | 8.43 / 8.45 |
+| Las 4: diferencia | +0.3 % | +0.5 % | +1.0 % | −0.2 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.4 %). Se pueden correr corridas del E-set hoy.
+- Los cuatro canales son estables en las dos etapas (DE 0.02–0.04 A), sin lecturas en 0 ni en fondo de escala. El canal de R4 sola tiene DE 0.03 A (en K réplica 5 fue 0.24 A).
+- Logs: sin errores en los servidores de caudal y PWM. El servidor de válvulas termina con el `TypeError` de apagado ya conocido (PS réplica 2), sin efecto en los datos.

@@ -1,0 +1,10 @@
+> Prueba corrida K, réplica seis.
+> Se encendió la resistencia uno. El sensor de corriente uno indica lo siguiente: 223 voltios, 9.32 amperios, 1.5 kilovatios.
+> Se encendió la resistencia dos. El voltaje da 215 voltios, la corriente 8.97 amperios y la potencia 1.6 kilovatios.
+> Se encendió la resistencia tres. Y el sensor de corriente tres indica: 219 voltios, 9.43 amperios, 1.6 kilovatios.
+> Se encendió la resistencia cuatro. Los datos del sensor cuatro indican: 224 voltios, 9.1 amperios, 1.5 kilovatios.
+> Se encendieron todas las resistencias.
+> El sensor de potencia uno indica: 214 voltios, 8.78 amperios, 1.3 kilovatios.
+> El sensor de potencia dos indica: 205 voltios, 8.25 amperios, 1.4 kilovatios.
+> El sensor de potencia tres indica: 206 voltios, 8.55 amperios, 1.3 kilovatios.
+> El sensor de potencia cuatro indica: 215 voltios, 8.45 amperios, 1.3 kilovatios.
