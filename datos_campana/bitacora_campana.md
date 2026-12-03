@@ -325,3 +325,30 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 
 - §2.4 (v1.7): «Toda corrida del E-set, con su reposo, se desarrolla dentro de esa ventana» (07:30–18:00). IS terminó a las 18:16:55, 17 min después del cierre.
 - No es una compuerta de validez (V1–V4) y la paridad, que es lo que el horario busca proteger (§2.4), se cumple. **Decisión del autor:** se registra como desviación del protocolo (§2.4), sin INV, y se informa en el artículo.
+
+## 2026-12-03
+
+### P5 v1.8 congelada (commit `b5340b8`)
+
+- T ambiente pasa a entrada medida del bilineal y se restan los desfases b_i fijados con las 6 ventanas sin potencia de NL (§5.0, §5.6). Cambia solo la construcción de los modelos; ninguna corrida se repite. Validación (VB, VC) sin correr ni abrir.
+
+### Modelos congelados `[AUTOR, 2026-12-03]` (§5.0)
+
+- Código: `campana/estimar_modelos.py`, SHA-256 `7e2e8dadbf265efebbedd2de2cd72c66977ab3228182544d082eb8779751c2a6` (commit `b5340b8`). Estimación completa: 91 retardos, 10 inicios (semilla 20261111), 200 remuestreos (semilla 20261112).
+- Resultado: `campana/modelos/estimacion.json`, SHA-256 `d0299c0468419bb24e9c5f2a135acae4436cde4e1c6dd58e79c5901d3e83612b`.
+- Datos: IS r1 `ccc27d76…f03b9d1`, IP r1 `0df1a160…f02e42f` (SHA completos en el JSON); b_i desde NL200, NL400 y NL300 r1.
+- Desde aquí ningún modelo se reajusta. Los datos de validación no se han adquirido.
+
+| | bilineal-suave (IS) | bilineal-PRBS (IP) |
+|---|---|---|
+| Retardo global d | 30.8 s | 28.6 s |
+| C1 / C2 / C3 / C4 (kJ/K) | 13.6 / 7.0 / 11.8 / 9.5 | 12.0 / 7.8 / 11.8 / 10.0 |
+| g1 / g2 / g3 / g4 | 0.55 / 1.00 / 0.73 / 0.82 | 0.68 / 1.01 / 0.85 / 0.85 |
+| h1–h4 | en cota 0 | en cota 0 |
+| RMSE T1–T4 / T4 (identificación) | 0.785 / 0.723 °C | 0.633 / 0.654 °C |
+
+- FOPDT-PRBS (punto de operación de IP: 303.8 L/h, T4 = 27.34 °C): K_caudal = −0.0275 °C/(L/h), τ = 107 s, retardo 24.2 s; K_Q1–Q4 = 1.90 / 2.71 / 2.54 / 2.72 °C/kW, τ = 16 / 51 / 54 / 12 s, retardos 123.2 / 94.6 / 37.4 / 19.8 s. Ningún parámetro en cota. RMSE T4 (identificación) 0.804 °C.
+- Observaciones:
+  - Se repite el riesgo declarado en §5.0: h_i en la cota de 0 en las cuatro etapas y ambas ramas; el déficit del balance queda en g_i. Se informa que las pérdidas al ambiente no son identificables en IS e IP.
+  - g2 ≈ 1.0, con IC 95 % hasta 1.22 (suave) y 1.24 (PRBS). Compatible con la discrepancia de instrumentos del circuito de R2 (§1, L5); no demostrado.
+  - g1 difiere entre ramas: IC 0.40–0.59 (suave) y 0.59–0.70 (PRBS).
