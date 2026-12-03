@@ -1,0 +1,11 @@
+{
+  "version_P5": "v1.7",
+  "corrida": "IS",
+  "replica": "1",
+  "commit": "5a97e5d75ee746e263a0369c10dd4e7a36bb6653",
+  "senales": [
+    "comando_IS.csv",
+    "mascara_A.csv"
+  ],
+  "duracion_s": 6000
+}

@@ -275,3 +275,53 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
 
 - Interrumpida por pérdida de alimentación del laboratorio; datos no conservados. No se calcula nada. Se repite el 03-12 tras K r7.
 - Causa anotada por el autor el 02-12: el banco perdió la alimentación por una carga ajena al banco. Se aplica §7.1: **no consume N**; interrupción por corte externo 1 de 3 de IP.
+- Corrección: no se repitió el 03-12, sino el mismo 02-12 a las 14:24 (intento 2, más abajo), con la K réplica 6 de la mañana vigente.
+
+### IP réplica 1, intento 2 (14:24, P5 v1.7, commit `7c8c983`): completa, válida
+
+- Archivos: `P5v1.7_IP_r1_run_18_Test_taken_at_2026-12-02_14-24-01_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_IP_r1.txt` (copia del autor, `output de corrida IP réplica 1.txt`), logs en `logs_servidores_IP_r1/`. Primera de las dos según el sorteo (IP → IS). K del día: réplica 6 (cumple).
+- Reposo de 467 s a 300 L/h; pendiente de T4 en los 300 s previos 0.049 °C/min (< 0.05, V2). Inicio del tramo a las 14:31:48; termina a las 16:11:46 con «Fin de la corrida IP: 6000 s».
+- **T0 al inicio 20.52 °C**; T amb al inicio 23.35 °C; **T amb media del tramo 23.74 °C** (tras los 900 s, 23.79 °C).
+- Validez:
+  - Muestreo de 2.24 s (mediana), máximo 3.00 s, sin huecos.
+  - Consigna de caudal igual a `comando_IP.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo (V1 exige más de 1 muestra seguida).
+  - Máscara A: una muestra en t = 3179.8 s, en el cambio a las 4 encendidas, registrada mientras se escribían las bobinas.
+  - Exclusiones de §3 tras los 900 s: 0 de 2265. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2265.**
+  - T1–T4 máx. 36.30 °C. Potencia total máx. 4.92 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Los mínimos de ≈ 2.3 A con resistencia encendida son las primeras muestras tras cada encendido (subida del filtro RC, τ ≈ 5 s; §1.1).
+- Con comando de 400 L/h (tras 900 s), Flow1 promedia 370 L/h y flow4 389 L/h; incluye las transiciones de la PRBS.
+
+### IS: lanzamiento abortado en el reposo (16:30)
+
+- `main_control_rec.py` lanzado a las 16:30:12 con IS réplica 1. A los 16.5 s, todavía en reposo (sin tramo de ensayo), el vigilante de servidores detuvo la corrida: `server_reg_valve_1.py` terminó con código 1 (`output_IS_r1.txt`, primeras líneas). El script apagó resistencias y bomba. Se relanzó a las 16:31:15.
+- El log de ese servidor (`P5v1.7_IS_r1_2026-12-02_16-30-12_server_reg_valve_1.log`) y el CSV de ese lanzamiento no se sincronizaron. La línea 901 de `server_reg_valve_1.py` (`len(data_valv3)`) es la del `TypeError` que hasta ahora aparecía solo al apagar: probablemente el mismo error ocurrió al arrancar.
+- **Decisión del autor** `[AUTOR, 2026-12-02]`: no es un intento de IS, porque el tramo no empezó (no hay datos del ensayo ni se cumplió V2) y la causa es de adquisición. No consume N.
+
+### IS réplica 1 (16:31, P5 v1.7, commit `5a97e5d`): completa, válida
+
+- Archivos: `P5v1.7_IS_r1_run_18_Test_taken_at_2026-12-02_16-31-15_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_IS_r1.txt` (incluye el lanzamiento abortado), logs en `logs_servidores_IS_r1/`.
+- Reposo de 341 s a 300 L/h; pendiente de T4 en los 300 s previos 0.034 °C/min (V2). Inicio del tramo a las 16:36:56, 25 min después del fin de IP; termina a las **18:16:55** con «Fin de la corrida IS: 6000 s».
+- **T0 al inicio 21.23 °C**; T amb al inicio 23.82 °C; **T amb media del tramo 24.14 °C** (tras los 900 s, 24.19 °C).
+- Validez:
+  - Muestreo de 2.22 s (mediana), máximo 3.44 s, sin huecos.
+  - Consigna de caudal igual a `comando_IS.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s) en las rampas; solo la muestra de t = 0 conserva los 300 L/h del reposo (el escalón 300 → 250 L/h declarado en §2.4).
+  - Máscara A sin discrepancias.
+  - Exclusiones de §3 tras los 900 s: 0 de 2283. **Muestras útiles: 2283.**
+  - T1–T4 máx. 33.66 °C. Potencia total máx. 5.16 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala.
+
+### Paridad IP–IS (§6, V3)
+
+| | IP | IS | Diferencia | Tolerancia | |
+|---|---|---|---|---|---|
+| T0 al inicio (°C) | 20.52 | 21.23 | 0.72 | ≤ 1 | cumple |
+| T amb media del tramo (°C) | 23.74 | 24.14 | 0.40 | ≤ 3 | cumple |
+| Muestras útiles (PA6) | 2265 | 2283 | 0.79 % | ≤ 1 % | cumple |
+
+- Misma máscara A (mismo archivo), mismo día, mismo script (meta con commits `7c8c983` y `5a97e5d`, que solo difieren en `CORRIDA_P5` y en la copia del output).
+- Margen de T0: 0.28 °C. Margen de PA6: 0.21 puntos porcentuales.
+
+### Horario de IS `[AUTOR, 2026-12-02]`
+
+- §2.4 (v1.7): «Toda corrida del E-set, con su reposo, se desarrolla dentro de esa ventana» (07:30–18:00). IS terminó a las 18:16:55, 17 min después del cierre.
+- No es una compuerta de validez (V1–V4) y la paridad, que es lo que el horario busca proteger (§2.4), se cumple. **Decisión del autor:** se registra como desviación del protocolo (§2.4), sin INV, y se informa en el artículo.

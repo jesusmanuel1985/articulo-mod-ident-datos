@@ -1,0 +1,11 @@
+{
+  "version_P5": "v1.7",
+  "corrida": "IP",
+  "replica": "1",
+  "commit": "7c8c983a951f0e69815f8db894182a1b3a91435f",
+  "senales": [
+    "comando_IP.csv",
+    "mascara_A.csv"
+  ],
+  "duracion_s": 6000
+}
