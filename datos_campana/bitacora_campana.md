@@ -426,3 +426,25 @@ Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-
 - Alimentación (§1.1): circuito 1 (16 A) con R1, LOGO y bomba; circuito 2 (16 A) con R2; R3 y R4 enchufadas con extensiones de 16 A con tierra a dos circuitos distintos (16 A cada uno) del laboratorio contiguo, que tiene tablero propio. El LOGO sigue comandando cada resistencia con su señal de continua al relé de estado sólido; solo cambia el tomacorriente del que el relé toma la alterna.
 - K obligatoria tras cualquier cambio en el cableado de potencia, aunque sea el mismo día (§2.1). La próxima es K r9, con el cableado nuevo; registra el cambio de corriente frente a K r6.
 - Desviación 5 declarada en §8. v1.9 archivada en `P5_Diseno_v1.9.md`. Código de campaña: commit `ca90b07` de `banco-control-identificacion` (`VERSION_P5 = "v1.10"`). `estado.json` actualizado.
+
+### K réplica 9 (14:34, P5 v1.10, commit `ca90b07`): **cumple** — K vigente para el cableado de la v1.10 `[AUTOR, 2026-12-06]`
+
+- Primera K con el cableado nuevo (§1.1, v1.10): R1 con LOGO y bomba en el circuito 1, R2 en el circuito 2, R3 y R4 en dos circuitos distintos del laboratorio contiguo, todos de 16 A.
+- Archivos: `P5v1.10_K_r9_run_18_Test_taken_at_2026-12-06_14-34-38_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r9.txt` (de `output.txt`, commit `6899797` del banco), lecturas DIN en `prueba K replica 9, 06 12 2026.txt`, logs en `logs_servidores_K_r9/`.
+- Reposo de 301 s con todo apagado (v1.9). Inicio del tramo a las 14:39:54; termina con «Fin de la corrida K: 690 s». Caudal medio 303.2 L/h; T inlet 20.88 °C; T amb 22.67 °C. Muestreo de 2.17 s (mediana), máximo 3.09 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.79 / 9.56 | 9.27 / 9.27 | 9.48 / 9.42 | 9.12 / 9.02 |
+| Sola: diferencia | +2.4 % | 0.0 % | +0.6 % | +1.1 % |
+| Las 4: transmisor / DIN (A) | 9.60 / 9.41 | 9.16 / 9.14 | 9.33 / 9.23 | 8.94 / 8.84 |
+| Las 4: diferencia | +2.0 % | +0.2 % | +1.1 % | +1.2 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 2.4 %).
+- Cambio por el recableado (§1.1 pide informarlo):
+  - Caída de corriente de cada resistencia al pasar de sola a las 4: −1.2 a −1.9 % (K r6: −6.9 a −8.0 %; K r8: −6.5 a −8.4 %). La caída venía casi toda del cableado compartido.
+  - Transmisor sola frente a K r6: R1 +3.6 %, R2 +4.0 %, R3 +1.0 %, R4 0.0 %; tensión DIN de R2 sola 217 V (K r6: 215 V).
+  - Transmisor con las 4 frente a K r6: +6.1 a +10.5 %. Potencia con las 4: **6.01 kW** (K r6 5.11 kW, +18 %; K r8 5.23 kW).
+  - Por resistencia, la potencia queda en el rango de la identificación (≈ 1.4–1.7 kW); crece la potencia total con las 4 juntas, que en la validación ocurre en tramos de 350 s como máximo (B).
+- Tendencia a vigilar: transmisor de R1 frente a DIN +1.4 % (K r6), +2.0 % (K r8), +2.4 % (K r9).
+- Canales estables (DE ≤ 0.02 A), sin lecturas en 0 ni en fondo de escala; apagadas y asentadas, 7–9 cuentas. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
