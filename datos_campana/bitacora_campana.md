@@ -464,3 +464,27 @@ Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-
   - T1–T4 máx. 36.44 °C. Potencia total máx. 6.20 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
 - Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.65 A, R2 9.27 A, R3 9.48 A, R4 9.11 A, coherentes con K r9.
 - Interrupciones de VB r1: intento 1 INV común (consumió N); intento 2 INV sin consumir N (desviación 5); intento 3 válido. No se calculó ninguna métrica de validación.
+
+### VC réplica 1 (16:49, P5 v1.10, commit `f5787bd`): **completa, válida** `[AUTOR, 2026-12-06]`
+
+- Archivos: `P5v1.10_VC_r1_run_18_Test_taken_at_2026-12-06_16-49-37_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VC_r1.txt` (de `output.txt`, commit `6bd22a4` del banco), logs en `logs_servidores_VC_r1/`. K vigente: réplica 9 (cableado sin cambios desde ella). Máscara C con `comando_V.csv`; segunda del día 1 de validación (B → C), lanzada 7 min después del fin de VB r1.
+- Reposo de 365 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras (v1.9); pendiente de T4 en los 300 s previos −0.045 °C/min (V2). Inicio del tramo a las 16:55:56; termina a las **18:35:55** con «Fin de la corrida VC: 6000 s».
+- T0 al inicio 20.91 °C; T amb al inicio 22.69 °C; **T amb media del tramo 23.19 °C** (tras los 900 s, 23.27 °C).
+- Validez:
+  - Muestreo de 2.23 s (mediana), máximo 3.34 s, sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara C: 1 muestra distinta, en t = 0 (escalón desde el reposo apagado, declarado en §2.4, v1.9); estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 23.19 °C frente a 23.94 °C, la media de IS e IP; diferencia 0.75 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2281. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2281.**
+  - T1–T4 máx. 31.28 °C. Potencia total máx. 6.19 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.69 A, R2 9.30 A, R3 9.51 A, R4 9.10 A, coherentes con K r9 y VB r1. No se calculó ninguna métrica de validación.
+
+### Horario de VC r1 `[AUTOR, 2026-12-06]`
+
+- §2.4: toda corrida del E-set, con su reposo, se desarrolla entre las 07:30 y las 18:00. VC r1 terminó a las 18:35:55, 36 min después del cierre.
+- No es una compuerta de validez (V1–V4). **Decisión del autor, tomada antes de lanzarla:** correr VC hoy para mantener el calendario de §2.4 (día 1 B → C) en lugar de pasarla al 07-12, lo que habría exigido una versión nueva de P5. Se registra como desviación del protocolo (§2.4), sin INV, con el precedente del horario de IS (02-12), y se informa en el artículo.
+
+### Cierre del día 1 de validación
+
+- Día 1 (06-12): VB r1 y VC r1 válidas, en orden B → C.
+- Siguiente día de campaña (07-12), día 2: K r10, después VC r2 y luego VB r2 (orden C → B). Día 3 (08-12): K, VB r3 y VC r3 (B → C).
