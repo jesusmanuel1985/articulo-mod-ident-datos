@@ -10,11 +10,11 @@
       "P5"
     ],
     "P5_congelada": {
-      "version": "v1.8",
-      "fecha": "2026-12-03",
+      "version": "v1.9",
+      "fecha": "2026-12-06",
       "autor": "Jesús García",
-      "sha256": "c567077dcd8f975bc033403be9c20007112cc53726e3a8d2feeeedabdd4255b1",
-      "commit_campana": "3930a7b",
+      "sha256": "2bfab2f7f6d2a4ec36440dcdd0a8d3920b52d5fbd8c41bcf410bde4a88275065",
+      "commit_campana": "4915912",
       "versiones_previas": [
         {
           "version": "v1",
@@ -78,6 +78,14 @@
           "sha256": "4a3934adf0f4cc9b98f4ba02fa5d739121e737a98a40057263381980e9642c86",
           "commit_campana": "64f5041",
           "archivo": "P5_Diseno_v1.7.md"
+        },
+        {
+          "version": "v1.8",
+          "fecha": "2026-12-03",
+          "autor": "Jesús García",
+          "sha256": "c567077dcd8f975bc033403be9c20007112cc53726e3a8d2feeeedabdd4255b1",
+          "commit_campana": "3930a7b",
+          "archivo": "P5_Diseno_v1.8.md"
         }
       ]
     }

@@ -393,3 +393,19 @@ Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-
 - Canal de R4 sola: DE 0.13 A por la última muestra de la etapa (332 cuentas, ya en bajada); sin ella, plano en 351 cuentas (9.16 A, +0.4 % frente al DIN). Una muestra de 93 cuentas con R4 marcada apagada en t = 420.7 s es la subida registrada antes que el estado (desfase de escritura de bobinas, como en IP). Con la resistencia apagada y asentada, 4–8 cuentas. Sin lecturas en 0 ni en fondo de escala.
 - Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
 - Clasificación de K r7 y K r8 confirmada por el autor `[AUTOR, 2026-12-06]`.
+
+### VB réplica 1, intento 1 (12:31, P5 v1.8, commit `bcda362`): **INV común, consume N** `[AUTOR, 2026-12-06]`
+
+- Archivos: `P5v1.8_VB_r1_run_18_Test_taken_at_2026-12-06_12-31-30_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VB_r1_intento1.txt` (de `output.txt`, commit `6266c33` del banco), logs en `logs_servidores_VB_r1_intento1/`. K del día: réplica 8 (cumple).
+- Reposo de 539 s (12:31:44 a 12:40:45) con las 4 resistencias encendidas, porque la regla de la v1.8 hacía el reposo en el estado inicial de la máscara y B empieza con las 4 durante 350 s. Tramo desde las 12:40:45.
+- A las 12:50:31 (t = 580 s del tramo) el LOGO dejó de responder: `ModbusIOException` al leer la corriente (`main_control_rec.py`, línea 2174), y el script apagó resistencias y bomba. Saltó la protección del laboratorio. El log del servidor de caudal registra el mismo error Modbus a las 12:50:31.
+- Carga antes del corte: ≈ 15 min seguidos con las 4 encendidas (≈ 34 A, ≈ 5.1 kW), ≈ 3.5 min con 3 (≈ 26 A) y 2 encendidas (≈ 18 A) en el momento del corte. Es un disparo térmico por calor acumulado, con el disyuntor ya caliente por K r7 y K r8. NL200 aguantó 1200 s con las 4 (33.6 A) el 02-12, de mañana.
+- **El operador confirmó que no había otra carga en el circuito.** No se cumple la condición 3 de §7.1: INV común, **consume N**. El próximo intento de VB r1 es el último: si es INV por una causa que no sea un corte externo, NOB a P4 (§7).
+- Sus datos no se analizan. Solo se revisaron las fases, los estados de las resistencias, las corrientes y la hora del corte para diagnosticar la causa; también se vio T4 del reposo (23.5 → 33.7 °C). No se calculó ninguna métrica ni se simuló ningún modelo.
+
+### P5 v1.9 congelada `[AUTOR, 2026-12-06]`
+
+- El reposo previo a cada corrida pasa a hacerse con **todas las resistencias apagadas** (§2.4); la máscara se aplica desde t = 0 del tramo. Corrige la causa física de la INV de VB r1 intento 1; no cambia la matriz de corridas, N ni el plan de análisis.
+- El FOPDT de la validación parte en régimen permanente con las entradas del reposo (300 L/h, potencias nulas). El efecto del reposo distinto sobre IS e IP (reposo de la v1.8) queda declarado en §2.4.
+- v1.8 archivada en `P5_Diseno_v1.8.md`. Código de campaña: commit `4915912` de `banco-control-identificacion` (`VERSION_P5 = "v1.9"`). `estado.json` actualizado.
+- Siguiente día de campaña: K r9, VB r1 (intento 2, el último) y VC r1. El 06-12 no quedó ninguna corrida de validación válida, así que los tres días consecutivos de §2.4 cuentan desde ese próximo día.
