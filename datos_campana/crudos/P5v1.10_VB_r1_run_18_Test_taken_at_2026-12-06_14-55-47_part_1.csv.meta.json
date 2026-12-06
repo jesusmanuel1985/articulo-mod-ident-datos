@@ -1,0 +1,11 @@
+{
+  "version_P5": "v1.10",
+  "corrida": "VB",
+  "replica": "1",
+  "commit": "6899797d710b531e970c5ed5eaa4314fec2369d6",
+  "senales": [
+    "comando_V.csv",
+    "mascara_B.csv"
+  ],
+  "duracion_s": 6000
+}
