@@ -409,3 +409,20 @@ Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-
 - El FOPDT de la validación parte en régimen permanente con las entradas del reposo (300 L/h, potencias nulas). El efecto del reposo distinto sobre IS e IP (reposo de la v1.8) queda declarado en §2.4.
 - v1.8 archivada en `P5_Diseno_v1.8.md`. Código de campaña: commit `4915912` de `banco-control-identificacion` (`VERSION_P5 = "v1.9"`). `estado.json` actualizado.
 - Siguiente día de campaña: K r9, VB r1 (intento 2, el último) y VC r1. El 06-12 no quedó ninguna corrida de validación válida, así que los tres días consecutivos de §2.4 cuentan desde ese próximo día.
+
+### VB réplica 1, intento 2 (13:05, P5 v1.9, commit `4915912`): **INV; no consume N (desviación 5)** `[AUTOR, 2026-12-06]`
+
+- Archivos: `P5v1.9_VB_r1_run_18_Test_taken_at_2026-12-06_13-05-44_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VB_r1_intento2.txt` (de `output.txt`, commit `ead7326` del banco), logs en `logs_servidores_VB_r1_intento2/`. K del día: réplica 8 (cumple). Lanzada 15 min después del disparo del intento 1.
+- Reposo de 312 s con todo apagado (v1.9). Tramo desde las 13:11:10.
+- A las 14:04:07 (t ≈ 3170 s) el LOGO dejó de responder (`ModbusIOException` en `solenoid_valves_states`, `main_control_rec.py` línea 2235) y el script apagó resistencias y bomba. Saltó otra vez el automático del circuito 1, con R1 y R4 encendidas (≈ 18 A) desde las 13:57:30. Sin carga externa.
+- Diagnóstico (solo fases, estados, corrientes y hora del corte; sin métricas ni modelos):
+  - Corriente eficaz total del banco en los 20 y 30 min previos al disparo ≈ 21.9 A, igual o menor que la que el laboratorio soportó en IP e IS (21.1–21.6 A sostenidos 100 min) y muy por debajo de NL (≈ 33.6 A durante 1200 s).
+  - Los dos disparos del día ocurrieron con R1 y R4 encendidas y ninguna otra. El autor confirmó que hay dos circuitos de 16 A: el 1 con R1, R4, LOGO y bomba, y el 2 con R2 y R3. Saltó el 1 las dos veces.
+  - R1 y R4 juntas (total / tramo más largo / máximo en 30 min): A 19 % / 337 s / 35 %; B 45 % / 790 s / 62 %; C 29 % / 456 s / 49 %. Cada par encendido suma ≈ 17–18 A, sobre el nominal de 16 A.
+- Por §7.1 era INV común y, con N agotado, NOB a P4. **Decisión del autor: no consume N** (desviación 5, P5 v1.10 §7.3 y §8), con corrección física: una resistencia por circuito. El próximo intento de VB r1 es el último.
+
+### P5 v1.10 congelada `[AUTOR, 2026-12-06]`
+
+- Alimentación (§1.1): circuito 1 (16 A) con R1, LOGO y bomba; circuito 2 (16 A) con R2; R3 y R4 enchufadas con extensiones de 16 A con tierra a dos circuitos distintos (16 A cada uno) del laboratorio contiguo, que tiene tablero propio. El LOGO sigue comandando cada resistencia con su señal de continua al relé de estado sólido; solo cambia el tomacorriente del que el relé toma la alterna.
+- K obligatoria tras cualquier cambio en el cableado de potencia, aunque sea el mismo día (§2.1). La próxima es K r9, con el cableado nuevo; registra el cambio de corriente frente a K r6.
+- Desviación 5 declarada en §8. v1.9 archivada en `P5_Diseno_v1.9.md`. Código de campaña: commit `ca90b07` de `banco-control-identificacion` (`VERSION_P5 = "v1.10"`). `estado.json` actualizado.

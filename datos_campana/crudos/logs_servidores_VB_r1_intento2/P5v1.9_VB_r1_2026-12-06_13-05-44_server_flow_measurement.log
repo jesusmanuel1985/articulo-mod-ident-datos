@@ -1,0 +1,1 @@
+[2026-12-06 14:04:07] ERROR en la lectura de caudal (1 seguidos): AttributeError("'ModbusIOException' object has no attribute 'registers'"); se reconecta
