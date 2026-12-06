@@ -1,0 +1,14 @@
+> Empezó la corrida K, réplica ocho.
+> Se encendió la resistencia uno.
+> El sensor de potencia de esa resistencia indica: 220 voltios, 9.5 amperios, 1.6 kilovatios.
+> Se encendió la resistencia dos.
+> El sensor de potencia de esa resistencia indica: 212 voltios, 8.99 amperios, 1.6 kilovatios.
+> Se encendió la resistencia tres.
+> El sensor de potencia de esa resistencia indica: 216 voltios, 9.34 amperios, 1.5 kilovatios.
+> Se encendió la resistencia cuatro.
+> El sensor de potencia de esa resistencia indica: 221 voltios, 9.12 amperios, 1.5 kilovatios.
+> Se encendieron todas las resistencias a la vez.
+> El sensor de potencia uno indica: 211 voltios, 8.88 amperios, 1.4 kilovatios.
+> El sensor de potencia dos indica: 202 voltios, 8.34 amperios, 1.4 kilovatios.
+> El sensor de potencia tres indica: 204 voltios, 8.54 amperios, 1.3 kilovatios.
+> Y el sensor de potencia cuatro indica: 211 voltios, 8.44 amperios, 1.3 kilovatios.

@@ -352,3 +352,44 @@ Antes de NL el autor decidió mantener N = 1 y no subirlo para NL (la metodolog�
   - Se repite el riesgo declarado en §5.0: h_i en la cota de 0 en las cuatro etapas y ambas ramas; el déficit del balance queda en g_i. Se informa que las pérdidas al ambiente no son identificables en IS e IP.
   - g2 ≈ 1.0, con IC 95 % hasta 1.22 (suave) y 1.24 (PRBS). Compatible con la discrepancia de instrumentos del circuito de R2 (§1, L5); no demostrado.
   - g1 difiere entre ramas: IC 0.40–0.59 (suave) y 0.59–0.70 (PRBS).
+
+## 2026-12-06
+
+Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-12 (mañanas), consecutivos según §2.4. Prefijo de archivos `P5v1.8_` desde el commit `d35b92a` de `banco-control-identificacion`.
+
+### K réplica 7 (11:26, P5 v1.8, commit `d35b92a`): **cumple, con perillas desplazadas**
+
+- Archivos: `P5v1.8_K_r7_run_18_Test_taken_at_2026-12-06_11-26-21_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r7.txt` (de `output.txt`, commit `abbed47` del banco), lecturas de los medidores DIN en `prueba K replica 7, 06 12 2026.txt`, logs en `logs_servidores_K_r7/`.
+- Inicio del tramo a las 11:33:49 (t = 447.6 s); termina con «Fin de la corrida K: 690 s». Caudal medio 300.3 L/h; T inlet 21.30 °C; T amb 22.47 °C. Muestreo de 2.19 s (mediana), máximo 2.73 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.27 / 9.21 | 7.79 / 7.78 | 9.00 / 9.07 | 8.40 / 8.50 |
+| Sola: diferencia | +0.6 % | +0.1 % | −0.7 % | −1.1 % |
+| Las 4: transmisor / DIN (A) | 8.66 / 8.64 | 7.17 / 7.12 | 8.26 / 8.33 | 7.70 / 7.84 |
+| Las 4: diferencia | +0.3 % | +0.7 % | −0.9 % | −1.8 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.8 %).
+- **Perillas desplazadas.** Con la misma tensión que en K r6 (215–224 V con cada resistencia sola), la corriente DIN con cada resistencia sola bajó respecto de K r6: R1 −1 %, **R2 −13 %**, R3 −4 %, R4 −7 %. Potencia total con las 4 encendidas ≈ 4.4 kW frente a ≈ 5.1 kW en K r6. Causa probable anotada por el autor: alguien movió las perillas de los reguladores de fase. §1.1 limita la calibración a la posición de las perillas del 27-11, así que **K r7 no habilita corridas del E-set**. Las perillas se devolvieron a la posición de K r6, con objetivo en cuentas N = N0 + S·I a partir de las corrientes de K r6 con las 4 encendidas (≈ 333 / 360 / 339 / 323), y se repitió K (réplica 8).
+- Canales estables (DE 0.01–0.03 A), sin lecturas en 0 ni en fondo de escala; con la resistencia apagada, ≤ 7 cuentas tras asentar el filtro RC.
+- Lectura DIN dudosa, que no entra en el criterio: R1 sola 1.15 kW, cuando I²·R ≈ 1.46 kW (posible error de lectura de «1.5»).
+- Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido (línea 901).
+
+### K réplica 8 (12:04, P5 v1.8, commit `abbed47`): **cumple** — K del día
+
+- Archivos: `P5v1.8_K_r8_run_18_Test_taken_at_2026-12-06_12-04-59_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r8.txt` (de `output.txt`, commit `bcda362` del banco), lecturas DIN en `prueba K replica 8, 06 12 2026.txt`, logs en `logs_servidores_K_r8/`.
+- Corrida tras devolver las perillas a la posición de K r6. Inicio del tramo a las 12:13:47 (t = 527.2 s); termina con «Fin de la corrida K: 690 s». Caudal medio 301.8 L/h; T inlet 21.28 °C; T amb 23.05 °C. Muestreo de 2.17 s (mediana), máximo 2.50 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.69 / 9.50 | 8.98 / 8.99 | 9.41 / 9.34 | 9.13 / 9.12 |
+| Sola: diferencia | +2.0 % | −0.2 % | +0.7 % | +0.1 % |
+| Las 4: transmisor / DIN (A) | 9.06 / 8.88 | 8.38 / 8.34 | 8.62 / 8.54 | 8.50 / 8.44 |
+| Las 4: diferencia | +2.0 % | +0.4 % | +0.9 % | +0.7 % |
+| Las 4: transmisor frente a K r6 | +3.0 % | +1.0 % | −0.1 % | +0.8 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 2.0 %). Es la K vigente para VB y VC del 06-12.
+- Potencia total con las 4 encendidas 5.23 kW frente a 5.11 kW en K r6 (+2.4 %): las condiciones de potencia vuelven a las de IS e IP. R1 quedó algo alta (+3.0 % en corriente con las 4); no se reajusta, porque eso exigiría otra K.
+- Canal de R4 sola: DE 0.13 A por la última muestra de la etapa (332 cuentas, ya en bajada); sin ella, plano en 351 cuentas (9.16 A, +0.4 % frente al DIN). Una muestra de 93 cuentas con R4 marcada apagada en t = 420.7 s es la subida registrada antes que el estado (desfase de escritura de bobinas, como en IP). Con la resistencia apagada y asentada, 4–8 cuentas. Sin lecturas en 0 ni en fondo de escala.
+- Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
+- Clasificación de K r7 y K r8 confirmada por el autor `[AUTOR, 2026-12-06]`.
