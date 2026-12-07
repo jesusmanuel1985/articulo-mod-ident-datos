@@ -511,3 +511,17 @@ Día 2 de validación (orden C → B, §2.4). Cableado de la v1.10 sin cambios d
 - Máscara K: 1 muestra distinta, en t = 481.5 s, al apagar R4: el comando ya estaba en 0 y el estado se actualizó en la muestra siguiente (escritura de las bobinas).
 - Canales estables (DE ≤ 0.034 A), sin lecturas en 0 ni en fondo de escala; apagadas y asentadas, 4–6 cuentas. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
 - Habilita VC r2 y luego VB r2.
+
+### VC réplica 2 (09:53, P5 v1.10, commit `4109760`): **completa, válida** `[AUTOR, 2026-12-07]`
+
+- Archivos: `P5v1.10_VC_r2_run_18_Test_taken_at_2026-12-07_09-53-55_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VC_r2.txt` (de `output.txt`, commit `16e6f13` del banco), logs en `logs_servidores_VC_r2/`. K del día: réplica 10 (cumple). Máscara C con `comando_V.csv`; primera del día 2 (C → B).
+- Reposo de 371 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras (v1.9); pendiente de T4 en los 300 s previos −0.045 °C/min (V2). Inicio del tramo a las 10:00:21; termina a las 11:40:19 con «Fin de la corrida VC: 6000 s».
+- T0 al inicio 20.67 °C; T amb al inicio 22.58 °C; **T amb media del tramo 23.09 °C** (tras los 900 s, 23.16 °C).
+- Validez:
+  - Muestreo de 2.23 s (mediana), máximo 4.03 s, sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara C: 4 muestras de estado distintas. En t = 0, el escalón desde el reposo apagado (§2.4, v1.9). En t = 511.7, 1707.7 y 2402.7 s, al encender R4: el comando ya estaba en 100 % y el estado se actualizó en la muestra siguiente (escritura de las bobinas). El comando no sale del archivo en más de 1 muestra seguida (V1).
+  - V3: T amb media 23.09 °C frente a 23.94 °C, la media de IS e IP; diferencia 0.85 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2268. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2268.**
+  - T1–T4 máx. 31.57 °C. Potencia total máx. 5.88 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.42 A, R2 8.97 A, R3 9.26 A, R4 8.85 A, ≈ 2.7 % bajo VC r1 en las cuatro por igual (tensión de red algo menor); Q_i se mide en cada muestra. No se calculó ninguna métrica de validación.
