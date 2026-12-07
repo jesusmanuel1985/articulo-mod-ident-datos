@@ -488,3 +488,26 @@ Primer día de validación (VB, VC). Días previstos: 06-12 (tarde), 07-12 y 08-
 
 - Día 1 (06-12): VB r1 y VC r1 válidas, en orden B → C.
 - Siguiente día de campaña (07-12), día 2: K r10, después VC r2 y luego VB r2 (orden C → B). Día 3 (08-12): K, VB r3 y VC r3 (B → C).
+
+## 2026-12-07
+
+Día 2 de validación (orden C → B, §2.4). Cableado de la v1.10 sin cambios desde K r9.
+
+### K réplica 10 (09:31, P5 v1.10, commit `6bd22a4`): **cumple** — K del día `[AUTOR, 2026-12-07]`
+
+- Archivos: `P5v1.10_K_r10_run_18_Test_taken_at_2026-12-07_09-31-31_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r10.txt` (de `output.txt`, commit `4109760` del banco), lecturas DIN en `prueba K replica 10, 07 12 2026.txt` (de `lecturas de los sensores para corrida K replica 10.txt`), logs en `logs_servidores_K_r10/`.
+- Reposo de 301 s con todo apagado (v1.9). Inicio del tramo a las 09:36:46; termina con «Fin de la corrida K: 690 s». Caudal medio 299.6 L/h; T inlet 21.16 °C; T amb 22.34 °C. Muestreo de 2.18 s (mediana), máximo 3.60 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.78 / 9.58 | 9.10 / 9.14 | 9.47 / 9.39 | 9.15 / 8.98 |
+| Sola: diferencia | +2.1 % | −0.5 % | +0.8 % | +1.8 % |
+| Las 4: transmisor / DIN (A) | 9.54 / 9.40 | 9.05 / 9.03 | 9.29 / 9.22 | 8.99 / 8.86 |
+| Las 4: diferencia | +1.5 % | +0.2 % | +0.7 % | +1.5 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 2.1 %).
+- Caída de corriente de cada resistencia al pasar de sola a las 4: −0.5 a −2.4 % (K r9: −1.2 a −1.9 %). Potencia con las 4: **5.96 kW** (K r9: 6.01 kW).
+- Transmisor de R1 frente a DIN, sola: +1.4 % (K r6), +2.0 % (K r8), +2.4 % (K r9), +2.1 % (K r10); no sigue subiendo.
+- Máscara K: 1 muestra distinta, en t = 481.5 s, al apagar R4: el comando ya estaba en 0 y el estado se actualizó en la muestra siguiente (escritura de las bobinas).
+- Canales estables (DE ≤ 0.034 A), sin lecturas en 0 ni en fondo de escala; apagadas y asentadas, 4–6 cuentas. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
+- Habilita VC r2 y luego VB r2.
