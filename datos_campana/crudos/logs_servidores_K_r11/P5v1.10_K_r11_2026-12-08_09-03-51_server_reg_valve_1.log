@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "c:\Users\PC2\OneDrive\Documents\Códigos Sistema de Control\server_reg_valve_1.py", line 901, in <module>
+    if len(data_valv3) == 0:
+       ^^^^^^^^^^^^^^^
+TypeError: len() of unsized object

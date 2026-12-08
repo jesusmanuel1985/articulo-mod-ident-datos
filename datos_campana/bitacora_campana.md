@@ -544,3 +544,27 @@ Día 2 de validación (orden C → B, §2.4). Cableado de la v1.10 sin cambios d
 
 - Día 2 (07-12): VC r2 y VB r2 válidas, en orden C → B.
 - Siguiente día de campaña (08-12), día 3: K r11, después VB r3 y luego VC r3 (orden B → C).
+
+## 2026-12-08
+
+Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios desde K r9.
+
+### K réplica 11 (09:03, P5 v1.10, commit `c9a411e`): **cumple** — K del día `[AUTOR, 2026-12-08]`
+
+- Archivos: `P5v1.10_K_r11_run_18_Test_taken_at_2026-12-08_09-03-51_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r11.txt` (de `output.txt`, commit `bc42c79` del banco), lecturas DIN en `prueba K replica 11, 08 12 2026.txt` (de `lecturas de los sensores para corrida K replica 11.txt`), logs en `logs_servidores_K_r11/`.
+- Reposo de 451 s con todo apagado (v1.9). Inicio del tramo a las 09:11:36; termina con «Fin de la corrida K: 690 s». Caudal medio 302.6 L/h; T inlet 20.24 °C; T amb 22.17 °C. Muestreo de 2.19 s (mediana), máximo 3.05 s. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.95 / 9.75 | 9.29 / 9.25 | 9.60 / 9.55 | 9.31 / 9.10 |
+| Sola: diferencia | +2.1 % | +0.4 % | +0.6 % | +2.3 % |
+| Las 4: transmisor / DIN (A) | 9.72 / 9.54 | 9.15 / 9.07 | 9.40 / 9.29 | 9.12 / 8.93 |
+| Las 4: diferencia | +1.8 % | +0.8 % | +1.2 % | +2.1 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 2.3 %).
+- Caída de corriente de cada resistencia al pasar de sola a las 4: −1.5 a −2.4 % (K r10: −0.5 a −2.4 %). Potencia con las 4: **6.12 kW** (K r10: 5.96 kW; tensión de red ≈ 1 % mayor).
+- Transmisor de R1 frente a DIN, sola: +2.4 % (K r9), +2.1 % (K r10), +2.1 % (K r11); estable.
+- Tendencia a vigilar: transmisor de R4 frente a DIN, sola, +1.1 % (K r9), +1.8 % (K r10), +2.3 % (K r11).
+- Máscara K: 1 muestra distinta, en t = 540.6 s, al encender las 4: el comando ya estaba en 100 % y el estado de R4 se actualizó en la muestra siguiente (escritura de las bobinas).
+- Canales estables (DE ≤ 0.018 A), sin lecturas en 0 ni en fondo de escala; apagadas y asentadas, 4–6 cuentas. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
+- Habilita VB r3 y luego VC r3.
