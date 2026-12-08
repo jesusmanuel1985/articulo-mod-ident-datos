@@ -568,3 +568,18 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 - Máscara K: 1 muestra distinta, en t = 540.6 s, al encender las 4: el comando ya estaba en 100 % y el estado de R4 se actualizó en la muestra siguiente (escritura de las bobinas).
 - Canales estables (DE ≤ 0.018 A), sin lecturas en 0 ni en fondo de escala; apagadas y asentadas, 4–6 cuentas. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
 - Habilita VB r3 y luego VC r3.
+
+### VB réplica 3 (09:27, P5 v1.10, commit `bc42c79`): **completa, válida** `[AUTOR, 2026-12-08]`
+
+- Archivos: `P5v1.10_VB_r3_run_18_Test_taken_at_2026-12-08_09-27-29_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VB_r3.txt` (de `output.txt`, commit `702eac1` del banco), logs en `logs_servidores_VB_r3/`. K del día: réplica 11 (cumple). Máscara B con `comando_V.csv`; primera del día 3 (B → C).
+- Reposo de 388 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras (v1.9); pendiente de T4 en los 300 s previos −0.044 °C/min (V2). Inicio del tramo a las 09:34:11; termina a las 11:14:11 con «Fin de la corrida VB: 6000 s».
+- T0 al inicio 20.28 °C; T amb al inicio 22.48 °C; **T amb media del tramo 23.06 °C** (tras los 900 s, 23.15 °C).
+- Validez:
+  - Muestreo de 2.20 s (mediana), máximo 2.66 s, sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara B: 1 muestra distinta, en t = 0 (escalón desde el reposo apagado, §2.4, v1.9); estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 23.06 °C frente a 23.94 °C, la media de IS e IP; diferencia 0.88 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2308. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2308.**
+  - T1–T4 máx. 36.60 °C. Potencia total máx. 6.16 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.52 A, R2 9.09 A, R3 9.34 A, R4 9.02 A, coherentes con K r11. No se calculó ninguna métrica de validación.
+- Con esta corrida se completan las 3 réplicas de la máscara B (n_rep = 3).
