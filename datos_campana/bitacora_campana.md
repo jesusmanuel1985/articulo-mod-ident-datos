@@ -583,3 +583,29 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
   - T1–T4 máx. 36.60 °C. Potencia total máx. 6.16 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
 - Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.52 A, R2 9.09 A, R3 9.34 A, R4 9.02 A, coherentes con K r11. No se calculó ninguna métrica de validación.
 - Con esta corrida se completan las 3 réplicas de la máscara B (n_rep = 3).
+
+### VC réplica 3 (11:17, P5 v1.10, commit `702eac1`): **completa, válida** `[AUTOR, 2026-12-08]`
+
+- Archivos: `P5v1.10_VC_r3_run_18_Test_taken_at_2026-12-08_11-17-59_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VC_r3.txt` (de `output.txt`, commit `e8d53fa` del banco), logs en `logs_servidores_VC_r3/`. K del día: réplica 11 (cumple). Máscara C con `comando_V.csv`; segunda del día 3 (B → C).
+- Reposo de 395 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras (v1.9); pendiente de T4 en los 300 s previos −0.047 °C/min (V2). Inicio del tramo a las 11:24:48; termina a las 13:04:48 con «Fin de la corrida VC: 6000 s».
+- T0 al inicio 21.23 °C; T amb al inicio 23.38 °C; **T amb media del tramo 23.68 °C** (tras los 900 s, 23.72 °C).
+- Validez:
+  - Muestreo de 2.23 s (mediana), máximo 2.72 s, sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara C: 1 muestra distinta, en t = 0 (escalón desde el reposo apagado, §2.4, v1.9); estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 23.68 °C frente a 23.94 °C, la media de IS e IP; diferencia 0.26 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2281. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2281.**
+  - T1–T4 máx. 30.83 °C. Potencia total máx. 6.00 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.50 A, R2 9.06 A, R3 9.31 A, R4 8.95 A, coherentes con K r11 y VB r3. No se calculó ninguna métrica de validación.
+
+### Cierre de la validación `[AUTOR, 2026-12-08]`
+
+| Día | Orden | K | B (muestras útiles) | C (muestras útiles) | T amb media B / C (°C) |
+|---|---|---|---|---|---|
+| 06-12 | B → C | r9 | VB r1 (2274) | VC r1 (2281) | 22.92 / 23.19 |
+| 07-12 | C → B | r10 | VB r2 (2267) | VC r2 (2268) | 23.65 / 23.09 |
+| 08-12 | B → C | r11 | VB r3 (2308) | VC r3 (2281) | 23.06 / 23.68 |
+
+- 6 de 6 corridas de validación válidas; n_rep = 3 por máscara; 3 días consecutivos con el orden alternado de §2.4. Todas con P5 v1.10 (cableado de una resistencia por circuito) y reposo apagado (v1.9).
+- Desviaciones del bloque de validación: desviación 5 (VB r1, intento 2, no consume N; P5 §8) y horario de VC r1 (terminó a las 18:35:55; §2.4). VB r1 intento 1: INV común, consumió N.
+- Ninguna métrica de validación calculada hasta este cierre. Siguiente paso: evaluación de C0 y C1 con los modelos congelados (§5.0), cuando el autor lo indique.
