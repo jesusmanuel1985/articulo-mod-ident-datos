@@ -96,6 +96,168 @@
           "archivo": "P5_Diseno_v1.9.md"
         }
       ]
+    },
+    "P6": {
+      "validacion": {
+        "estado": "adquisición cerrada",
+        "fecha_cierre": "2026-12-08",
+        "autor": "Jesús García",
+        "n_rep_por_mascara": 3,
+        "dias": [
+          {
+            "fecha": "2026-12-06",
+            "orden": "B → C",
+            "K": "r9"
+          },
+          {
+            "fecha": "2026-12-07",
+            "orden": "C → B",
+            "K": "r10"
+          },
+          {
+            "fecha": "2026-12-08",
+            "orden": "B → C",
+            "K": "r11"
+          }
+        ],
+        "corridas": [
+          {
+            "corrida": "VB",
+            "replica": 1,
+            "mascara": "B",
+            "fecha": "2026-12-06",
+            "inicio_tramo": "15:02:29",
+            "fin_tramo": "16:42:28",
+            "version_P5": "v1.10",
+            "commit_banco": "6899797",
+            "K_vigente": "K r9",
+            "part_1": "P5v1.10_VB_r1_run_18_Test_taken_at_2026-12-06_14-55-47_part_1.csv",
+            "sha256_part_1": "8f5d3a2d5a93fa852ccbb6c68c8846a00ff261a912ac6da9b270f3becf5c0a81",
+            "part_2": "P5v1.10_VB_r1_run_18_Test_taken_at_2026-12-06_14-55-47_part_2.csv",
+            "sha256_part_2": "d45d6ebb26691b873d55cf1d9a24aed3367803ffcdc66921b252e3e949fe1ddd",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2274,
+            "T_amb_media_tramo": 22.92
+          },
+          {
+            "corrida": "VC",
+            "replica": 1,
+            "mascara": "C",
+            "fecha": "2026-12-06",
+            "inicio_tramo": "16:55:56",
+            "fin_tramo": "18:35:55",
+            "version_P5": "v1.10",
+            "commit_banco": "f5787bd",
+            "K_vigente": "K r9",
+            "part_1": "P5v1.10_VC_r1_run_18_Test_taken_at_2026-12-06_16-49-37_part_1.csv",
+            "sha256_part_1": "474539bc7b83ec2682bd43ebb1204e004a4d821fb1d1bc2048df2f0f66f0be1c",
+            "part_2": "P5v1.10_VC_r1_run_18_Test_taken_at_2026-12-06_16-49-37_part_2.csv",
+            "sha256_part_2": "b5fe310b8d472e5c64d362b789e2e4d144ae4c746e31ed9cc99918fe236fc4f3",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2281,
+            "T_amb_media_tramo": 23.19
+          },
+          {
+            "corrida": "VC",
+            "replica": 2,
+            "mascara": "C",
+            "fecha": "2026-12-07",
+            "inicio_tramo": "10:00:21",
+            "fin_tramo": "11:40:19",
+            "version_P5": "v1.10",
+            "commit_banco": "4109760",
+            "K_vigente": "K r10",
+            "part_1": "P5v1.10_VC_r2_run_18_Test_taken_at_2026-12-07_09-53-55_part_1.csv",
+            "sha256_part_1": "d48ccea8017b64c85d70e34a2d692e87e34d5173683bddf89e72b0b26f36242a",
+            "part_2": "P5v1.10_VC_r2_run_18_Test_taken_at_2026-12-07_09-53-55_part_2.csv",
+            "sha256_part_2": "7d5659886d6e2ba77813a1c54bf232730943fc2f8513fd1d216953d4a8343e30",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2268,
+            "T_amb_media_tramo": 23.09
+          },
+          {
+            "corrida": "VB",
+            "replica": 2,
+            "mascara": "B",
+            "fecha": "2026-12-07",
+            "inicio_tramo": "11:52:57",
+            "fin_tramo": "13:32:57",
+            "version_P5": "v1.10",
+            "commit_banco": "16e6f13",
+            "K_vigente": "K r10",
+            "part_1": "P5v1.10_VB_r2_run_18_Test_taken_at_2026-12-07_11-44-05_part_1.csv",
+            "sha256_part_1": "75fa64e75467340e3d34044c6846a325b76db448698aaf877b6fdecde934f6fa",
+            "part_2": "P5v1.10_VB_r2_run_18_Test_taken_at_2026-12-07_11-44-05_part_2.csv",
+            "sha256_part_2": "e51f3f76cf6f4e2d5d1eec199ec9fc8565f77aa2e399812845c9d7314eeda9de",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2267,
+            "T_amb_media_tramo": 23.65
+          },
+          {
+            "corrida": "VB",
+            "replica": 3,
+            "mascara": "B",
+            "fecha": "2026-12-08",
+            "inicio_tramo": "09:34:11",
+            "fin_tramo": "11:14:11",
+            "version_P5": "v1.10",
+            "commit_banco": "bc42c79",
+            "K_vigente": "K r11",
+            "part_1": "P5v1.10_VB_r3_run_18_Test_taken_at_2026-12-08_09-27-29_part_1.csv",
+            "sha256_part_1": "67042af2f6121f2e05d90f5903e2da6bafcc8e2e6386ffd83d39e50bf845098b",
+            "part_2": "P5v1.10_VB_r3_run_18_Test_taken_at_2026-12-08_09-27-29_part_2.csv",
+            "sha256_part_2": "c7d5b5226fe60f773869ed552c250a5364d93ddda08cf6bfe60399984fad8244",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2308,
+            "T_amb_media_tramo": 23.06
+          },
+          {
+            "corrida": "VC",
+            "replica": 3,
+            "mascara": "C",
+            "fecha": "2026-12-08",
+            "inicio_tramo": "11:24:48",
+            "fin_tramo": "13:04:48",
+            "version_P5": "v1.10",
+            "commit_banco": "702eac1",
+            "K_vigente": "K r11",
+            "part_1": "P5v1.10_VC_r3_run_18_Test_taken_at_2026-12-08_11-17-59_part_1.csv",
+            "sha256_part_1": "3b72eaf61af3bd7ecf9f514a789a5b3273daf928947077954d1bb6eceae02133",
+            "part_2": "P5v1.10_VC_r3_run_18_Test_taken_at_2026-12-08_11-17-59_part_2.csv",
+            "sha256_part_2": "7432e661e517035ee089ab13984029ee1a1a87ab47db98f1eddf0bf08d4cf600",
+            "veredicto": "VÁLIDA",
+            "muestras_utiles": 2281,
+            "T_amb_media_tramo": 23.68
+          }
+        ],
+        "intentos_invalidos": [
+          {
+            "corrida": "VB",
+            "replica": 1,
+            "intento": 1,
+            "version_P5": "v1.8",
+            "fecha": "2026-12-06",
+            "veredicto": "INV común (disparo térmico del automático), consume N",
+            "analizada": false
+          },
+          {
+            "corrida": "VB",
+            "replica": 1,
+            "intento": 2,
+            "version_P5": "v1.9",
+            "fecha": "2026-12-06",
+            "veredicto": "INV, no consume N (desviación 5, P5 v1.10 §7.3 y §8)",
+            "analizada": false
+          }
+        ],
+        "desviaciones": [
+          "Desviación 5 (P5 v1.10 §8): VB r1 intento 2 no consume N",
+          "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
+        ],
+        "metricas_calculadas": false,
+        "siguiente_paso": "Evaluación de C0 y C1 con los modelos congelados (P5 §5.0), cuando el autor lo indique",
+        "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)"
+      }
     }
   },
   "artefactos": {
