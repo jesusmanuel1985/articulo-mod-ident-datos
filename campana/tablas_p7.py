@@ -1,7 +1,7 @@
 """Tablas del F-set de P7 impresas como LaTeX para pegarlas en manuscrito/manuscrito.tex.
 
 Uso: python tablas_p7.py            # T3 (RMSE_H por réplica)
-     python tablas_p7.py --supl     # S-T1 (K diarias, desde la bitácora) y S-T2 (parámetros, desde estimacion.json)
+     python tablas_p7.py --supl     # S-T1 (K diarias, desde los crudos y k_lecturas_din.csv) y S-T2 (estimacion.json)
 
 Lee campana/resultados/v5.json y c0_c1.json (resultados de P6, con hash registrado en la bitácora). El manuscrito
 es un único archivo .tex: este script no escribe archivos LaTeX; imprime el bloque para pegarlo y sirve para
@@ -44,24 +44,38 @@ def main():
     print("\n".join(filas))
 
 
+S_CAL = (37.31, 42.88, 38.75, 37.87)        # calibración de corriente del 27-11 (cuentas/A)
+N0_CAL = (5.05, 4.15, 4.22, 4.05)           # cuentas a corriente nula
+
+
+def corriente_transmisor(ruta):
+    """Media de la corriente del transmisor desde los 25 s de cada etapa de K (protocolo de 690 s)."""
+    import csv as _csv
+    filas = [r for r in _csv.DictReader(open(ruta, encoding="utf-8")) if r["fase"] == "ensayo"]
+    t = [float(r["t_corrida (s)"]) for r in filas]
+    I = [[(float(r[f"Current sensor {k}"]) / 0.02 - N0_CAL[k - 1]) / S_CAL[k - 1] for k in range(1, 5)] for r in filas]
+    media = lambda idx, k: sum(I[i][k] for i in idx) / len(idx)
+    sola = [media([i for i, x in enumerate(t) if 60 + 120 * k + 25 <= x < 120 + 120 * k], k) for k in range(4)]
+    idx4 = [i for i, x in enumerate(t) if 565 <= x < 630]
+    return {"sola": sola, "las4": [media(idx4, k) for k in range(4)]}
+
+
 def k_diarias():
-    """S-T1: diferencia transmisor − DIN (%) de K r3–r11, leída de las tablas de la bitácora."""
-    txt = (RAIZ / "datos_campana" / "bitacora_campana.md").read_text(encoding="utf-8")
-    bloques = re.split(r"\n### ", txt)
+    """S-T1: diferencia transmisor − DIN (%) de K r3–r11, desde los CSV crudos y datos_campana/k_lecturas_din.csv."""
+    import csv as _csv
+    din = {}
+    for r in _csv.DictReader(open(RAIZ / "datos_campana" / "k_lecturas_din.csv", encoding="utf-8")):
+        din[(int(r["replica"]), r["etapa"], int(r["resistencia"]))] = float(r["A"])
+    crudos = RAIZ / "datos_campana" / "crudos"
     filas = []
-    for b in bloques:
-        m = re.match(r"K réplica (\d+) \((\d\d:\d\d), P5 (v[\d.]+)", b)
-        if not m:
-            continue
-        dif = {}
-        for etapa in ("Sola", "Las 4"):
-            mm = re.search(rf"\| {etapa}: diferencia \| (.+?) \|\n", b)
-            dif[etapa] = [x.strip().replace("*", "").replace(" %", "").replace("−", "-").replace("+", "")
-                          for x in mm.group(1).split("|")]
-        cumple = "Met" if all(abs(float(x)) <= 5 for e in dif.values() for x in e) else "Not met"
-        cel = " & ".join(f(float(x), 1) for x in dif["Sola"] + dif["Las 4"])
-        filas.append(f"r{m.group(1)} & {m.group(3)} & {cel} & {cumple} \\\\")
-    print("% --- S-T1 generada por campana/tablas_p7.py --supl (no editar a mano) ---")
+    for n in range(3, 12):
+        ruta = next(crudos.glob(f"P5v*_K_r{n}_run_18_*_part_1.csv"))
+        version = ruta.name.split("_")[0][2:]
+        tr = corriente_transmisor(ruta)
+        dif = [100 * (tr[e][k] / din[(n, e, k + 1)] - 1) for e in ("sola", "las4") for k in range(4)]
+        cumple = "Met" if all(abs(round(x, 1)) <= 5 for x in dif) else "Not met"
+        filas.append(f"r{n} & {version} & " + " & ".join(f(x, 1) for x in dif) + f" & {cumple} \\\\")
+    print("% --- S-T1 generada por campana/tablas_p7.py --supl desde los crudos (no editar a mano) ---")
     print("\n".join(filas))
 
 

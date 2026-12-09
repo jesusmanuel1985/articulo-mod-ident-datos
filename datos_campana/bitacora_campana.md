@@ -740,3 +740,11 @@ RMSE_H en °C.
 
 - `P7_Estructura_figuras.md` (SHA-256 `ee35d72f07c4635806d35510deb61c8b204cb70457c4f4c2eb2d74528b4c60cd`): esqueleto argumental, matriz de anclas (C0 en F4b), F1–F5 (`figuras/`, `campana/figuras_p7.py`), T1–T3 en el manuscrito único `manuscrito/manuscrito.tex` (T3 con `campana/tablas_p7.py`), suplementario y verificación R1–R12, sin FSD.
 - Figuras contrastadas con la bitácora y los JSON de P6. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).
+
+### Tabla S1 calculada desde los crudos; dos diferencias con las tablas de K de la bitácora `[2026-12-09]`
+
+- Las lecturas DIN de K r3–r11 se pasaron a `datos_campana/k_lecturas_din.csv` con `campana/transcribir_din_k.py` (8 lecturas por archivo, con el SHA-256 del `.txt` de origen); los amperios coinciden con los de las tablas de K de esta bitácora. La Tabla S1 del manuscrito se calcula ahora desde los CSV crudos de K (media desde los 25 s de cada etapa, hasta el fin de la etapa según la máscara de K) y ese CSV, sin leer la bitácora.
+- Diferencias con las tablas de K registradas, sin efecto en ninguna clasificación (todas siguen dentro del 5 %):
+  - K r7, R4 con las 4: −1.7 % (la bitácora, −1.8 %, dividió valores ya redondeados: 7.70/7.84).
+  - K r8, R4 sola: +0.5 % (la bitácora, +0.1 %, incluyó la muestra de t = 480.4 s, con la etapa ya terminada y la corriente bajando; la entrada de K r8 ya anotaba 9.16 A y +0.4 % sin esa muestra).
+- Los valores de la Tabla S1 son los calculados desde los crudos.

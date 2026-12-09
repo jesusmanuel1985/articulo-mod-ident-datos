@@ -130,7 +130,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | T1 | `manuscrito/manuscrito.tex` (`tab:robustness`) | a mano desde la bitácora y P5 §7–§8 | Métodos |
 | T2 | `manuscrito/manuscrito.tex` (`tab:parity`) | a mano desde la bitácora y P5 §6 | Métodos |
 | T3 | `manuscrito/manuscrito.tex` (`tab:rmse`) | `campana/tablas_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (soporte de C0, C1, E4) |
-| Tabla S1 (S-T1) | `manuscrito/manuscrito.tex` (`tab:s-k`) | `campana/tablas_p7.py --supl` (tablas de K de la bitácora) | Suplementario |
+| Tabla S1 (S-T1) | `manuscrito/manuscrito.tex` (`tab:s-k`) | `campana/tablas_p7.py --supl` (CSV crudos de K y `datos_campana/k_lecturas_din.csv`) | Suplementario |
 | Tablas S2 y S3 (S-T2) | `manuscrito/manuscrito.tex` (`tab:s-bil`, `tab:s-fopdt`) | `campana/tablas_p7.py --supl` (`estimacion.json`) | Suplementario |
 | Tabla S4 (S-T3) | `manuscrito/manuscrito.tex` (`tab:s-energy`) | a mano desde `estimacion.json` y la bitácora (C7) | Suplementario |
 | Tabla S5 (S-T4) | `manuscrito/manuscrito.tex` (`tab:s-prereg`) | a mano desde P5 (historial), `estado.json` y la bitácora | Suplementario |
