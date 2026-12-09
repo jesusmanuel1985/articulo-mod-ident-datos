@@ -62,18 +62,35 @@
 
 \subsection{Test bench}
 \label{sec:bench}
-% Cuatro colectores emulados con resistencias; caudal manipulado; PT100 T0--T4; caudalímetro.
-% Potencia medida Q_i = estado_i R_i I_i^2 (E8, S1); calibración de corriente y K diaria; cableado de la v1.10.
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+The test bench consists of four FP3.0E flat-plate collectors connected in series, with a water inventory of about 9.5~L. Heat is supplied by one electric heater per collector, switched on or off (0 or 100\%) by a LOGO!8 programmable controller through solid-state relays, so the heaters emulate the solar input of each collector as a binary signal. The manipulated flow rate is set through the internal flow-control loop of the bench, with commands restricted to 200--400~L/h. Class A PT100 sensors ($\pm 0.15$~\si{\celsius}) measure the inlet temperature $T_0$ and the outlet temperature of each collector, $T_1$--$T_4$; the flow meter has a resolution of 23.47~L/h and an accuracy of about 1\%; a separate sensor records the ambient temperature $T_\mathrm{amb}$. All variables are logged without filtering every $T_s \approx 2.2$~s.
+
+The heater power enters every model as a measured signal, $Q_i(t) = s_i(t)\,R_i\,I_i(t)^2$, where $s_i \in \{0,1\}$ is the heater state, $R_i$ the cold resistance (17.2, 17.7, 17.6 and 17.6~\si{\ohm}) and $I_i$ the current measured by a transmitter (0--20~A input) behind a first-order filter with a time constant of about 5~s. A nominal power would not be adequate: the phase-angle regulators remain in the circuit and the mains voltage drops when several heaters are on, so the power of each heater falls from 1.5--1.6~kW when it runs alone to 1.3--1.4~kW with the four heaters on. The transmitters were calibrated on 27 November 2026 against panel (DIN-rail) meters, with an RMS error of at most 0.044~A. The calibration was checked at the start of every campaign day (run K) by comparing transmitter and meter currents for each heater alone and with the four heaters on; the eight comparisons had to agree within 5\% before any other run of that day (Supplementary Table~\ref{tab:s-k}). The panel meters are not certified, so the absolute scale of the power is not traceable (limitation L5); a constant scale error per heater is absorbed by the identified gain $g_i$ and is the same for all models.
+
+During the validation runs each heater was supplied from a separate 16~A circuit. Before that, two heaters shared each circuit, and a thermal trip of a breaker interrupted two validation attempts (Table~\ref{tab:robustness}); the change only modified the outlets that supply the relays, and the run K after rewiring met the criterion.
 
 \subsection{Models}
 \label{sec:models}
-% Bilineal por etapa (S4), T_amb medida, desfases b_i de NL (§5.6), retardo global; FOPDT multientrada.
-% Estimación por error de simulación con el código congelado (SHA-256), bootstrap por bloques.
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+The bilinear model is the stage-wise energy balance used for collector fields with manipulated flow \citep{Roca2008,Ampuno2018,Ampuno2019}, written in absolute variables:
+\begin{equation}
+C_i \frac{\mathrm{d}T_i}{\mathrm{d}t} = \dot m\, c_p \left(T_{i-1} - T_i\right) + g_i Q_i - h_i \left(T_i - T_\mathrm{amb}\right), \qquad i = 1,\dots,4,
+\label{eq:bilinear}
+\end{equation}
+where $\dot m$ is the measured mass flow rate, $c_p = 4181$~J/(kg\,K), $T_0$ is the measured inlet temperature and $T_\mathrm{amb}$ the measured ambient temperature. The parameters of each stage are the heat capacity $C_i$, the power gain $g_i$ and the loss coefficient $h_i$. A single transport delay $d$ applies to all inputs. Each sensor reads $T_i + b_i$, where the offset $b_i$ relative to the inlet sensor was fixed beforehand as the mean of $T_i - T_0$ over the six zero-power windows of the NL runs and subtracted from $T_1$--$T_4$ in every run (Supplementary Table~\ref{tab:s-energy}).
+
+The model was estimated by minimising the free-simulation error of $T_1$--$T_4$ over each identification run after its first 900~s, with $d$ searched on a grid from 0 to 200~s in steps of $T_s$ and, for each $d$, ten random starting points with a fixed seed and bounds $C_i \in [1, 200]$~kJ/K, $g_i \in [0.1, 1.5]$ and $h_i \in [0, 500]$~W/K. Temperatures were interpolated on a uniform 2.2~s grid, flow rate and power were held between samples, and the equations were integrated with the implicit Euler method. Parameter uncertainty was obtained with a block bootstrap \citep{Kunsch1989}: the useful record was split into five blocks of about 1000~s, each simulated from the temperatures measured at its start, and 200 resamples were re-estimated from the optimum with $d$ fixed; 95\% intervals are percentiles. The same procedure produced the bilinear model of each branch: smooth (from run IS) and PRBS (from run IP).
+
+The linear rival is a first-order-plus-dead-time (FOPDT) model of $T_4$ with five channels---measured flow rate and the four heater powers---each with its own gain, time constant and delay, in deviation variables around the operating point of the PRBS run \citep{Ljung1999}. It was estimated on the PRBS data with the same free-simulation criterion, delays on the same 0--200~s grid and a coordinate search over channels. $T_0$ and $T_\mathrm{amb}$ are not FOPDT inputs; in deviation variables a constant sensor offset cancels.
+
+The three models were estimated and frozen on 3 December 2026, before any validation run was acquired; no model was refitted afterwards. The parameters are given in Supplementary Tables~\ref{tab:s-bil} and~\ref{tab:s-fopdt}.
 
 \subsection{Excitation signals and cloud masks}
 \label{sec:signals}
-% Rama suave (C2): tasa <= 2 L/(h s), saltos >= 100 L/h, 200--400 L/h. PRBS. Secuencia PI de validación.
-% Máscaras A (identificación), B y C (validación), mismo procedimiento con semillas distintas (Fig. 1).
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+The two identification branches use the same flow range and the same heater mask (Fig.~\ref{fig:signals}). The smooth command visits random levels in \{200, 250, 300, 350, 400\}~L/h with dwell times of 300--900~s, joined by ramps of 1.8~L/(h\,s), below the limit of 2~L/(h\,s) that defines a smooth signal in this work; consecutive levels differ by at least 100~L/h. This rate limit corresponds to the largest command rate produced by the PI flow controller of the bench in normal operation. The PRBS switches between 200 and 400~L/h with a 6-bit register (63 bits) and a clock of 90~s, repeated until 6000~s, and changes level at the rate allowed by the hardware \citep{Braun2002,Rivera2009}. Both commands were generated with fixed seeds before the campaign.
+
+A heater mask is the on/off sequence of each heater during a run and plays the role of clouds. Each mask switches every heater independently, with random dwell times of 300--900~s and at least six transitions per heater in 6000~s. Mask A was used in both identification runs; masks B and C, used in validation, were generated with the same procedure and different seeds. The validation flow command is the sequence that the bench PI controller produced in closed loop during a recording run (PS), replayed in open loop in every validation run.
 
 \begin{figure}[htbp]
 \centering
@@ -84,17 +101,40 @@
 
 \subsection{Experimental protocol}
 \label{sec:protocol}
-% Matriz de corridas, K diaria, reposo con todo apagado, compuertas V1--V5, exclusiones, horario.
-% Validación: 3 días consecutivos con orden alternado de B y C; n_rep = 3 por máscara.
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+The campaign comprised a daily run K, three non-linearity runs (NL), the two identification runs (IS and IP) and six validation runs, three per mask (VB and VC). Each NL run held the flow at 200, 400 or 300~L/h, in that pre-drawn order, and switched the four heaters together through plateaus of 1200~s off, on and off. IS and IP were run on the same day, one after the other, in a pre-drawn order. The validation runs took place on three consecutive days with alternating mask order (B then C, C then B, B then C), so that neither the day nor the time of day coincides with a mask.
+
+Before every run the bench was held at 300~L/h with all heaters off until the least-squares slope of $T_4$ over the last 300~s was below 0.05~\si{\celsius}/min in absolute value. The first 900~s of each run (about four times the dominant time constant) were discarded from every analysis. A run was invalid (INV) if it violated any of the gates fixed before the campaign: V1, physical integrity (sample loss above 2\%, a saturated or out-of-range PT100, the command off its file for more than one consecutive sample, or $T_1$--$T_4 \ge 48$~\si{\celsius}); V2, the rest criterion above; V3, parity of ambient and inlet temperatures (Section~\ref{sec:parity}); and V4, more than 5\% of samples excluded after the transient (samples with sensor faults, flow commands above 400~L/h or measured flow above 420~L/h). Each planned run had one retry; interruptions caused by an identified external load did not consume it.
 
 \subsection{Metric, uncertainty and pre-registered decision rules}
 \label{sec:metric}
-% RMSE_H a H = 1000 s (§5.1), u_comb (GUM, §5.2), regla de C0 con margen M = max(1.5 R_p, R_p + 0.5 °C) (§5.3),
-% regla de C1 (§5.4), V5 (§4.1). Todo congelado antes de adquirir la validación; scripts fijados con hash.
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+The metric is the root-mean-square error of $T_4$ predicted $H = 1000$~s ahead, RMSE$_H$, the horizon relevant for the model predictive controller intended for the bench. At every instant $t$ of a validation run from 900~s to the end minus $H$, each bilinear model was initialised with the temperatures measured at $t$, corrected by $b_i$, and simulated over $H$ with the measured inputs; the FOPDT model was simulated over the whole run and anchored to the measurement, $\hat T_4(t+H) = T_4(t) + y(t+H) - y(t)$, so that all models start from the measured $T_4(t)$. Persistence, $\hat T_4(t+H) = T_4(t)$, serves as the reference of no model. On the 2.2~s grid, $H$ is 455 steps (1001~s) and each run provides 1864 instants. RMSE$_H$ is computed per replicate and averaged over the three replicates of each mask.
+
+Gate V5 checks that the reference of C0, the bilinear-PRBS model, predicts well on data it did not see: per mask, its mean RMSE$_H$ must be lower than that of persistence, and the mean over replicates of FIT$_H = 1 - \mathrm{RMSE}_H / s(T_4)$, with $s(T_4)$ the standard deviation of the measured $T_4$ at the predicted instants, must be at least 50\%. A failure in either mask would invalidate the identification.
+
+For C0, $d_j = \mathrm{RMSE}_{H,j}(\text{smooth}) - \mathrm{RMSE}_{H,j}(\text{PRBS})$ is the paired difference in replicate $j$ and $\bar d$ its mean over the replicates of a mask. Its combined standard uncertainty follows the GUM \citep{GUM2008}: $u_\mathrm{comb} = \sqrt{u_A^2 + u_B^2}$, with $u_A = \sigma_d / \sqrt{3}$ from the spread between replicates and $u_B = |\bar e_s / R_s - \bar e_p / R_p|\, u_T$ from a common bias of the $T_4$ sensor, where $u_T = 0.15/\sqrt{3}$~\si{\celsius}, $\bar e$ is the mean error and $R$ the mean RMSE$_H$ of each model. The non-inferiority margin is $M = \max(1.5 R_p,\, R_p + 0.5~\si{\celsius})$, so $m = M - R_p$. Per mask, C0 is inconclusive if $\sigma_d > m/2$; otherwise it is supported if $\bar d + u_\mathrm{comb} \le m$, refuted if $\bar d - u_\mathrm{comb} > m$ and inconclusive in between. The two masks combine as follows: supported in both, C0 is supported; refuted in both, refuted; supported in one mask only, partially supported (PAR) and restricted to that mask; refuted in one and inconclusive in the other, or inconclusive in both, inconclusive. The masks B and C were declared as the subsets for a partial outcome before any data were acquired.
+
+C1 uses the same construction with $d_{1,j} = \mathrm{RMSE}_{H,j}(\text{bilinear, PRBS}) - \mathrm{RMSE}_{H,j}(\text{FOPDT})$: supported if $\bar d_1 + u_\mathrm{comb} < 0$, refuted if $\bar d_1 - u_\mathrm{comb} \ge 0$ and inconclusive otherwise. C7 compares the static gain $K = \Delta T_4/\Delta Q$ of the NL runs, estimated from the last 300~s of each plateau with both switching edges, and is supported if the lower bound of the expanded interval ($k = 2$) of $K(200)/K(400)$ exceeds 1.5 and $K$ decreases from 200 to 300 to 400~L/h. C3 (exploratory) is supported if the 95\% bootstrap intervals of the heat capacities $C_i$ of both branches overlap.
+
+All rules were fixed in the frozen design before the data they govern were acquired (Supplementary Table~\ref{tab:s-prereg}). The scripts that evaluate V5, C0 and C1 were fixed, with their SHA-256 recorded, and tested on identification data only before they read the validation runs once.
 
 \subsection{Parity and robustness log}
 \label{sec:parity}
-% Tabla de paridad (Table 2) y log de robustez (Table 1): corridas INV, N consumido, desviaciones.
+% [P8: borrador de Claude desde P5 v1.11; pendiente de revisión del autor]
+Table~\ref{tab:parity} lists the parity conditions of the comparisons. The two identification runs used the same mask, range, day, acquisition code and power conversion, and the same estimation code; their mean ambient temperatures differed by 0.40~\si{\celsius}, their initial inlet temperatures by 0.72~\si{\celsius} and their numbers of useful samples by 0.79\%. The mean ambient temperature of every validation run was within 1.02~\si{\celsius} of the mean of the identification runs, against a tolerance of 5~\si{\celsius}.
+
+Table~\ref{tab:robustness} logs every run of the campaign. Eight runs or attempts were invalid or failed the daily check: two early K runs before the current calibration, two K runs on 1 December (a loose contact in one current channel and a suspected meter reading), one NL attempt and one IP attempt interrupted by external loads, and two validation attempts interrupted by the breaker trips described above. Five deviations from the methodology were declared in the design as they arose and are listed under Table~\ref{tab:robustness}; none changed a validity gate, a decision rule or the data of a valid run. Two valid runs ended after the planned daily time window, which is not a validity gate. Pilot runs (P and PS) are not part of the evidence.
+
+\subsection{Transparency statement}
+\label{sec:transparency}
+% [NO DELEGABLE: redacta el autor (R13 de P8). Contenido mínimo:]
+% - Etiqueta de cada claim: C0, C1, C2 y C7 confirmatorios; C3 y C4 exploratorios.
+% - Modo A: los datos de validación no se habían adquirido al fijar las reglas (Tabla S5); ningún dato visto al formular los claims.
+% - Fechas: diseño congelado v1 (4 nov) frente a la primera adquisición del E-set (27 nov); modelos congelados (3 dic) frente a la validación (6–8 dic).
+% - Desviaciones 1–5 (Tabla 1) y desviaciones de horario.
+% - Preregistro: versiones en control de versiones desde el 13 nov; v1–v1.2 anteriores; sin registro externo previo.
+% - Uso de IA (política de Elsevier): asistencia en diseño, código de análisis, figuras, tablas y borradores de texto; ver registro preparado por Claude.
 
 \begin{table}[htbp]
 \centering
