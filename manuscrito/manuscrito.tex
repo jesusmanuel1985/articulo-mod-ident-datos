@@ -1,0 +1,246 @@
+\documentclass[preprint,10pt,times]{elsarticle}
+% Preámbulo tomado del artículo anterior del autor (paper-banco-prueba2026/paper_banco_pruebas.tex).
+% Manuscrito único del Estudio 1: secciones según el F-set de P7 (P7_Estructura_figuras.md); el texto se redacta en P8.
+
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\graphicspath{{../figuras/}}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{natbib}
+\usepackage[none]{hyphenat}
+\usepackage{siunitx}
+\sloppy
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{xurl}
+\usepackage{longtable}
+\usepackage{lineno}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\bibliographystyle{elsarticle-num}
+
+\begin{document}
+
+\begin{frontmatter}
+\linenumbers
+\title{[TITLE -- to be decided by the authors]}
+
+\author[inst1]{[Author 1]\corref{cor1}}
+\ead{[email]}
+\cortext[cor1]{Corresponding author}
+\author[inst1]{[Author 2]}
+\address[inst1]{[Affiliation]}
+
+\begin{abstract}
+% P8: problema, diseño preregistrado, resultados (C0 PAR, C1, C7), límites.
+[Abstract -- P8]
+\end{abstract}
+
+\begin{keyword}
+[keyword 1] \sep [keyword 2] \sep [keyword 3]
+\end{keyword}
+\end{frontmatter}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% Contexto X1--X5 con sus R# (P2): X1 baja perturbación igual o mejor con modelos lineales en la entrada;
+% X2 estructura bilineal de campos de colectores; X3 igual error de predicción no implica igual control;
+% X4 señales plant-friendly; X5 el banco comparte la estructura bilineal.
+% Motivación de P1: ensayos escasos en plantas solares; la excitación persistente degrada el control.
+% Brecha y enunciado de novedad de P1 (aprobado el 2026-11-03). Pregunta H0.
+
+% =====================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Test bench}
+\label{sec:bench}
+% Cuatro colectores emulados con resistencias; caudal manipulado; PT100 T0--T4; caudalímetro.
+% Potencia medida Q_i = estado_i R_i I_i^2 (E8, S1); calibración de corriente y K diaria; cableado de la v1.10.
+
+\subsection{Models}
+\label{sec:models}
+% Bilineal por etapa (S4), T_amb medida, desfases b_i de NL (§5.6), retardo global; FOPDT multientrada.
+% Estimación por error de simulación con el código congelado (SHA-256), bootstrap por bloques.
+
+\subsection{Excitation signals and cloud masks}
+\label{sec:signals}
+% Rama suave (C2): tasa <= 2 L/(h s), saltos >= 100 L/h, 200--400 L/h. PRBS. Secuencia PI de validación.
+% Máscaras A (identificación), B y C (validación), mismo procedimiento con semillas distintas (Fig. 1).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F1_senales.pdf}
+\caption{Excitation signals. (a) Flow-rate command of the PRBS (IP) and smooth (IS) identification runs; dashed lines mark the 200--400~L/h range, and the maximum rate of the smooth command is 1.8~L/(h\,s) against a limit of 2~L/(h\,s). (b) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. (c) Cloud masks: on-time of each heater for mask A (identification, both branches) and masks B and C (validation), generated with the same procedure and different seeds.}
+\label{fig:signals}
+\end{figure}
+
+\subsection{Experimental protocol}
+\label{sec:protocol}
+% Matriz de corridas, K diaria, reposo con todo apagado, compuertas V1--V5, exclusiones, horario.
+% Validación: 3 días consecutivos con orden alternado de B y C; n_rep = 3 por máscara.
+
+\subsection{Metric, uncertainty and pre-registered decision rules}
+\label{sec:metric}
+% RMSE_H a H = 1000 s (§5.1), u_comb (GUM, §5.2), regla de C0 con margen M = max(1.5 R_p, R_p + 0.5 °C) (§5.3),
+% regla de C1 (§5.4), V5 (§4.1). Todo congelado antes de adquirir la validación; scripts fijados con hash.
+
+\subsection{Parity and robustness log}
+\label{sec:parity}
+% Tabla de paridad (Table 2) y log de robustez (Table 1): corridas INV, N consumido, desviaciones.
+
+\begin{table}[htbp]
+\centering
+\caption{Robustness log of the campaign runs (E-set). INV: invalid run; N: retry budget (one per planned run).}
+\label{tab:robustness}
+\footnotesize
+\begin{tabular}{llllp{4.1cm}}
+\toprule
+Date & Run & Protocol & Outcome & Notes \\
+\midrule
+27 Nov & K r1 & v1.3 & INV & Transmitter supply at 32~V and faulty R1 channel; physical cause corrected \\
+27 Nov & K r2 & v1.3 & Not met & Criterion of v1.3 failed by low mains voltage; recalibration (v1.4) \\
+1 Dec & K r3 & v1.6 & Not met & Intermittent contact in the R4 current channel; repaired \\
+1 Dec & K r4 & v1.6 & Not met & One of eight comparisons (R4, all heaters on); DIN reading suspected \\
+1 Dec & K r5 & v1.6 & Met & -- \\
+1 Dec & NL attempt 1 & v1.6 & INV & External load on the shared circuit; does not consume N (deviation 1) \\
+2 Dec & K r6 & v1.7 & Met & -- \\
+2 Dec & NL200, NL400, NL300 & v1.7 & Valid & NL split into three runs (deviation 3) \\
+2 Dec & IP attempt 1 & v1.7 & INV & External power cut; does not consume N (rule of \S7.1) \\
+2 Dec & IP & v1.7 & Valid & -- \\
+2 Dec & IS & v1.7 & Valid & Launch aborted during rest (not an attempt); ended 17~min after the time window \\
+6 Dec & K r7, K r8 & v1.8 & Met & K r7 with displaced knobs; readjusted before K r8 \\
+6 Dec & VB r1 attempt 1 & v1.8 & INV & Thermal trip of a 16~A breaker; consumes N \\
+6 Dec & VB r1 attempt 2 & v1.9 & INV & Second trip (R1 and R4 on one circuit); does not consume N (deviation 5) \\
+6 Dec & K r9 & v1.10 & Met & After rewiring to one heater per circuit \\
+6 Dec & VB r1, VC r1 & v1.10 & Valid & VC r1 ended 36~min after the time window \\
+7 Dec & K r10, VC r2, VB r2 & v1.10 & Met / valid & -- \\
+8 Dec & K r11, VB r3, VC r3 & v1.10 & Met / valid & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize Pilot runs P and PS (not part of the E-set) are omitted. Declared deviations: (1) NL attempt 1 does not consume N; (2) external-cut rule; (3) NL split into three runs; (4) model structure changed (measured ambient temperature, fixed sensor offsets) before estimation and before acquiring validation data; (5) VB r1 attempt 2 does not consume N.
+% Fuente: datos_campana/bitacora_campana.md y P5_Diseno.md §7–§8.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parity between the identification branches and between identification and validation.}
+\label{tab:parity}
+\footnotesize
+\begin{tabular}{lp{3.9cm}p{2.8cm}l}
+\toprule
+Category & Implementation & Tolerance & Measured \\
+\midrule
+PA1 (C0) & Same mask A, same range, IS and IP on the same day & $|\Delta T_\mathrm{amb}| \le 3$~\si{\celsius}; $|\Delta T_0| \le 1$~\si{\celsius} & 0.40 and 0.72~\si{\celsius} \\
+PA2 (C0) & Same acquisition script, unfiltered flow, same current calibration, offsets $b_i$ and measured $T_\mathrm{amb}$ & Identity & Met \\
+PA3 (C0) & Same estimation code (SHA-256 recorded), structure, initialisation and stopping rule & Identity & Met \\
+PA5 (C0) & Same metric script, windows and 900~s transient discard & Identity & Met \\
+PA6 (C0) & IS and IP of equal duration & Useful samples within 1\% & 0.79\% \\
+PA (C1) & FOPDT with flow and four powers, delays on a 0--200~s grid, same IP data, windows and replicates & Identity & Met \\
+V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS and IP & $\pm 5$~\si{\celsius} & max.\ 1.02~\si{\celsius} \\
+\bottomrule
+\end{tabular}
+% Fuente: bitácora (Paridad IP–IS; entradas de VB y VC) y P5 §6.
+\end{table}
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+% Orden de J2.5 (R7 de P7): C7 -> C2 -> E4 y C1 -> C0 -> C3 y C4.
+
+\subsection{Flow-dependent gain (C7)}
+\label{sec:c7}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F2_no_linealidad.pdf}
+\caption{Static power-to-$T_4$ gain measured at fixed flow (NL runs). (a) Gain $K$ at 200, 300 and 400~L/h with $\pm 2u$ bars; the dotted line is proportional to $1/\dot m$, anchored at 400~L/h. (b) Ratio $K_{200}/K_{400}$ with its expanded uncertainty ($k = 2$), against the pre-registered threshold of 1.5, the lossless energy-balance value of 2 and the value of 1 for a linear system.}
+\label{fig:nl}
+\end{figure}
+
+\subsection{Smooth excitation (C2)}
+\label{sec:c2}
+% Valor en texto con ancla en Fig. 1a: tasa 1.8 L/(h s), saltos >= 100 L/h, 200--400 L/h.
+
+\subsection{Reference model quality and comparison with a linear model (V5/E4, C1)}
+\label{sec:c1}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F3_referencia_C1.pdf}
+\caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$; circles are the replicates; C1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
+\label{fig:c1}
+\end{figure}
+
+\subsection{Non-inferiority of the smooth branch (C0)}
+\label{sec:c0}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F4_C0.pdf}
+\caption{Non-inferiority of the model identified with the smooth flow command (C0), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports C0 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$ (measured limit L3).}
+\label{fig:c0}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Prediction error 1000~s ahead per validation replicate. RMSE$_H$, $s(T_4)$ and mean errors in \si{\celsius}; FIT$_H$ of the bilinear-PRBS model in \%; mean error is prediction minus measurement.}
+\label{tab:rmse}
+\footnotesize
+\begin{tabular}{llcccccccc}
+\toprule
+ & & \multicolumn{4}{c}{RMSE$_H$} & & & \multicolumn{2}{c}{Mean error} \\
+\cmidrule(lr){3-6} \cmidrule(lr){9-10}
+Mask & Rep. & Smooth & PRBS & FOPDT & Persist. & $s(T_4)$ & FIT$_H$ & Smooth & PRBS \\
+\midrule
+% --- T3 generada por campana/tablas_p7.py (no editar a mano) ---
+B & 1 & 1.04 & 0.51 & 1.18 & 5.24 & 3.73 & 86.4 & $-$0.64 & 0.00 \\
+B & 2 & 1.07 & 0.58 & 1.15 & 4.91 & 3.59 & 83.7 & $-$0.62 & 0.00 \\
+B & 3 & 1.08 & 0.66 & 1.13 & 5.17 & 3.71 & 82.3 & $-$0.46 & 0.17 \\
+\multicolumn{2}{l}{Mean B} & 1.06 & 0.58 & 1.15 & 5.11 & -- & 84.1 & $-$0.57 & 0.06 \\
+\midrule
+C & 1 & 0.86 & 0.57 & 1.29 & 3.46 & 2.14 & 73.4 & $-$0.34 & 0.25 \\
+C & 2 & 1.00 & 0.53 & 1.26 & 3.28 & 1.98 & 73.3 & $-$0.70 & $-$0.14 \\
+C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
+\multicolumn{2}{l}{Mean C} & 0.87 & 0.57 & 1.27 & 3.36 & -- & 72.0 & $-$0.40 & 0.16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Interpretation: identified parameters and flow ranges (C3, C4)}
+\label{sec:c3c4}
+% C3 (exploratorio): intervalos de C1--C4 solapados (Fig. 5). C4: no evaluable (0 instantes con caudal medio en 200--267 L/h).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F5_C3.pdf}
+\caption{Heat capacities $C_1$--$C_4$ of the bilinear model identified with PRBS and with the smooth command, with 95\% block-bootstrap intervals (200 resamples). Overlapping intervals support C3 (exploratory).}
+\label{fig:c3}
+\end{figure}
+
+% =====================================================================
+\section{Discussion and limitations}
+\label{sec:discussion}
+% L1 (solo error de predicción, no control), L2 (una campaña, 2 máscaras), L3 (medido: máscara B no concluyente),
+% L4 (banco, no planta solar), L5 (escala absoluta de potencia no certificada); S5 sin respaldo con la paridad medida.
+% Alcance del PAR: B y C son realizaciones del mismo procedimiento; diferencias de diseño descriptivas.
+% Hallazgos laterales: h_i no identificables; balance de energía 86--91 %.
+% Hipótesis posteriores sin rango de claim: sesgo del bilineal suave; diferencias entre máscaras.
+% Trabajo futuro: lazo cerrado con MPC (Estudio 2); más realizaciones de nubes.
+
+% =====================================================================
+\section{Conclusions}
+\label{sec:conclusions}
+
+\section*{Data availability}
+% Pendiente al elegir revista: repositorio con DOI (crudos con SHA-256, scripts congelados, resultados, P5 con historial).
+
+\bibliography{references}
+
+\end{document}
