@@ -119,7 +119,9 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
   \def\Ws{1.95cm} \def\xs{-3.75}
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
     ($(nl.north west)+(-0.12,0)$) -- ($(val.south west)+(-0.12,0)$);
-  \mblock{run}{(\x-\W/2-0.33-\Ws/2,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
+  % caja separada de la llave; un tramo corto une su borde con la punta de la llave (punta en x = borde izquierdo − 0.12 − 4 pt)
+  \mblock{run}{(\x-\W/2-0.441-\Ws/2,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
+  \draw[line width=0.6pt, draw=cplant] (run.east) -- ++(0.18,0);
   \mblock{rep}{(\xs,-8.45)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
   % flechas principales
   \draw[arr] (design) -- (nl);
@@ -276,7 +278,8 @@ A cloud mask is the on/off sequence of the heater of each collector during a run
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F1_senales.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F1_senales.pdf}
 \caption{Excitation signals. (a) Flow-rate command of the PRBS identification run. (b) Flow-rate command of the smooth identification run, which changes by at most 1.8~L/h per second, against a limit of 2~L/h per second. (c) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. Dashed lines mark the 200--400~L/h range. (d)--(f) Cloud masks A, B and C, shown as the intervals during which the heater of each collector is on. Mask A was used in both identification runs and masks B and C in validation. All three masks were generated with the same procedure and different seeds.}
 \label{fig:signals}
 \end{figure}
@@ -429,7 +432,8 @@ As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F2_no_linealidad.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F2_no_linealidad.pdf}
 \caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $K$ at 200, 300 and 400~L/h, with bars of two standard uncertainties. The dotted line is inversely proportional to the flow rate and passes through the value at 400~L/h. (b) Ratio $K(200)/K(400)$ with its expanded uncertainty for $k = 2$. The vertical lines mark the value of 1 of a linear model, the pre-registered threshold of 1.5 and the value of 2 of the energy balance without losses.}
 \label{fig:nl}
 \end{figure}
@@ -446,7 +450,8 @@ The FOPDT model identified with the same data had a mean RMSE$_H$ of 1.15~\si{\c
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F3_referencia_C1.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F3_referencia_C1.pdf}
 \caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$; circles are the replicates; A1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
 \label{fig:c1}
 \end{figure}
@@ -463,14 +468,16 @@ Figure~\ref{fig:series} shows the predictions of the three models against the me
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F4_C0.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F4_C0.pdf}
 \caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports H1 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
 \label{fig:c0}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F6_series.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F6_series.pdf}
 \caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, for one replicate per validation mask. (a) Mask B, replicate 2. (b) Mask C, replicate 1. The replicate shown is the one whose paired difference $d_j$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. Each prediction is plotted at the instant it predicts, $t+H$. The first prediction starts at $t = 900$~s, after the discarded transient, so the curves begin at about 1900~s, marked by the dotted vertical line. Each bilinear prediction needs only the temperatures measured at $t$ and the inputs from $t$ minus the delay of about 30~s up to $t+H$.}
 \label{fig:series}
 \end{figure}
@@ -508,7 +515,8 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{F5_C3.pdf}
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F5_C3.pdf}
 \caption{Heat capacities $C_1$--$C_4$ of the bilinear model identified with PRBS and with the smooth command, with 95\% block-bootstrap intervals (200 resamples). Overlapping intervals support E1 (exploratory).}
 \label{fig:c3}
 \end{figure}

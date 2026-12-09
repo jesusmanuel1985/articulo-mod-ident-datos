@@ -33,8 +33,9 @@ plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "mathtext
                      "legend.frameon": False, "legend.fontsize": 8})
 COL = {"suave": "r", "prbs": "k", "fopdt": "b", "persistencia": "0.6"}
 # Barras legibles en escala de grises: tono más trama (comentario del autor, 2026-12-09)
-BARRA = {"prbs": dict(color="0.25", hatch=""), "suave": dict(color="0.85", hatch="////"),
-         "fopdt": dict(color="0.6", hatch="...."), "persistencia": dict(color="white", hatch="xxx")}
+BARRA = {"prbs": dict(color="k", hatch=""), "suave": dict(color="r", hatch="////"),
+         "fopdt": dict(color="b", hatch="...."), "persistencia": dict(color="0.6", hatch="xxx")}
+plt.rcParams["hatch.linewidth"] = 0.35
 NOMBRE = {"suave": "Bilinear, smooth", "prbs": "Bilinear, PRBS", "fopdt": "FOPDT, PRBS", "persistencia": "Persistence"}
 REPLICA = dict(marker="o", markersize=3, markerfacecolor="white", markeredgecolor="k", markeredgewidth=0.6,
                linestyle="none", zorder=4)
@@ -76,7 +77,7 @@ def tramos_on(t, e):
 
 
 def f1():
-    fig, axes = plt.subplots(6, 1, figsize=(W1, 17 * CM), sharex=True,
+    fig, axes = plt.subplots(6, 1, figsize=(W1, 13.5 * CM), sharex=True,
                              gridspec_kw={"height_ratios": [1, 1, 1, 0.8, 0.8, 0.8]})
     s_ = leer(SEN / "comando_IS.csv")
     tasa = np.max(np.abs(np.diff(s_[:, 1]) / np.diff(s_[:, 0])))
@@ -97,7 +98,7 @@ def f1():
     for ax, k, lab in zip(axes[3:], "ABC", ("(d)", "(e)", "(f)")):
         m = leer(SEN / f"mascara_{k}.csv")
         for p in range(1, 5):
-            ax.broken_barh(tramos_on(m[:, 0], m[:, p]), (4 - p + 0.15, 0.7), facecolors="k", linewidth=0)
+            ax.broken_barh(tramos_on(m[:, 0], m[:, p]), (4 - p + 0.32, 0.36), facecolors="k", linewidth=0)
         ax.set_yticks([3.5, 2.5, 1.5, 0.5])
         ax.set_yticklabels(["Coll. 1", "Coll. 2", "Coll. 3", "Coll. 4"], fontsize=6.5)
         ax.tick_params(axis="y", length=0)
@@ -140,7 +141,7 @@ def f2():
     U = 2 * uR
     print("F2: K_b ± u (°C/kW):", {int(a): (round(b, 3), round(c, 3)) for a, b, c in zip(q, kb, u)},
           f"R = {R:.3f}, u(R) = {uR:.3f}, U = {U:.3f}, intervalo [{R - U:.3f}, {R + U:.3f}]")
-    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 9 * CM), gridspec_kw={"height_ratios": [1.6, 1]})
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 9.5 * CM), gridspec_kw={"height_ratios": [1.6, 0.8]})
     ax.errorbar(q, kb, yerr=2 * u, fmt="o", color="k", markersize=4, capsize=2, elinewidth=0.8)
     qq = np.linspace(190, 410, 50)
     ax.plot(qq, K[400][0] * 400 / qq, color="0.4", linestyle=":", linewidth=0.9,
@@ -156,13 +157,13 @@ def f2():
     for x, ls, lab in ((1.0, "-.", "linear model,\nratio 1"), (1.5, "--", "threshold,\n1.5"),
                        (2.0, ":", "balance without\nlosses, ratio 2")):
         ax2.axvline(x, color="k", linestyle=ls, linewidth=0.8)
-        ax2.text(x, 0.62, lab, fontsize=6.5, ha="center", va="bottom")
-    ax2.set_ylim(-0.6, 1.25)
+        ax2.text(x, 1.03, lab, fontsize=6.5, ha="center", va="bottom", transform=ax2.get_xaxis_transform())
+    ax2.set_ylim(-0.6, 0.6)
     ax2.set_yticks([])
     ax2.set_xlim(0.8, 2.3)
     ax2.set_xlabel(r"Gain ratio $K(200)/K(400)$")
-    letra(ax2, "(b)")
-    fig.tight_layout(h_pad=0.8)
+    ax2.text(-0.02, 1.25, "(b)", transform=ax2.transAxes, ha="right", va="bottom", fontweight="bold")
+    fig.tight_layout(h_pad=2.2)
     guardar(fig, "F2_no_linealidad")
 
 
@@ -195,9 +196,9 @@ def barras(ax, res, modelos, umbral=None):
         for i, g in enumerate("BC"):
             x = i + (j - (len(modelos) - 1) / 2) * ancho
             v = datos[m][g]
-            ax.bar(x, v.mean(), ancho * 0.9, color=BARRA[m]["color"], hatch=BARRA[m]["hatch"], edgecolor="k",
-                   linewidth=0.6, yerr=v.std(ddof=1), capsize=2, error_kw={"linewidth": 0.8},
-                   label=NOMBRE[m] if i == 0 else None)
+            ax.bar(x, v.mean(), ancho * 0.9, color=BARRA[m]["color"], alpha=0.75, hatch=BARRA[m]["hatch"],
+                   edgecolor="k", linewidth=0.5, yerr=v.std(ddof=1), capsize=2,
+                   error_kw={"linewidth": 0.8, "alpha": 1}, label=NOMBRE[m] if i == 0 else None)
             ax.plot(np.full(3, x), v, **REPLICA)
     ax.set_xticks([0, 1])
     ax.set_xticklabels(["Mask B", "Mask C"])
