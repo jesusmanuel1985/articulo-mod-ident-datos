@@ -102,3 +102,7 @@ Sugerencia: declarar el uso en el análisis y en la redacción, no solo en la co
 - **Autores y afiliaciones; palabras clave.**
 - **Data availability:** depende del repositorio elegido (Mendeley Data o Zenodo) y del DOI reservado.
 - **Verificación de referencias:** 8 entradas de `references.bib` marcadas «VERIFICAR». De ellas, GUM, Ljung y Künsch ya se citan en Métodos.
+
+## 6. Pendiente para cuando el texto esté estable
+
+- **Tabla de nomenclatura** `[AUTOR, 2026-12-09: diferida]`. Se arma al final (después de las partes del autor y de la revisión de los coautores), extrayendo del `.tex` todos los símbolos y abreviaturas usados, con unidad y definición. Antes de eso, confirmar si la revista elegida la exige y dónde la ubica.
