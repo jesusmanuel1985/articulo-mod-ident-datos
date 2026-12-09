@@ -657,3 +657,17 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 - Identificación válida: el bilineal-PRBS sirve como referencia de C0. No hacen falta corridas nuevas en el banco; **la adquisición de la campaña queda cerrada** y el cableado provisorio de la v1.10 puede desarmarse.
 - Diagnóstico (§4.1, sin compuerta): el RMSE_H en validación (≈ 0.58 °C) es del orden del de IP (0.648 °C) y menor que el de IS (0.885 °C), con error medio pequeño; sin indicios de sobreajuste. El FIT_H menor en C se debe a la menor variación de T4 con esa máscara (s ≈ 2.0 frente a ≈ 3.7 °C), no a un error mayor.
 - Siguiente paso: C0 y C1 (§5.1–§5.4).
+
+### Script de C0 y C1 fijado antes de leer la validación `[AUTOR, 2026-12-09]`
+
+- `campana/evaluar_c0_c1.py`, SHA-256 `69b82e90b9ca8348675857b089bd5477cae881ca2eec0209aeca0a521c9a306f`. Importa sin cambios `estimar_modelos.py` (preprocesamiento, simulación y modelos congelados) y `evaluar_v5.py` (ventana, H y exclusiones, E1–E5).
+- Detalles de implementación aprobados por el autor (F1–F5, cabecera del script): mismos t que V5 para los tres modelos y la persistencia; u_B por máscara con las medias de las réplicas (ē y RMSE_H); FOPDT en la validación con las entradas del reposo (300 L/h, Q = 0) antes de t = 0 (v1.9); desigualdades tal como en §5.3 y §5.4; persistencia y E7 (C4) informados sin regla.
+- Verificación: reproduce exactamente el RMSE de simulación libre del FOPDT-PRBS sobre IP (0.804151 °C); con la entrada de t = 0, la simulación del FOPDT coincide con la del script congelado (diferencia 0); reglas de §5.3 y §5.4 y combinación B/C probadas con casos sintéticos.
+- Prueba con datos de identificación (`campana/resultados/c0_c1_prueba_identificacion.json`), solo como prueba del código (cada bilineal se ajustó con una de ellas):
+
+| | Bilineal-suave | Bilineal-PRBS | FOPDT-PRBS | Persistencia |
+|---|---|---|---|---|
+| IS | 0.664 °C | 0.885 °C | 1.414 °C | 3.915 °C |
+| IP | 0.929 °C | 0.648 °C | 1.075 °C | 3.879 °C |
+
+- Hasta este commit no se leyó ningún archivo de VB ni VC con este script. La evaluación de C0 y C1 se corre una sola vez, con este script.
