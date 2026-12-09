@@ -671,3 +671,47 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 | IP | 0.929 °C | 0.648 °C | 1.075 °C | 3.879 °C |
 
 - Hasta este commit no se leyó ningún archivo de VB ni VC con este script. La evaluación de C0 y C1 se corre una sola vez, con este script.
+
+### C0 y C1 sobre la validación: **C0 = PAR (sostenido en C)**, **C1 = sostenido** `[AUTOR, 2026-12-09]`
+
+- Corrida única de `campana/evaluar_c0_c1.py` (SHA-256 `69b82e90…a9306f`, commit `4b016e0`) sobre VB r1–r3 y VC r1–r3. Resultado en `campana/resultados/c0_c1.json` (SHA-256 `5ad3883d93815bc7e92eb4e0f7bb20be9bbd98dc7aa3f341af7839519d114504`). H = 1001 s; 1864 instantes t por corrida.
+
+| Corrida | Bilineal-suave | Bilineal-PRBS | FOPDT-PRBS | Persistencia |
+|---|---|---|---|---|
+| VB r1 | 1.037 | 0.508 | 1.179 | 5.244 |
+| VB r2 | 1.070 | 0.584 | 1.148 | 4.915 |
+| VB r3 | 1.076 | 0.657 | 1.127 | 5.170 |
+| VC r1 | 0.856 | 0.568 | 1.292 | 3.465 |
+| VC r2 | 1.003 | 0.529 | 1.260 | 3.276 |
+| VC r3 | 0.754 | 0.625 | 1.261 | 3.327 |
+
+RMSE_H en °C.
+
+**C0 (§5.3)**
+
+| | B | C |
+|---|---|---|
+| R_s / R_p | 1.061 / 0.583 °C | 0.871 / 0.574 °C |
+| m (M = R_p + 0.5) | 0.500 °C | 0.500 °C |
+| d̄ | 0.478 °C | 0.297 °C |
+| σ_d (≤ m/2 = 0.25) | 0.056 | 0.173 |
+| u_comb (u_A, u_B) | 0.064 (0.032, 0.055) | 0.119 (0.100, 0.065) |
+| d̄ + u_comb / d̄ − u_comb | 0.542 / 0.414 | 0.416 / 0.178 |
+| Desenlace | no concluyente (orden 4, banda intermedia) | sostenido (orden 2) |
+
+- Combinación (§5.3): **C0 = PAR, acotado a la máscara C**. B y C son los subconjuntos declarados a priori (R8 de P6). Destino por la metodología: retorno directo a P2.
+
+**C1 (§5.4)**
+
+| | B | C |
+|---|---|---|
+| R_bil-PRBS / R_FOPDT | 0.583 / 1.152 °C | 0.574 / 1.271 °C |
+| d̄₁ ± u_comb | −0.569 ± 0.059 °C | −0.697 ± 0.036 °C |
+| Desenlace | sostenido | sostenido |
+
+- **C1 = sostenido.**
+
+**Observaciones (sin efecto en los desenlaces)**
+- B quedó a 0.022 °C del margen (d̄ = 0.478 °C frente a m = 0.5 °C); la incertidumbre no permite situarlo a ningún lado.
+- El bilineal-suave subestima T4 en forma sistemática: error medio −0.57 °C (B) y −0.40 °C (C), frente a +0.06 y +0.16 °C del PRBS; coherente con sus g_i menores (g1 0.55 frente a 0.68). Diagnóstico, no desenlace.
+- E7 / C4 (exploratorio): la secuencia PI de la validación no tiene instantes con caudal medio en 200–267 L/h (tramo vacío en las 6 corridas); C4 no es evaluable con estos datos.

@@ -263,8 +263,8 @@
           "Desviación 5 (P5 v1.10 §8): VB r1 intento 2 no consume N",
           "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
         ],
-        "metricas_calculadas": "solo V5",
-        "siguiente_paso": "Evaluación de C0 y C1 con los modelos congelados (P5 §5.1–§5.4)",
+        "metricas_calculadas": "V5, C0, C1 (y E7 informado)",
+        "siguiente_paso": "Retorno a P2 por C0 = PAR (acotado a la máscara C); C1 sostenido registrado",
         "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)",
         "V5": {
           "resultado": "cumple en B y en C",
@@ -285,6 +285,52 @@
             "FIT_H": 0.72
           },
           "consecuencia": "Identificación válida; no se requieren corridas nuevas; adquisición de la campaña cerrada"
+        },
+        "C0_C1": {
+          "fecha": "2026-12-09",
+          "P5": "v1.11 §5.1–§5.4",
+          "script": "campana/evaluar_c0_c1.py",
+          "script_sha256": "69b82e90b9ca8348675857b089bd5477cae881ca2eec0209aeca0a521c9a306f",
+          "resultado_archivo": "campana/resultados/c0_c1.json",
+          "resultado_sha256": "5ad3883d93815bc7e92eb4e0f7bb20be9bbd98dc7aa3f341af7839519d114504",
+          "C0": {
+            "desenlace": "PAR (sostenido en C)",
+            "B": {
+              "R_s": 1.061,
+              "R_p": 0.583,
+              "d_media": 0.478,
+              "sigma_d": 0.056,
+              "u_comb": 0.064,
+              "m": 0.5,
+              "desenlace": "no concluyente (banda intermedia)"
+            },
+            "C": {
+              "R_s": 0.871,
+              "R_p": 0.574,
+              "d_media": 0.297,
+              "sigma_d": 0.173,
+              "u_comb": 0.119,
+              "m": 0.5,
+              "desenlace": "sostenido"
+            },
+            "destino": "retorno directo a P2 (PAR)"
+          },
+          "C1": {
+            "desenlace": "sostenido",
+            "B": {
+              "R_bil": 0.583,
+              "R_fopdt": 1.152,
+              "d_media": -0.569,
+              "u_comb": 0.059
+            },
+            "C": {
+              "R_bil": 0.574,
+              "R_fopdt": 1.271,
+              "d_media": -0.697,
+              "u_comb": 0.036
+            }
+          },
+          "C4": "no evaluable con la validación: sin instantes con caudal medio en 200–267 L/h"
         }
       }
     }
@@ -375,6 +421,13 @@
       "destino": "P3",
       "fecha": "2026-11-27",
       "objeto": "S1: respaldo por K diaria; sin V6"
+    },
+    {
+      "codigo": "PAR",
+      "origen": "P6",
+      "destino": "P2",
+      "fecha": "2026-12-09",
+      "objeto": "C0: sostenido solo en la máscara C; no concluyente en B (banda intermedia)"
     }
   ]
 }
