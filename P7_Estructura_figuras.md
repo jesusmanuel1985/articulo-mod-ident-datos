@@ -3,7 +3,7 @@
 Entrada: C-set v1.8 (`P2_Claims.md`), J2.5 (`P3_Jerarquia.md`), E-set (`P4_Evidencia.md`), P5 v1.11 (`P5_Diseno.md`), resultados de P6 (`campana/resultados/`, `datos_campana/bitacora_campana.md`), enunciado de novedad y R# de P1 (`P1_Brecha_novedad.md`).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
-**Estado: F-set v1 CONGELADO — 2026-12-09. Autor responsable: Jesús García.** Anclas, ubicaciones y display items decididos por el autor; propuesta y generación de figuras y tablas por Claude. Manuscrito único en `manuscrito/manuscrito.tex` (commit `f6aa3d3`): esqueleto de secciones, F1–F5 y T1–T3. Los epígrafes del `.tex` son borradores que se pulen en P8 sin cambiar datos ni anclas. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).
+**Estado: F-set v1.1 CONGELADO — 2026-12-09** (v1.1: suplementario generado dentro de `manuscrito/manuscrito.tex` y nuevo S-T4; sin cambios en anclas ni en el cuerpo). **F-set v1 congelado el 2026-12-09. Autor responsable: Jesús García.** Anclas, ubicaciones y display items decididos por el autor; propuesta y generación de figuras y tablas por Claude. Manuscrito único en `manuscrito/manuscrito.tex` (commit `f6aa3d3`): esqueleto de secciones, F1–F5 y T1–T3. Los epígrafes del `.tex` son borradores que se pulen en P8 sin cambiar datos ni anclas. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).
 
 ---
 
@@ -114,6 +114,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | S-T2 | Parámetros de los tres modelos con intervalos bootstrap y retardos | Detalle de §5.0; C3 ya tiene su ancla en F5 |
 | S-F1 | Serie temporal de una réplica por máscara: T4 medida y predicciones a 1000 s de los tres modelos | Ilustra el sesgo del bilineal-suave (hipótesis posterior, sin rango de claim); suplementario `[AUTOR, 2026-12-09]` |
 | S-T3 | b_i de NL, balance de energía y desfase a potencia cero | Detalle de §5.6 y de los hallazgos laterales |
+| S-T4 | Cronología del preregistro: versiones de P5 con fecha, cambio, SHA-256 y datos existentes `[AUTOR, 2026-12-09: v1.1]` | Respaldo de que las reglas se fijaron antes de ver la validación; detalle que no cabe en Métodos |
 
 ## 5. Control de integridad
 
@@ -129,7 +130,11 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | T1 | `manuscrito/manuscrito.tex` (`tab:robustness`) | a mano desde la bitácora y P5 §7–§8 | Métodos |
 | T2 | `manuscrito/manuscrito.tex` (`tab:parity`) | a mano desde la bitácora y P5 §6 | Métodos |
 | T3 | `manuscrito/manuscrito.tex` (`tab:rmse`) | `campana/tablas_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (soporte de C0, C1, E4) |
-| S-T1, S-T2, S-F1, S-T3 | por generar en P8 | — | Suplementario |
+| Tabla S1 (S-T1) | `manuscrito/manuscrito.tex` (`tab:s-k`) | `campana/tablas_p7.py --supl` (tablas de K de la bitácora) | Suplementario |
+| Tablas S2 y S3 (S-T2) | `manuscrito/manuscrito.tex` (`tab:s-bil`, `tab:s-fopdt`) | `campana/tablas_p7.py --supl` (`estimacion.json`) | Suplementario |
+| Tabla S4 (S-T3) | `manuscrito/manuscrito.tex` (`tab:s-energy`) | a mano desde `estimacion.json` y la bitácora (C7) | Suplementario |
+| Tabla S5 (S-T4) | `manuscrito/manuscrito.tex` (`tab:s-prereg`) | a mano desde P5 (historial), `estado.json` y la bitácora | Suplementario |
+| Fig. S1 (S-F1) | `figuras/SF1_series.{pdf,png}` | `campana/figuras_p7.py` (réplica con d_j más cercano a d̄ de cada máscara) | Suplementario |
 
 Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras contra la bitácora y los JSON de P6 hecha el 2026-12-09 (única diferencia: R de C7 = 1.962 frente a 1.963 por redondeo, sin valor escrito en la figura).
 
@@ -168,6 +173,7 @@ Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras co
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| **v1.1** | 2026-12-09 | Suplementario dentro del manuscrito único (Tablas S1–S5, Fig. S1); nuevo S-T4 (cronología del preregistro). Sin cambios en anclas ni en el cuerpo | Decisión del autor: el suplementario debe acompañar la revisión de los coautores |
 | **v1** | 2026-12-09 | Inventario final con archivos, verificación R1–R12 y manuscrito único (`manuscrito/manuscrito.tex`). **F-set congelado** | Decisión del autor |
 | v0.2 | 2026-12-09 | F5 en el cuerpo; S-F1 en suplementario; formato del suplementario y de los datos pendiente hasta elegir revista | Decisiones del autor |
 | v0.1 | 2026-12-09 | Ancla de C0: F4b; F4a como apoyo | Decisión del autor |

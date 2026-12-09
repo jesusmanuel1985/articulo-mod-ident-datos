@@ -1,15 +1,19 @@
-"""Tabla T3 del F-set de P7 (RMSE_H por réplica), impresa como LaTeX para pegarla en manuscrito/manuscrito.tex.
+"""Tablas del F-set de P7 impresas como LaTeX para pegarlas en manuscrito/manuscrito.tex.
 
-Uso: python tablas_p7.py
+Uso: python tablas_p7.py            # T3 (RMSE_H por réplica)
+     python tablas_p7.py --supl     # S-T1 (K diarias, desde la bitácora) y S-T2 (parámetros, desde estimacion.json)
 
 Lee campana/resultados/v5.json y c0_c1.json (resultados de P6, con hash registrado en la bitácora). El manuscrito
 es un único archivo .tex: este script no escribe archivos LaTeX; imprime el bloque para pegarlo y sirve para
 verificar que los números del manuscrito coinciden con los resultados.
 """
 import json
+import re
+import sys
 from pathlib import Path
 
-RES = Path(__file__).resolve().parent.parent / "campana" / "resultados"
+RAIZ = Path(__file__).resolve().parent.parent
+RES = RAIZ / "campana" / "resultados"
 
 
 def f(x, d=2):
@@ -40,5 +44,52 @@ def main():
     print("\n".join(filas))
 
 
+def k_diarias():
+    """S-T1: diferencia transmisor − DIN (%) de K r3–r11, leída de las tablas de la bitácora."""
+    txt = (RAIZ / "datos_campana" / "bitacora_campana.md").read_text(encoding="utf-8")
+    bloques = re.split(r"\n### ", txt)
+    filas = []
+    for b in bloques:
+        m = re.match(r"K réplica (\d+) \((\d\d:\d\d), P5 (v[\d.]+)", b)
+        if not m:
+            continue
+        dif = {}
+        for etapa in ("Sola", "Las 4"):
+            mm = re.search(rf"\| {etapa}: diferencia \| (.+?) \|\n", b)
+            dif[etapa] = [x.strip().replace("*", "").replace(" %", "").replace("−", "-").replace("+", "")
+                          for x in mm.group(1).split("|")]
+        cumple = "Met" if all(abs(float(x)) <= 5 for e in dif.values() for x in e) else "Not met"
+        cel = " & ".join(f(float(x), 1) for x in dif["Sola"] + dif["Las 4"])
+        filas.append(f"r{m.group(1)} & {m.group(3)} & {cel} & {cumple} \\\\")
+    print("% --- S-T1 generada por campana/tablas_p7.py --supl (no editar a mano) ---")
+    print("\n".join(filas))
+
+
+def parametros():
+    """S-T2: parámetros de los modelos congelados con IC 95 % bootstrap."""
+    m = json.loads((RAIZ / "campana" / "modelos" / "estimacion.json").read_text(encoding="utf-8"))
+    print("% --- S-T2 (bilineales) generada por campana/tablas_p7.py --supl ---")
+    for i in range(1, 5):
+        cel = []
+        for clave in ("bilineal_suave", "bilineal_prbs"):
+            b = m[clave]
+            for nom, d in ((f"C{i}_kJ_K", 1), (f"g{i}", 2)):
+                v, (lo, hi) = b["parametros"][nom], b["bootstrap"]["ic95"][nom]
+                cel.append(f"{v:.{d}f} [{lo:.{d}f}, {hi:.{d}f}]")
+        print(f"{i} & " + " & ".join(cel) + " \\\\")
+    print(f"% retardo d: suave {m['bilineal_suave']['retardo_s']} s, PRBS {m['bilineal_prbs']['retardo_s']} s; "
+          f"h_i en cota 0: suave {m['bilineal_suave']['en_cota']}, PRBS {m['bilineal_prbs']['en_cota']}")
+    fo = m["fopdt_prbs"]
+    print("% --- S-T2 (FOPDT) ---")
+    for c in ("caudal", "Q1", "Q2", "Q3", "Q4"):
+        k = fo["parametros"]["K_caudal_C_por_L_h" if c == "caudal" else f"K_{c}_C_por_kW"]
+        print(f"{c} & {k:.4f} & {fo['parametros'][f'tau_{c}_s']:.0f} & {fo['retardos_s'][c]:.1f} \\\\")
+    print(f"% punto de operación IP: {fo['punto_operacion_IP']}")
+
+
 if __name__ == "__main__":
-    main()
+    if "--supl" in sys.argv:
+        k_diarias()
+        parametros()
+    else:
+        main()

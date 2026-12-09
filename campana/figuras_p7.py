@@ -39,7 +39,8 @@ REPLICA = dict(marker="o", markersize=3, markerfacecolor="white", markeredgecolo
 
 def guardar(fig, nombre):
     for ext in ("pdf", "png"):
-        fig.savefig(SALIDA / f"{nombre}.{ext}", dpi=600, bbox_inches="tight", pad_inches=0.02)
+        fig.savefig(SALIDA / f"{nombre}.{ext}", dpi=600, bbox_inches="tight", pad_inches=0.02,
+                    metadata={"CreationDate": None} if ext == "pdf" else None)   # PDF reproducible
     plt.close(fig)
     print(f"  -> figuras/{nombre}.pdf")
 
@@ -283,9 +284,45 @@ def f5():
     guardar(fig, "F5_C3")
 
 
+# ------------------------------------------------------------------ S-F1 (suplementario): series de predicción
+def sf1():
+    """Una réplica por máscara: la de d_j más cercano a d̄ de su máscara (regla fijada antes de graficar)."""
+    sys.argv = [sys.argv[0]]                      # modo validación de evaluar_c0_c1 (sin --prueba)
+    sys.path.insert(0, str(RAIZ / "campana"))
+    import estimar_modelos as em
+    import evaluar_c0_c1 as cc
+    res = json.loads((RES / "c0_c1.json").read_text(encoding="utf-8"))
+    bil, (p, kds, uop) = cc.modelos()
+    fig, axes = plt.subplots(2, 1, figsize=(W1, 10 * CM), sharex=True)
+    for ax, g, lab in zip(axes, "BC", ("(a)", "(b)")):
+        c0 = res["grupos"][g]["C0"]
+        nombres = list(res["grupos"][g]["corridas"])
+        j = int(np.argmin(np.abs(np.array(c0["d_j"]) - c0["d_media"])))
+        d = em.cargar(cc.v5.CRUDOS / nombres[j])
+        ts = cc.instantes(d)
+        tH = d["t"][ts + cc.H]
+        ax.plot(d["t"], d["T"][:, 3], color="0.6", linewidth=1.6, label="Measured $T_4$")
+        for nombre, col in (("prbs", "k"), ("suave", "r")):
+            pr, kd = bil[nombre]
+            pred = np.array([em.simular_bil(pr, d, kd, i, i + cc.H + 1)[-1, 3] for i in ts])
+            ax.plot(tH, pred, color=col, linewidth=0.8, label=NOMBRE[nombre])
+        y = cc.simular_fopdt_desde(p, em.entradas_fopdt(d), uop, kds, cc.U_REPOSO)
+        ax.plot(tH, d["T"][ts, 3] + y[ts + cc.H] - y[ts], color="b", linewidth=0.8, linestyle="--", label=NOMBRE["fopdt"])
+        ax.set_ylabel(r"$T_4$ (°C)")
+        ax.text(0.98, 0.04, f"mask {g}, replicate {j + 1}", transform=ax.transAxes, ha="right", fontsize=7)
+        letra(ax, lab, dentro=True)
+        print(f"S-F1 {g}: réplica {j + 1} ({nombres[j][:16]}), d_j {c0['d_j'][j]:.3f} frente a d̄ {c0['d_media']:.3f}")
+    axes[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.5)
+    axes[1].set_xlabel("time (s)")
+    axes[1].set_xlim(0, 6000)
+    fig.tight_layout(h_pad=0.4)
+    guardar(fig, "SF1_series")
+
+
 if __name__ == "__main__":
     f1()
     f2()
     f3()
     f4()
     f5()
+    sf1()

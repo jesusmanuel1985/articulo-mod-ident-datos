@@ -14,6 +14,8 @@
 \sloppy
 \usepackage{makecell}
 \usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{xcolor}
 \usepackage{placeins}
 \usepackage{xurl}
@@ -99,7 +101,7 @@
 \caption{Robustness log of the campaign runs (E-set). INV: invalid run; N: retry budget (one per planned run).}
 \label{tab:robustness}
 \footnotesize
-\begin{tabular}{llllp{4.1cm}}
+\begin{tabular}{llllL{4.1cm}}
 \toprule
 Date & Run & Protocol & Outcome & Notes \\
 \midrule
@@ -133,7 +135,7 @@ Date & Run & Protocol & Outcome & Notes \\
 \caption{Parity between the identification branches and between identification and validation.}
 \label{tab:parity}
 \footnotesize
-\begin{tabular}{lp{3.9cm}p{2.8cm}l}
+\begin{tabular}{lL{3.9cm}L{2.8cm}l}
 \toprule
 Category & Implementation & Tolerance & Measured \\
 \midrule
@@ -242,5 +244,147 @@ C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
 % Pendiente al elegir revista: repositorio con DOI (crudos con SHA-256, scripts congelados, resultados, P5 con historial).
 
 \bibliography{references}
+
+% =====================================================================
+% SUPPLEMENTARY MATERIAL (se separa en un PDF aparte al enviar; numeración S)
+% =====================================================================
+\clearpage
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\section*{Supplementary material}
+
+\begin{table}[htbp]
+\centering
+\caption{Daily current-calibration check (run K): difference between the current transmitter and the DIN meter, in \%, for each heater alone and with the four heaters on. Criterion: all eight comparisons within $\pm 5$\%. No E-set run was executed on a day before K was met.}
+\label{tab:s-k}
+\footnotesize
+\begin{tabular}{llrrrrrrrrl}
+\toprule
+ & & \multicolumn{4}{c}{Heater alone} & \multicolumn{4}{c}{Four heaters on} & \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+K & Protocol & R1 & R2 & R3 & R4 & R1 & R2 & R3 & R4 & Result \\
+\midrule
+% --- S-T1 generada por campana/tablas_p7.py --supl (no editar a mano) ---
+r3 & v1.6 & 0.7 & $-$0.4 & $-$0.5 & 27.3 & 0.8 & 0.6 & 0.8 & 10.7 & Not met \\
+r4 & v1.6 & $-$0.2 & $-$0.4 & $-$1.0 & $-$0.4 & 0.2 & 0.0 & 0.4 & $-$5.7 & Not met \\
+r5 & v1.6 & 0.4 & $-$0.1 & 0.2 & $-$0.9 & 0.0 & 1.1 & 0.3 & $-$0.4 & Met \\
+r6 & v1.7 & 1.4 & $-$0.6 & $-$0.5 & 0.2 & 0.3 & 0.5 & 1.0 & $-$0.2 & Met \\
+r7 & v1.8 & 0.6 & 0.1 & $-$0.7 & $-$1.1 & 0.3 & 0.7 & $-$0.9 & $-$1.8 & Met \\
+r8 & v1.8 & 2.0 & $-$0.2 & 0.7 & 0.1 & 2.0 & 0.4 & 0.9 & 0.7 & Met \\
+r9 & v1.10 & 2.4 & 0.0 & 0.6 & 1.1 & 2.0 & 0.2 & 1.1 & 1.2 & Met \\
+r10 & v1.10 & 2.1 & $-$0.5 & 0.8 & 1.8 & 1.5 & 0.2 & 0.7 & 1.5 & Met \\
+r11 & v1.10 & 2.1 & 0.4 & 0.6 & 2.3 & 1.8 & 0.8 & 1.2 & 2.1 & Met \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize r3: intermittent contact in the R4 channel (repaired). r4: one comparison out of range, a DIN reading of R4 is suspected. r7: heater knobs displaced and readjusted before r8. r9--r11: one heater per electrical circuit (protocol v1.10). K r1 and r2 (27 Nov, protocol v1.3) preceded the calibration in force and are listed in Table~\ref{tab:robustness}.
+% Fuente: tablas de K en datos_campana/bitacora_campana.md.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the frozen bilinear models (estimated 3 Dec 2026, before the validation runs) with 95\% block-bootstrap intervals (200 resamples). Global delay $d$: 30.8~s (smooth) and 28.6~s (PRBS). The loss coefficients $h_i$ reached the lower bound of zero in all stages and both branches.}
+\label{tab:s-bil}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Smooth (IS)} & \multicolumn{2}{c}{PRBS (IP)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+Stage $i$ & $C_i$ (kJ/K) & $g_i$ & $C_i$ (kJ/K) & $g_i$ \\
+\midrule
+% --- S-T2 (bilineales) generada por campana/tablas_p7.py --supl ---
+1 & 13.6 [8.7, 18.5] & 0.55 [0.40, 0.59] & 12.0 [10.9, 14.2] & 0.68 [0.59, 0.70] \\
+2 & 7.0 [5.6, 13.2] & 1.00 [0.92, 1.22] & 7.8 [6.8, 12.4] & 1.01 [0.96, 1.24] \\
+3 & 11.8 [9.4, 13.1] & 0.73 [0.71, 0.86] & 11.8 [10.5, 12.6] & 0.85 [0.79, 0.89] \\
+4 & 9.5 [8.2, 12.0] & 0.82 [0.72, 0.88] & 10.0 [8.3, 11.9] & 0.85 [0.81, 0.89] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameters of the frozen FOPDT model identified with the PRBS data, in deviation from the operating point of the PRBS run (303.8~L/h, $T_4 = 27.34$~\si{\celsius}).}
+\label{tab:s-fopdt}
+\footnotesize
+\begin{tabular}{lrrr}
+\toprule
+Input channel & Gain & $\tau$ (s) & Delay (s) \\
+\midrule
+Flow (\si{\celsius\per(\liter\per\hour)}) & $-$0.0275 & 107 & 24.2 \\
+$Q_1$ (\si{\celsius\per\kilo\watt}) & 1.8982 & 16 & 123.2 \\
+$Q_2$ & 2.7062 & 51 & 94.6 \\
+$Q_3$ & 2.5372 & 54 & 37.4 \\
+$Q_4$ & 2.7213 & 12 & 19.8 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize Power gains in \si{\celsius\per\kilo\watt}. No parameter reached its bounds.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Sensor offsets and energy balance from the zero-power and heated plateaus of the NL runs.}
+\label{tab:s-energy}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & $T_1$ & $T_2$ & $T_3$ & $T_4$ \\
+\midrule
+Offset $b_i$ relative to $T_0$ (\si{\celsius}) & $-$0.07 & $-$1.27 & $-$1.51 & $-$1.01 \\
+SD between the six zero-power windows (\si{\celsius}) & 0.19 & 0.40 & 0.36 & 0.32 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{lccc}
+\toprule
+ & 200~L/h & 300~L/h & 400~L/h \\
+\midrule
+Zero-power $T_4 - T_0$, first / last plateau (\si{\celsius}) & $-$0.41 / $-$0.88 & $-$1.19 / $-$1.19 & $-$1.25 / $-$1.14 \\
+Measured over lossless static gain & 0.86 & 0.90 & 0.91 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize Offsets are subtracted from $T_1$--$T_4$ before identification and validation; they vary with flow rate (by about 0.4--1.0~\si{\celsius} at 200~L/h). The lossless gain uses the mean measured flow of the heated plateau and $\dot m c_p$ without losses; the cause of the deficit is not established.
+% Fuente: estimacion.json (desfases_P13) y entrada «Evaluación de C7» de la bitácora.
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registration timeline: frozen versions of the experimental design (P5), with the E-set data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
+\label{tab:s-prereg}
+\scriptsize
+\begin{tabular}{@{}L{0.9cm}L{2.4cm}L{4.0cm}L{3.3cm}@{}}
+\toprule
+Date & Version & Main change & E-set data existing \\
+\midrule
+4 Nov & v1--v1.2 (06acae87, d9d430af, 66648d4b) & Initial design: claims, metric, decision rules, gates, $n_\mathrm{rep}$ & None \\
+25 Nov & v1.3 (2101e3a9) & Power measured at every sample from calibrated currents & None \\
+27 Nov & v1.4 (2e0a6883) & Daily K check against DIN meters; calibration of 27 Nov & K r1, r2 \\
+27 Nov & v1.5 (25c576c9) & Pilot P and PS run 2 redefined & K r1, r2 \\
+30 Nov & v1.6 (e274085d) & Analysis of the NL runs (C7) fully specified & K r1, r2 \\
+1 Dec & v1.7 (4a3934ad) & Time window, NL split into three runs, external-cut rule & K r3--r5; NL attempt 1 (INV) \\
+3 Dec & v1.8 (c567077d) & Measured $T_\mathrm{amb}$ as model input; fixed sensor offsets & + K r6, NL, IS, IP (identification); no validation \\
+3 Dec & Models frozen (d0299c04) & Estimation of the three models; no refit afterwards & No validation \\
+6 Dec & v1.9 (2bfab2f7) & Rest with all heaters off & + VB r1 attempt 1 (INV, not analysed) \\
+6 Dec & v1.10 (b3768263) & One heater per electrical circuit & + VB r1 attempt 2 (INV, not analysed) \\
+6--8 Dec & -- & Validation runs (VB r1--r3, VC r1--r3) & -- \\
+9 Dec & v1.11 (b47e54d9) & Aggregation of gate V5 clarified & Validation complete, no metric computed \\
+9 Dec & Scripts fixed (09e6d222, 69b82e90) & V5 and C0/C1 evaluation scripts, tested on identification data only & Validation read once afterwards \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
+% Fuente: P5_Diseno.md (historial), estado.json (versiones_previas, SHA-256) y bitácora.
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{SF1_series.pdf}
+\caption{Measured $T_4$ and predictions 1000~s ahead of the three models, plotted at the predicted time $t+H$, for one replicate per validation mask: the replicate whose paired difference $d_j$ is closest to the mask mean $\bar d$. Illustrative only; the systematic underestimation by the smooth-branch model is a post hoc observation, not a claim.}
+\label{fig:s-series}
+\end{figure}
 
 \end{document}
