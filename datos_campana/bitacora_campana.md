@@ -748,3 +748,7 @@ RMSE_H en °C.
   - K r7, R4 con las 4: −1.7 % (la bitácora, −1.8 %, dividió valores ya redondeados: 7.70/7.84).
   - K r8, R4 sola: +0.5 % (la bitácora, +0.1 %, incluyó la muestra de t = 480.4 s, con la etapa ya terminada y la corriente bajando; la entrada de K r8 ya anotaba 9.16 A y +0.4 % sin esa muestra).
 - Los valores de la Tabla S1 son los calculados desde los crudos.
+
+### Retorno RED de P8 a P7: serie temporal al cuerpo (F-set v1.2) `[AUTOR, 2026-12-09]`
+
+- La figura de series de predicción (antes S-F1, suplementario) pasa al cuerpo como F6 (`figuras/F6_series`), en Resultados §3.4 después de F4, como ancla secundaria de C0, C1 y E4. Motivo: el contraste entre la T4 medida y las predicciones es un resultado relevante para el lector. Las anclas principales y los datos de P6 no cambian; la réplica sigue elegida por la regla fija (d_j más cercano a d̄). En Resultados se describe solo con hechos; la explicación del sesgo del modelo suave sigue como hipótesis (I4) en la Discusión.

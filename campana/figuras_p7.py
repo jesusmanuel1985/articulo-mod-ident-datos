@@ -1,4 +1,4 @@
-"""Figuras F1–F5 del F-set de P7 (Estudio 1), a ancho de una columna (8.5 cm) cuando es posible.
+"""Figuras F1–F6 del F-set de P7 (Estudio 1), a ancho de una columna (8.5 cm) cuando es posible.
 
 Uso: python figuras_p7.py
 
@@ -284,8 +284,8 @@ def f5():
     guardar(fig, "F5_C3")
 
 
-# ------------------------------------------------------------------ S-F1 (suplementario): series de predicción
-def sf1():
+# ------------------------------------------------------------------ F6: series de predicción (antes S-F1; RED a P7, F-set v1.2)
+def f6():
     """Una réplica por máscara: la de d_j más cercano a d̄ de su máscara (regla fijada antes de graficar)."""
     sys.argv = [sys.argv[0]]                      # modo validación de evaluar_c0_c1 (sin --prueba)
     sys.path.insert(0, str(RAIZ / "campana"))
@@ -311,12 +311,12 @@ def sf1():
         ax.set_ylabel(r"$T_4$ (°C)")
         ax.text(0.98, 0.04, f"mask {g}, replicate {j + 1}", transform=ax.transAxes, ha="right", fontsize=7)
         letra(ax, lab, dentro=True)
-        print(f"S-F1 {g}: réplica {j + 1} ({nombres[j][:16]}), d_j {c0['d_j'][j]:.3f} frente a d̄ {c0['d_media']:.3f}")
+        print(f"F6 {g}: réplica {j + 1} ({nombres[j][:16]}), d_j {c0['d_j'][j]:.3f} frente a d̄ {c0['d_media']:.3f}")
     axes[0].legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.5)
     axes[1].set_xlabel("time (s)")
     axes[1].set_xlim(0, 6000)
     fig.tight_layout(h_pad=0.4)
-    guardar(fig, "SF1_series")
+    guardar(fig, "F6_series")
 
 
 if __name__ == "__main__":
@@ -325,4 +325,4 @@ if __name__ == "__main__":
     f3()
     f4()
     f5()
-    sf1()
+    f6()

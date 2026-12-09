@@ -259,13 +259,22 @@ The smooth-branch model had a mean RMSE$_H$ of 1.06~\si{\celsius} for mask B and
 
 For mask C, the paired difference was $\bar d = 0.30 \pm 0.12$~\si{\celsius} ($\pm u_\mathrm{comb}$), with replicates of 0.29, 0.47 and 0.13~\si{\celsius}. The upper end, $\bar d + u_\mathrm{comb} = 0.42$~\si{\celsius}, does not exceed $m$, so C0 is supported for mask C. For mask B, $\bar d = 0.48 \pm 0.06$~\si{\celsius}, with replicates of 0.53, 0.49 and 0.42~\si{\celsius}. Its upper end, 0.54~\si{\celsius}, exceeds $m$, and its lower end, 0.41~\si{\celsius}, does not. The interval crosses the margin, so C0 is inconclusive for mask B (Fig.~\ref{fig:c0}b). By the pre-registered combination rule, C0 is partially supported (PAR) and restricted to mask C. The outcome for mask B is recorded as the measured limit L3.
 
-The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C. The PRBS-branch model had $+0.06$ and $+0.16$~\si{\celsius} (Table~\ref{tab:rmse}, Supplementary Fig.~\ref{fig:s-series}).
+The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C. The PRBS-branch model had $+0.06$ and $+0.16$~\si{\celsius} (Table~\ref{tab:rmse}).
+
+Figure~\ref{fig:series} shows the predictions of the three models against the measured $T_4$ for one replicate per mask. The PRBS-branch model follows the measurement, with an RMSE$_H$ of 0.58 and 0.57~\si{\celsius} in these two replicates. The FOPDT model shows larger excursions than the measurement after several changes of flow and heater state. The smooth-branch model lies below the measurement in several intervals of both replicates, in line with its negative mean error.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F4_C0.pdf}
 \caption{Non-inferiority of the model identified with the smooth flow command (C0), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports C0 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$ (measured limit L3).}
 \label{fig:c0}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{F6_series.pdf}
+\caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, plotted at the predicted time $t+H$, for one replicate per validation mask. The replicate shown is the one whose paired difference $d_j$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. (a) Mask B, replicate 2. (b) Mask C, replicate 1. Predictions start after the 900~s transient.}
+\label{fig:series}
 \end{figure}
 
 \begin{table}[htbp]
@@ -487,11 +496,5 @@ Date & Version & Main change & E-set data existing \\
 % Fuente: P5_Diseno.md (historial), estado.json (versiones_previas, SHA-256) y bitácora.
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\columnwidth]{SF1_series.pdf}
-\caption{Measured $T_4$ and predictions 1000~s ahead of the three models, plotted at the predicted time $t+H$, for one replicate per validation mask: the replicate whose paired difference $d_j$ is closest to the mask mean $\bar d$. Illustrative only; the systematic underestimation by the smooth-branch model is a post hoc observation, not a claim.}
-\label{fig:s-series}
-\end{figure}
 
 \end{document}

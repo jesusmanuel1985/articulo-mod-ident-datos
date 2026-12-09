@@ -3,7 +3,7 @@
 Entrada: C-set v1.8 (`P2_Claims.md`), J2.5 (`P3_Jerarquia.md`), E-set (`P4_Evidencia.md`), P5 v1.11 (`P5_Diseno.md`), resultados de P6 (`campana/resultados/`, `datos_campana/bitacora_campana.md`), enunciado de novedad y R# de P1 (`P1_Brecha_novedad.md`).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
-**Estado: F-set v1.1 CONGELADO — 2026-12-09** (v1.1: suplementario generado dentro de `manuscrito/Paper_Loreto_Baima.tex` y nuevo S-T4; sin cambios en anclas ni en el cuerpo). **F-set v1 congelado el 2026-12-09. Autor responsable: Jesús García.** Anclas, ubicaciones y display items decididos por el autor; propuesta y generación de figuras y tablas por Claude. Manuscrito único en `manuscrito/Paper_Loreto_Baima.tex` (commit `f6aa3d3`): esqueleto de secciones, F1–F5 y T1–T3. Los epígrafes del `.tex` son borradores que se pulen en P8 sin cambiar datos ni anclas. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).
+**Estado: F-set v1.2 CONGELADO — 2026-12-09** (v1.2: retorno RED desde P8; la serie temporal S-F1 pasa al cuerpo como F6, ancla secundaria de C0, C1 y E4, después de F4; sin cambios en anclas principales ni en datos de P6). v1.1 y v1 congeladas el mismo día; detalle en el historial.
 
 ---
 
@@ -112,7 +112,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | --- | --- | --- |
 | S-T1 | K r3–r11: transmisor frente a DIN, 8 comparaciones por día | Respaldo de S1; en el cuerpo basta el resumen (máx. 2.4 % frente al 5 %) |
 | S-T2 | Parámetros de los tres modelos con intervalos bootstrap y retardos | Detalle de §5.0; C3 ya tiene su ancla en F5 |
-| S-F1 | Serie temporal de una réplica por máscara: T4 medida y predicciones a 1000 s de los tres modelos | Ilustra el sesgo del bilineal-suave (hipótesis posterior, sin rango de claim); suplementario `[AUTOR, 2026-12-09]` |
+| ~~S-F1~~ | Serie temporal de una réplica por máscara | **Pasó al cuerpo como F6** (RED desde P8, v1.2) `[AUTOR, 2026-12-09]` |
 | S-T3 | b_i de NL, balance de energía y desfase a potencia cero | Detalle de §5.6 y de los hallazgos laterales |
 | S-T4 | Cronología del preregistro: versiones de P5 con fecha, cambio, SHA-256 y datos existentes `[AUTOR, 2026-12-09: v1.1]` | Respaldo de que las reglas se fijaron antes de ver la validación; detalle que no cabe en Métodos |
 
@@ -126,6 +126,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | F2 | `figuras/F2_no_linealidad.{pdf,png}` | `campana/figuras_p7.py` (K_b con `analisis_bloque_nl.py`) | Resultados (C7) |
 | F3 | `figuras/F3_referencia_C1.{pdf,png}` | `campana/figuras_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (E4/V5, C1) |
 | F4 | `figuras/F4_C0.{pdf,png}` | `campana/figuras_p7.py` (`c0_c1.json`) | Resultados (C0, ancla F4b; L3) |
+| F6 | `figuras/F6_series.{pdf,png}` | `campana/figuras_p7.py` (réplica con d_j más cercano a d̄ de cada máscara) | Resultados, después de F4 (ancla secundaria de C0, C1 y E4; v1.2) |
 | F5 | `figuras/F5_C3.{pdf,png}` | `campana/figuras_p7.py` (`c3.json`) | Resultados (C3) |
 | T1 | `manuscrito/Paper_Loreto_Baima.tex` (`tab:robustness`) | a mano desde la bitácora y P5 §7–§8 | Métodos |
 | T2 | `manuscrito/Paper_Loreto_Baima.tex` (`tab:parity`) | a mano desde la bitácora y P5 §6 | Métodos |
@@ -134,7 +135,6 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 | Tablas S2 y S3 (S-T2) | `manuscrito/Paper_Loreto_Baima.tex` (`tab:s-bil`, `tab:s-fopdt`) | `campana/tablas_p7.py --supl` (`estimacion.json`) | Suplementario |
 | Tabla S4 (S-T3) | `manuscrito/Paper_Loreto_Baima.tex` (`tab:s-energy`) | a mano desde `estimacion.json` y la bitácora (C7) | Suplementario |
 | Tabla S5 (S-T4) | `manuscrito/Paper_Loreto_Baima.tex` (`tab:s-prereg`) | a mano desde P5 (historial), `estado.json` y la bitácora | Suplementario |
-| Fig. S1 (S-F1) | `figuras/SF1_series.{pdf,png}` | `campana/figuras_p7.py` (réplica con d_j más cercano a d̄ de cada máscara) | Suplementario |
 
 Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras contra la bitácora y los JSON de P6 hecha el 2026-12-09 (única diferencia: R de C7 = 1.962 frente a 1.963 por redondeo, sin valor escrito en la figura).
 
@@ -174,6 +174,7 @@ Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras co
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
 | v1.1 (renombre) | 2026-12-09 | El manuscrito pasa a `manuscrito/Paper_Loreto_Baima.tex` (antes `manuscrito.tex`); sin otros cambios | Decisión del autor |
+| **v1.2** | 2026-12-09 | Retorno **RED** desde P8: S-F1 pasa al cuerpo como F6 (archivo `figuras/F6_series`), en Resultados §3.4 después de F4, como ancla secundaria de C0, C1 y E4; descripción solo con hechos y la explicación del sesgo sigue como hipótesis (I4) en la Discusión. Sin cambios en las anclas principales ni en los datos de P6. En el manuscrito, F6 queda numerada antes que F5 (orden de aparición) | Decisión del autor: el contraste medido frente a modelos es un resultado relevante para el lector |
 | **v1.1** | 2026-12-09 | Suplementario dentro del manuscrito único (Tablas S1–S5, Fig. S1); nuevo S-T4 (cronología del preregistro). Sin cambios en anclas ni en el cuerpo | Decisión del autor: el suplementario debe acompañar la revisión de los coautores |
 | **v1** | 2026-12-09 | Inventario final con archivos, verificación R1–R12 y manuscrito único (`manuscrito/Paper_Loreto_Baima.tex`). **F-set congelado** | Decisión del autor |
 | v0.2 | 2026-12-09 | F5 en el cuerpo; S-F1 en suplementario; formato del suplementario y de los datos pendiente hasta elegir revista | Decisiones del autor |
