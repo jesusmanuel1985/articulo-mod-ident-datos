@@ -1,4 +1,4 @@
-"""Tablas del F-set de P7 impresas como LaTeX para pegarlas en manuscrito/manuscrito.tex.
+"""Tablas del F-set de P7 impresas como LaTeX para pegarlas en manuscrito/Paper_Loreto_Baima.tex.
 
 Uso: python tablas_p7.py            # T3 (RMSE_H por réplica)
      python tablas_p7.py --supl     # S-T1 (K diarias, desde los crudos y k_lecturas_din.csv) y S-T2 (estimacion.json)
