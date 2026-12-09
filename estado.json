@@ -332,6 +332,14 @@
           },
           "C4": "no evaluable con la validación: sin instantes con caudal medio en 200–267 L/h"
         }
+      },
+      "C3": {
+        "fecha": "2026-12-09",
+        "script": "campana/evaluar_c3.py",
+        "script_sha256": "627c90ad43ec66a6d7156a47272e294760971b851887b71cbac07fd24bd36d45",
+        "resultado_archivo": "campana/resultados/c3.json",
+        "resultado_sha256": "ce88a7eb147ac5a18826106bebdbf5cccd68a5197b18fffb266d1ec2bc7e4f2b",
+        "desenlace": "sostenido"
       }
     },
     "C_set": {
@@ -339,7 +347,8 @@
       "fecha": "2026-12-09",
       "C0_estado": "parcial (PAR): sostenido con la máscara C; no concluyente con la B (L3 medido)",
       "C1_estado": "sostenido",
-      "C4_estado": "no evaluable con la validación"
+      "C4_estado": "no evaluable con la validación",
+      "C3_estado": "sostenido (exploratorio): intervalos de C1–C4 solapados entre ramas"
     },
     "J": {
       "version": "J2.5",

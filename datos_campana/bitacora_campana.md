@@ -721,3 +721,17 @@ RMSE_H en °C.
 - `P2_Claims.md` (C-set v1.8): C0 acotado a la máscara de validación C, estado **parcial (PAR)**; nuevo **L3 medido** (máscara B: d̄ = 0.478 ± 0.064 °C frente a m = 0.5 °C, banda intermedia); alcance del PAR declarado (B y C son dos realizaciones del mismo procedimiento; las diferencias de diseño entre máscaras se describen y las explicaciones del resultado de B quedan como hipótesis posteriores, para la discusión); C1 sostenido; C4 no evaluable con la validación (sin instantes en 200–267 L/h).
 - `P3_Jerarquia.md` (J2.5): cambio de la condición de validez de C0 registrado; nodo L3 en el grafo; grafo sin reejecutar (PAR sobre C0); L2 corregido a 2 máscaras (desactualizado desde C-set v1.5).
 - P4 y P5 sin cambios: no se pide evidencia nueva. Siguiente fase: P7.
+
+### C3 (exploratorio): **sostenido** `[AUTOR, 2026-12-09]`
+
+- `campana/evaluar_c3.py` (SHA-256 `627c90ad43ec66a6d7156a47272e294760971b851887b71cbac07fd24bd36d45`) sobre los intervalos bootstrap de `campana/modelos/estimacion.json` (SHA-256 verificado `d0299c04…3612b`, congelado el 2026-12-03). Resultado en `campana/resultados/c3.json` (SHA-256 `ce88a7eb147ac5a18826106bebdbf5cccd68a5197b18fffb266d1ec2bc7e4f2b`). No usa datos de validación.
+
+| Parámetro | Bilineal-suave (IC 95 %) | Bilineal-PRBS (IC 95 %) | Solapan |
+|---|---|---|---|
+| C1 (kJ/K) | 13.61 [8.68, 18.50] | 11.98 [10.88, 14.25] | sí |
+| C2 (kJ/K) | 7.02 [5.56, 13.19] | 7.79 [6.85, 12.42] | sí |
+| C3 (kJ/K) | 11.83 [9.42, 13.12] | 11.83 [10.51, 12.61] | sí |
+| C4 (kJ/K) | 9.48 [8.25, 12.01] | 9.96 [8.27, 11.90] | sí |
+
+- Regla de §5.4: sostenido si los intervalos se solapan; se solapan los cuatro, así que el resultado no depende de si se exige uno o todos.
+- Observaciones (sin efecto en el desenlace): intervalos de la rama suave más anchos (C1: 9.8 frente a 3.4 kJ/K), coherente con menos información sobre el término ṁ·cp con caudal suave; fuera de C3, los g1 apenas se tocan (suave 0.40–0.59, PRBS 0.59–0.70), en línea con el sesgo negativo del bilineal-suave en la validación. Con la tabla «interpreta» de P3: en la máscara C, C0 y C3 se cumplen («la rama suave identificó la misma física»).

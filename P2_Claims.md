@@ -36,6 +36,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P2.
 **Estado de los claims de apoyo tras P6** `[AUTOR, 2026-12-09]`:
 
 - **C1: sostenido** en ambas máscaras: d̄₁ = RMSE_H(bilineal-PRBS) − RMSE_H(FOPDT-PRBS) = −0.569 ± 0.059 °C (B) y −0.697 ± 0.036 °C (C).
+- **C3: sostenido (exploratorio)** `[AUTOR, 2026-12-09]`: los intervalos bootstrap al 95 % de C1–C4 de ambas ramas se solapan (`campana/resultados/c3.json`). El criterio es permisivo: los intervalos de la rama suave son más anchos (C1: 9.8 frente a 3.4 kJ/K), así que el solapamiento indica que no hay diferencia detectable, no igualdad.
 - **C4: no evaluable con la validación.** La secuencia PI de VB y VC no tiene instantes con caudal medio en 200–267 L/h (tramo vacío en las 6 corridas). Sigue en el paper como exploratorio, declarado no evaluable; no se evalúa con IS, que sería un análisis no previsto sobre datos de identificación.
 
 C3 y C4 provienen de la motivación del autor en P0 (el riesgo de que, con caudal suave, la información del término ṁ·T venga casi solo de las nubes, y la duda sobre el comportamiento a caudal bajo). C1 asegura que el rival PRBS está bien puesto: si el modelo bilineal no supera a un FOPDT lineal, la estructura bilineal no se justifica. C7 (idea motriz 3 de P0) muestra la no linealidad de forma directa, sin modelo: es la evidencia física de que el término ṁ·cp·(T_{i−1} − T_i) es necesario. Como es un cociente de ganancias medidas con la misma potencia, el error de P_nom (S1) se cancela.
@@ -103,3 +104,4 @@ Sin decisiones pendientes en P2.
 | 2026-11-04 | C7: tipo A y umbral 1.5 confirmados | Decisión del autor |
 | 2026-11-25 | Retorno RTP desde P5: condición de validez de C0 con potencia medida (R·I²) y L5 reducido a la escala absoluta de la potencia (C-set v1.7) | Reguladores de fase y pinza no true RMS invalidan V·I; transmisores de corriente calibrados; decisión del autor |
 | 2026-12-09 | Retorno **PAR** desde P6: C0 acotado a la máscara de validación C (estado parcial, PAR); nuevo **L3 medido** (máscara B, banda intermedia); alcance del PAR declarado (B y C son realizaciones del mismo procedimiento; diferencias de diseño descriptivas, explicaciones como hipótesis posteriores); C1 sostenido; C4 no evaluable con la validación (C-set v1.8) | Desenlace de P6 (`campana/resultados/c0_c1.json`); decisiones del autor |
+| 2026-12-09 | C3 evaluado: sostenido (exploratorio), intervalos de C1–C4 solapados entre ramas (C-set v1.8, sin cambio de versión) | Regla de P5 §5.4; decisión del autor |
