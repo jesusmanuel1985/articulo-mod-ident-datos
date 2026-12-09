@@ -119,8 +119,8 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
   \def\Ws{1.95cm} \def\xs{-3.75}
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
     ($(nl.north west)+(-0.12,0)$) -- ($(val.south west)+(-0.12,0)$);
-  % caja separada de la llave; un tramo corto une su borde con la punta de la llave (punta en x = borde izquierdo − 0.12 − 4 pt)
-  \mblock{run}{(\x-\W/2-0.441-\Ws/2,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
+  % caja separada de la llave; un tramo corto une su borde con la punta de la llave (punta en x ≈ −2.71 cm; centro de la caja = −2.45 − 0.441 − 0.975 = −3.866 cm, en cm explícitos porque pgfmath toma los números sin unidad como pt)
+  \mblock{run}{(-3.866,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
   \draw[line width=0.6pt, draw=cplant] (run.east) -- ++(0.18,0);
   \mblock{rep}{(\xs,-8.45)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
   % flechas principales
