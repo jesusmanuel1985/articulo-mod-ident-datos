@@ -715,3 +715,9 @@ RMSE_H en °C.
 - B quedó a 0.022 °C del margen (d̄ = 0.478 °C frente a m = 0.5 °C); la incertidumbre no permite situarlo a ningún lado.
 - El bilineal-suave subestima T4 en forma sistemática: error medio −0.57 °C (B) y −0.40 °C (C), frente a +0.06 y +0.16 °C del PRBS; coherente con sus g_i menores (g1 0.55 frente a 0.68). Diagnóstico, no desenlace.
 - E7 / C4 (exploratorio): la secuencia PI de la validación no tiene instantes con caudal medio en 200–267 L/h (tramo vacío en las 6 corridas); C4 no es evaluable con estos datos.
+
+### Retorno PAR a P2 por C0: C-set v1.8 y J2.5 `[AUTOR, 2026-12-09]`
+
+- `P2_Claims.md` (C-set v1.8): C0 acotado a la máscara de validación C, estado **parcial (PAR)**; nuevo **L3 medido** (máscara B: d̄ = 0.478 ± 0.064 °C frente a m = 0.5 °C, banda intermedia); alcance del PAR declarado (B y C son dos realizaciones del mismo procedimiento; las diferencias de diseño entre máscaras se describen y las explicaciones del resultado de B quedan como hipótesis posteriores, para la discusión); C1 sostenido; C4 no evaluable con la validación (sin instantes en 200–267 L/h).
+- `P3_Jerarquia.md` (J2.5): cambio de la condición de validez de C0 registrado; nodo L3 en el grafo; grafo sin reejecutar (PAR sobre C0); L2 corregido a 2 máscaras (desactualizado desde C-set v1.5).
+- P4 y P5 sin cambios: no se pide evidencia nueva. Siguiente fase: P7.

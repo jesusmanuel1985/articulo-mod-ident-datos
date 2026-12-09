@@ -264,7 +264,7 @@
           "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
         ],
         "metricas_calculadas": "V5, C0, C1 (y E7 informado)",
-        "siguiente_paso": "Retorno a P2 por C0 = PAR (acotado a la máscara C); C1 sostenido registrado",
+        "siguiente_paso": "P7: redacción del resultado (C0 PAR acotado a la máscara C, L3 medido; C1 sostenido)",
         "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)",
         "V5": {
           "resultado": "cumple en B y en C",
@@ -333,6 +333,17 @@
           "C4": "no evaluable con la validación: sin instantes con caudal medio en 200–267 L/h"
         }
       }
+    },
+    "C_set": {
+      "version": "v1.8",
+      "fecha": "2026-12-09",
+      "C0_estado": "parcial (PAR): sostenido con la máscara C; no concluyente con la B (L3 medido)",
+      "C1_estado": "sostenido",
+      "C4_estado": "no evaluable con la validación"
+    },
+    "J": {
+      "version": "J2.5",
+      "fecha": "2026-12-09"
     }
   },
   "artefactos": {
@@ -427,7 +438,8 @@
       "origen": "P6",
       "destino": "P2",
       "fecha": "2026-12-09",
-      "objeto": "C0: sostenido solo en la máscara C; no concluyente en B (banda intermedia)"
+      "objeto": "C0: sostenido solo en la máscara C; no concluyente en B (banda intermedia)",
+      "aplicado": "2026-12-09: C-set v1.8 (P2) y J2.5 (P3)"
     }
   ]
 }

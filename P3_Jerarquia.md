@@ -3,7 +3,7 @@
 Entrada: C-set v1.4 (`P2_Claims.md`), H0 v1 (`P0_H0_Tesis_Loreto.md`, incluidos medibilidad y datos de otros proyectos).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P3.
 
-**Estado: J2 — P3 cerrada el 2026-11-03 (visto bueno del autor); sigue P4.** P3 se reabrió el 2026-11-03 porque no hay hardware para medir la potencia de forma continua; el autor optó por una caracterización única. Grafo construido por Claude desde las dependencias de P2; existencia, origen y alcance de las premisas, y las hojas que requieren evidencia propia, decididos por el autor (`[AUTOR, 2026-11-03]`).
+**Estado: J2.5 — 2026-12-09: registro del retorno PAR sobre C0 (C-set v1.8): condición de validez de C0 reducida a la máscara de validación C y nuevo límite medido L3. El grafo no se reejecuta (el PAR es sobre C0, no sobre un claim de apoyo); sigue P7.** P3 se cerró el 2026-11-03 (J2, visto bueno del autor). P3 se reabrió el 2026-11-03 porque no hay hardware para medir la potencia de forma continua; el autor optó por una caracterización única. Grafo construido por Claude desde las dependencias de P2; existencia, origen y alcance de las premisas, y las hojas que requieren evidencia propia, decididos por el autor (`[AUTOR, 2026-11-03]`).
 
 ## Premisas (S#)
 
@@ -46,7 +46,8 @@ graph TD
   S7["S7 · 2 L/h·s = PI normal · análisis P0"]
   K1["Calibración de corriente y R en frío"]
   L1["L1 · sin desempeño de control"]
-  L2["L2 · una campaña, una máscara"]
+  L2["L2 · una campaña, 2 máscaras"]
+  L3["L3 · máscara B: C0 no concluyente (medido)"]
   L4["L4 · no contrastado con planta solar"]
   L5["L5 · escala absoluta de potencia no certificada"]
   C0 --> C1
@@ -71,6 +72,7 @@ graph TD
   C7 --> S3
   L1 -.limita.-> C0
   L2 -.limita.-> C0
+  L3 -.limita.-> C0
   L4 -.limita.-> C0
   L5 -.limita.-> C0
 ```
@@ -91,7 +93,7 @@ Con S1 débil, la lectura de C3 es más prudente: una diferencia de parámetros 
 | Control | Resultado |
 | --- | --- |
 | Ciclos | Ninguno (las aristas "interpreta" van de C3 y C4 a C0; C0 no depende de ellos) |
-| Camino a la raíz | C1, C2 → C0 como apoyos; C3, C4 → C0 como "interpreta"; L1, L2, L4, L5 indexados a C0 |
+| Camino a la raíz | C1, C2 → C0 como apoyos; C3, C4 → C0 como "interpreta"; L1, L2, L3, L4, L5 indexados a C0 |
 | Propagación (R6) | S1 respaldada por la calibración de corriente (K diaria) y acotada por L5; S5 (sin respaldo) figura en la condición de validez de C0. Ningún supuesto silencioso |
 
 ## Decisiones sobre S1 y S5 `[AUTOR, 2026-11-03]`
@@ -105,16 +107,24 @@ Con S1 débil, la lectura de C3 es más prudente: una diferencia de parámetros 
 - C6 creado y luego descartado; en su lugar, potencia por caracterización única en la condición de validez de C0 y límite L5.
 - Condición de validez de C0 ampliada con condiciones comparables (S5).
 
+## Cambios en la condición de validez de C0
+
+| Fecha | Cambio | Origen |
+| --- | --- | --- |
+| 2026-12-09 | Validación reducida de «2 máscaras de nubes, 3 réplicas por máscara» a **la máscara C (3 réplicas)**; con la máscara B, C0 no concluyente (L3, medido) | Retorno PAR de P6 a P2 (C-set v1.8) `[AUTOR, 2026-12-09]` |
+
+Verificación de la nota 1 de P3 (aplicada aunque el PAR es sobre C0): C0 conserva sus dependencias C1 (sostenido) y C2 (R4); no quedan claims desconectados (R10); C4 sigue conectado por «interpreta», declarado no evaluable con la validación.
+
 ## Lectura
 
-C0 se sostiene en dos claims propios (C1: el rival PRBS es un buen modelo; C2: la señal suave cumple su definición) y en siete premisas. La potencia (S1) se mide en cada muestra con una calibración verificada y la comparabilidad de condiciones (S5) no tiene respaldo; ambas figuran en la condición de validez de C0. C3 y C4 interpretan su resultado. Lo limitan L1 (solo error de predicción, no control), L2 (una campaña y una máscara de nubes), L4 (banco, no planta solar) y L5 (potencia no medida entre ensayos).
+C0 se sostiene en dos claims propios (C1: el rival PRBS es un buen modelo; C2: la señal suave cumple su definición) y en siete premisas. La potencia (S1) se mide en cada muestra con una calibración verificada y la comparabilidad de condiciones (S5) no tiene respaldo; ambas figuran en la condición de validez de C0. C3 y C4 interpretan su resultado. Lo limitan L1 (solo error de predicción, no control), L2 (una campaña y 2 máscaras de nubes de validación), L3 (medido: con la máscara B, C0 no concluyente; 2026-12-09), L4 (banco, no planta solar) y L5 (potencia no medida entre ensayos).
 
 ## Entrada para P4 (R13)
 
 - Claims que requieren evidencia propia: C0, C1, C2, C3, C4.
 - Premisas que acotan C0: S1 (potencia medida; escala en L5), S5 (sin respaldo).
 - Pendientes para P5: protocolo de la caracterización de potencia; cómo asegurar S5; ampliación de L2 a 2 secuencias de nubes.
-- Límites: L1, L2, L5 (declarados, dentro del rango), L4 (declarado, fuera de rango); L3 (medido) se crea en P6 si C0 resulta parcial.
+- Límites: L1, L2, L5 (declarados, dentro del rango), L4 (declarado, fuera de rango); L3 (medido) creado el 2026-12-09 tras el PAR de C0.
 
 ## Historial
 
@@ -131,3 +141,4 @@ C0 se sostiene en dos claims propios (C1: el rival PRBS es un buen modelo; C2: l
 | J2.2 | 2026-11-04 | S4 precisa el retardo: global constante, sin retardo entre etapas | Decisión del autor en P5 |
 | J2.4 | 2026-11-27 | S1: respaldo por K diaria contra los medidores DIN; sin V6 (RTP desde P5 v1.4) | Decisión del autor |
 | J2.3 | 2026-11-25 | S1 pasa a potencia medida (R·I²) con calibración de corriente; nodo de respaldo y L5 actualizados (RTP desde P5) | Decisión del autor en P5 v1.3 |
+| J2.5 | 2026-12-09 | Retorno PAR sobre C0 (C-set v1.8): condición de validez de C0 reducida a la máscara C; nodo L3 (medido) en el grafo; C1 sostenido y C4 no evaluable con la validación; sin reejecución del grafo. L2 corregido a 2 máscaras (estaba desactualizado desde C-set v1.5) | Desenlace de P6; decisión del autor |

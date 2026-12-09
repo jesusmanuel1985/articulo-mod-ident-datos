@@ -3,7 +3,7 @@
 Entrada: H0 v1 (`P0_H0_Tesis_Loreto.md`; modo A, confirmatoria), enunciado y ficha de novedad de P1 (`P1_Brecha_novedad.md`, veredicto parcial sin reformulación).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P2.
 
-**Estado: C-set v1 — P2 cerrada el 2026-11-03; sigue P3.** Descomposición propuesta por Claude; tipo, claim raíz y destino decididos por el autor (`[AUTOR, 2026-11-03]`). Queda un punto diferido a P5 (L2).
+**Estado: C-set v1.8 — 2026-12-09: retorno PAR desde P6 aplicado (C0 acotado a la máscara de validación C; nuevo límite medido L3); C1 sostenido; C4 no evaluable con la validación. Sigue P3 (registro del cambio de la condición de validez de C0) y P7.** P2 se cerró el 2026-11-03 (C-set v1). Descomposición propuesta por Claude; tipo, claim raíz y destino decididos por el autor (`[AUTOR, 2026-11-03]`). Queda un punto diferido a P5 (L2).
 
 ## Claim raíz
 
@@ -12,13 +12,13 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P2.
 | Frase | El modelo bilineal de bajo orden del banco, identificado con un comando de caudal suave, predice T4 a 1000 s con un RMSE no mayor que máx(1.5·RMSE_PRBS, RMSE_PRBS + 0.5 °C), donde RMSE_PRBS es el del mismo modelo identificado con PRBS de caudal |
 | Tipo | **B — comparativa** (no inferioridad frente a un rival) `[AUTOR, 2026-11-03]`. Alternativa A (umbral absoluto RMSE_H ≤ X °C) desaconsejada: cambiaría H0 (criterio relativo a PRBS), perdería la dimensión abierta por P1 (R12) y exigiría una referencia de P0 que no existe (R14) |
 | Etiqueta | confirmatorio (igual que H0) |
-| Condición de validez | Comando de caudal 200–400 L/h; suave = tasa ≤ 2 L/h·s y amplitud ≥ 100 L/h; potencia binaria 0 ↔ 100 % por resistencia, con la potencia medida en cada muestra como R_i·I_i² a partir de la corriente calibrada (ver L5) `[AUTOR, 2026-11-25]`; Ts ≈ 2.2 s; ensayo de validación de operación PI con 2 máscaras de nubes distintas entre sí y de la de identificación, 3 réplicas por máscara (H0 v1.1); identificación (ambas ramas) y validación en condiciones ambientales comparables y registradas (T ambiente, T0, estado inicial) |
+| Condición de validez | Comando de caudal 200–400 L/h; suave = tasa ≤ 2 L/h·s y amplitud ≥ 100 L/h; potencia binaria 0 ↔ 100 % por resistencia, con la potencia medida en cada muestra como R_i·I_i² a partir de la corriente calibrada (ver L5) `[AUTOR, 2026-11-25]`; Ts ≈ 2.2 s; ensayo de validación de operación PI con la **máscara de nubes C** (3 réplicas), distinta de la de identificación; con la máscara B, la otra de las 2 de H0 v1.1, C0 queda no concluyente (L3) `[AUTOR, 2026-12-09: PAR]`; identificación (ambas ramas) y validación en condiciones ambientales comparables y registradas (T ambiente, T0, estado inicial) |
 | Modo | A |
 | Falsador | Promediando las 3 réplicas, RMSE_H(suave) > máx(1.5·RMSE_H(PRBS), RMSE_H(PRBS) + 0.5 °C) |
 | Evidencia exigida | RMSE_H de ambas ramas sobre las mismas 3 réplicas de validación, mismo modelo, mismo procedimiento de estimación |
 | Destino | en_paper |
 | Dependencias | C1, C2 |
-| Estado | por probar |
+| Estado | **parcial (PAR)** `[AUTOR, 2026-12-09]`: sostenido con la máscara C (d̄ = 0.297 ± 0.119 °C ≤ m = 0.5 °C); no concluyente con la máscara B (L3). Antes: por probar (2026-11-03 a 2026-12-09) |
 | Novedad (R12) | Porta la novedad: la dimensión abierta por P1 es la **condición** (excitación suave diseñada frente a PRBS) en un **sistema** con caudal manipulado y modelo bilineal, evaluada al horizonte del MPC |
 
 ## Claims de apoyo
@@ -32,6 +32,11 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P2.
 | C7 | En el banco, la ganancia estática potencia→T4 disminuye con el caudal: la medida a 200 L/h es al menos **1.5 veces** la medida a 400 L/h (el balance por etapa predice ≈ 2, proporcional a 1/ṁ; un sistema lineal daría 1) | A `[AUTOR, 2026-11-04]` | confirmatorio (datos no vistos) | Caudal fijo en 200, 300 y 400 L/h; escalones simultáneos 0 ↔ 100 % de las 4 resistencias; régimen permanente en cada meseta | K(200)/K(400) < 1.5 `[AUTOR, 2026-11-04]`, o K no decrece de 200 a 300 a 400 L/h | Corrida NL de P5: ΔT4/ΔQ en cada meseta, con incertidumbre | en_paper `[AUTOR, 2026-11-04]` | — |
 | ~~C6~~ | ~~Durante todos los ensayos, la potencia de cada resistencia en estado encendido se mantiene en P_nom ± x %~~ | A | — | — | — | Registro continuo de tensión y corriente: **no disponible** | **descartado** `[AUTOR, 2026-11-03]`: sin hardware de medición continua; se sustituye por una caracterización única (premisa S1 en P3) y el límite L5 | — |
 | ~~C5~~ | ~~El banco de emulación representa la dinámica de un campo de colectores solares con caudal manipulado~~ | E | — | — | — | Comparación banco ↔ planta solar real: no disponible | **descartado** `[AUTOR, 2026-11-03]`: no se afirma representatividad; se sustituye por X5 (estructura común, verificable) y por la advertencia L4 | — |
+
+**Estado de los claims de apoyo tras P6** `[AUTOR, 2026-12-09]`:
+
+- **C1: sostenido** en ambas máscaras: d̄₁ = RMSE_H(bilineal-PRBS) − RMSE_H(FOPDT-PRBS) = −0.569 ± 0.059 °C (B) y −0.697 ± 0.036 °C (C).
+- **C4: no evaluable con la validación.** La secuencia PI de VB y VC no tiene instantes con caudal medio en 200–267 L/h (tramo vacío en las 6 corridas). Sigue en el paper como exploratorio, declarado no evaluable; no se evalúa con IS, que sería un análisis no previsto sobre datos de identificación.
 
 C3 y C4 provienen de la motivación del autor en P0 (el riesgo de que, con caudal suave, la información del término ṁ·T venga casi solo de las nubes, y la duda sobre el comportamiento a caudal bajo). C1 asegura que el rival PRBS está bien puesto: si el modelo bilineal no supera a un FOPDT lineal, la estructura bilineal no se justifica. C7 (idea motriz 3 de P0) muestra la no linealidad de forma directa, sin modelo: es la evidencia física de que el término ṁ·cp·(T_{i−1} − T_i) es necesario. Como es un cociente de ganancias medidas con la misma potencia, el error de P_nom (S1) se cancela.
 
@@ -51,10 +56,12 @@ C3 y C4 provienen de la motivación del autor en P0 (el riesgo de que, con cauda
 | --- | --- | --- | --- | --- |
 | L1 | C0 no se probó en desempeño de control en lazo cerrado: solo en error de predicción a 1000 s | declarado | C0 | Operación del banco a 200–400 L/h con MPC, que es el uso previsto del modelo |
 | L2 | C0 se probó en una sola campaña y con 2 máscaras de nubes de validación; no se probó en otras condiciones ambientales ni en otras campañas | declarado `[AUTOR, 2026-11-03]` (reducido: antes una sola máscara) | C0 | Ensayo de validación de H0 v1.1 |
-| L3 | (se crea en P6 si C0 resulta PAR: tramo donde no se sostiene) | medido | C0 | — |
+| L3 | Con la máscara de validación B no se pudo establecer C0: d̄ = RMSE_H(suave) − RMSE_H(PRBS) = 0.478 ± 0.064 °C frente al margen m = 0.5 °C (banda intermedia: ni sostenido ni refutado) | medido `[AUTOR, 2026-12-09: PAR]` | C0 | Ensayo de validación de H0 v1.1 (operación PI, 200–400 L/h, potencia binaria) |
 
 | L5 | La escala absoluta de la potencia no tiene referencia certificada: los medidores DIN usados para calibrar no están certificados y en R2 los instrumentos discrepan ≈ ±4.5 % en corriente (≈ ±9 % en potencia). La variación entre muestras y ensayos sí se mide | declarado `[AUTOR, 2026-11-25]` (antes: potencia caracterizada una sola vez, sin medir su variación) | C0 (y la lectura de C3) | Potencia binaria 0 ↔ 100 % de P0 |
 | L4 | C0 se afirma para el banco, cuyo aporte de calor son resistencias; no se ha contrastado con una planta solar real | declarado (fuera del rango de P0: no cuenta para R13, pero se declara en el paper) | C0 | — |
+
+**Alcance del PAR** `[AUTOR, 2026-12-09]`. B y C se generaron con el mismo procedimiento y distinta semilla (P5 §2.3): son dos realizaciones del mismo tipo de nubes, y el subconjunto en que C0 se sostiene es la máscara C como tal, declarada antes de medir (R8 de P6). No se afirma que C0 valga para una clase de nubes. Las diferencias de diseño entre máscaras se pueden describir, porque salen de los archivos y no de los resultados (fracción del tiempo con las 4 resistencias encendidas: B 13 %, C 2 %, A 4 %; promedio de resistencias encendidas: B 2.15, C 1.90, A 1.95). Atribuir a ellas el resultado de B, o al sesgo del bilineal-suave (error medio −0.57 °C en B y −0.40 °C en C, coherente con sus g_i menores), es una hipótesis posterior a los datos: va en la discusión como trabajo futuro, sin rango de claim.
 
 Fuera del rango de P0, y por tanto vacuos para R13 (se mencionan en el paper, pero no cuentan): potencia continua en vez de binaria, caudal < 200 L/h o > 400 L/h, plantas solares reales (L4).
 
@@ -68,7 +75,7 @@ Fuera del rango de P0, y por tanto vacuos para R13 (se mencionan en el paper, pe
 | R8 tipo E sin evidencia | C5 queda como premisa |
 | R9 sin adjetivos sin prueba | Revisado: sin "robusto", "preciso", "eficiente" |
 | R12 novedad | C0 coincide con la dimensión abierta por P1 |
-| R13 límite de C0 | L1 declarado, dentro del rango |
+| R13 límite de C0 | L1 declarado y L3 medido (2026-12-09), dentro del rango |
 | R14 | No aplica (C0 es tipo B) |
 
 ## Decisiones pendientes del autor
@@ -95,3 +102,4 @@ Sin decisiones pendientes en P2.
 | 2026-11-04 | Retorno RTP desde P5: **nuevo C7** (no linealidad caudal–potencia), recuperado de la corrida de no linealidad de P0, que se había perdido al renumerar S1 en P3 (C-set v1.6) | Decisión del autor: visibilidad y peso en el análisis |
 | 2026-11-04 | C7: tipo A y umbral 1.5 confirmados | Decisión del autor |
 | 2026-11-25 | Retorno RTP desde P5: condición de validez de C0 con potencia medida (R·I²) y L5 reducido a la escala absoluta de la potencia (C-set v1.7) | Reguladores de fase y pinza no true RMS invalidan V·I; transmisores de corriente calibrados; decisión del autor |
+| 2026-12-09 | Retorno **PAR** desde P6: C0 acotado a la máscara de validación C (estado parcial, PAR); nuevo **L3 medido** (máscara B, banda intermedia); alcance del PAR declarado (B y C son realizaciones del mismo procedimiento; diferencias de diseño descriptivas, explicaciones como hipótesis posteriores); C1 sostenido; C4 no evaluable con la validación (C-set v1.8) | Desenlace de P6 (`campana/resultados/c0_c1.json`); decisiones del autor |
