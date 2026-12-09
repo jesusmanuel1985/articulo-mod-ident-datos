@@ -25,6 +25,14 @@ La metodología pide **cinco oraciones**. Elsevier suele limitar el resumen a un
 - Sin verbos aspiracionales (contribute, explore, advance, develop, study, investigate) ni adjetivos de grado sin cifra (R8, R9).
 - Cada cifra debe coincidir con la Tabla 3, las Figuras 2–4 y los JSON de P6 (R10).
 
+## 1b. Highlights
+
+La mayoría de las revistas de Elsevier los piden: 3 a 5 frases de hasta unos 85 caracteres con espacios (verificar en la guía de la revista). Son lo primero que «promete» el artículo (regla 9 del autor: no prometer más de lo que se mostró).
+
+- Mismas restricciones que el Resumen: C0 tal cual (PAR) y sin hipótesis I4–I7.
+- Candidatos de contenido (el autor redacta): la ganancia potencia→T4 cae con el caudal (C7, cociente 1.96); el bilineal tiene la mitad del error del FOPDT (C1); la excitación suave queda dentro del margen en una de dos máscaras (C0, PAR); diseño y reglas congelados antes de los datos.
+- Regla 8 del autor: escribir primero el mensaje central en 3–5 frases; título, Resumen, highlights y Conclusiones salen de ahí.
+
 ## 2. Conclusiones
 
 **Qué deben hacer (R7):** responder a H0 mediante el estado de C0 y sus apoyos inmediatos (C1, C2, C7), sin claims nuevos ni extrapolaciones.
