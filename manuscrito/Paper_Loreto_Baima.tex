@@ -198,6 +198,8 @@ V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS a
 
 \subsection{Flow-dependent gain (C7)}
 \label{sec:c7}
+% [P8: borrador de Claude anclado a figuras y tablas de P6/P7; pendiente de revisión del autor]
+The static power-to-$T_4$ gain decreased with flow rate (Fig.~\ref{fig:nl}a): $K = 3.95 \pm 0.05$, $2.64 \pm 0.02$ and $2.01 \pm 0.07$~\si{\celsius\per\kilo\watt} at 200, 300 and 400~L/h (standard uncertainties). Both successive differences exceed twice their uncertainty (1.31 against 0.10~\si{\celsius\per\kilo\watt}, and 0.63 against 0.14~\si{\celsius\per\kilo\watt}). The ratio $K(200)/K(400)$ is 1.96 with an expanded uncertainty of 0.14 ($k = 2$), so its interval, 1.82--2.10, lies above the pre-registered threshold of 1.5 and contains the value of 2 expected from the energy balance without losses (Fig.~\ref{fig:nl}b). C7 is supported.
 
 \begin{figure}[htbp]
 \centering
@@ -208,10 +210,15 @@ V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS a
 
 \subsection{Smooth excitation (C2)}
 \label{sec:c2}
-% Valor en texto con ancla en Fig. 1a: tasa 1.8 L/(h s), saltos >= 100 L/h, 200--400 L/h.
+% [P8: borrador de Claude anclado a figuras y tablas de P6/P7; pendiente de revisión del autor]
+The smooth command applied in run IS (Fig.~\ref{fig:signals}a) has a maximum rate of 1.8~L/(h\,s), against the limit of 2~L/(h\,s); every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. C2 holds.
 
 \subsection{Reference model quality and comparison with a linear model (V5/E4, C1)}
 \label{sec:c1}
+% [P8: borrador de Claude anclado a figuras y tablas de P6/P7; pendiente de revisión del autor]
+On the validation runs, the bilinear model identified with PRBS predicted $T_4$ 1000~s ahead with a mean RMSE$_H$ of 0.58~\si{\celsius} for mask B and 0.57~\si{\celsius} for mask C, against 5.11 and 3.36~\si{\celsius} for persistence (Fig.~\ref{fig:c1}a, Table~\ref{tab:rmse}). Its FIT$_H$ was 84.1\% for mask B and 72.0\% for mask C, above the 50\% required by gate V5, and no replicate fell below 69\%. V5 is met for both masks, so the identification is valid and this model serves as the reference for C0.
+
+The FOPDT model identified with the same data had a mean RMSE$_H$ of 1.15~\si{\celsius} for mask B and 1.27~\si{\celsius} for mask C. The paired difference between the bilinear and FOPDT models was $\bar d_1 = -0.57 \pm 0.06$~\si{\celsius} for mask B and $-0.70 \pm 0.04$~\si{\celsius} for mask C ($\pm u_\mathrm{comb}$), and was negative in all six replicates (Fig.~\ref{fig:c1}b). $\bar d_1 + u_\mathrm{comb} < 0$ for both masks, so C1 is supported.
 
 \begin{figure}[htbp]
 \centering
@@ -222,6 +229,12 @@ V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS a
 
 \subsection{Non-inferiority of the smooth branch (C0)}
 \label{sec:c0}
+% [P8: borrador de Claude anclado a figuras y tablas de P6/P7; pendiente de revisión del autor]
+The bilinear model identified with the smooth command had a mean RMSE$_H$ of 1.06~\si{\celsius} for mask B and 0.87~\si{\celsius} for mask C, against 0.58 and 0.57~\si{\celsius} for the model identified with PRBS (Fig.~\ref{fig:c0}a, Table~\ref{tab:rmse}). With these values the margin is set by its absolute term, $M = R_p + 0.5$~\si{\celsius} (1.08 and 1.07~\si{\celsius}), so $m = 0.5$~\si{\celsius} for both masks. The spread of the paired differences between replicates, $\sigma_d = 0.06$ and 0.17~\si{\celsius}, is below $m/2 = 0.25$~\si{\celsius} in both masks.
+
+For mask C, the paired difference was $\bar d = 0.30 \pm 0.12$~\si{\celsius} ($\pm u_\mathrm{comb}$; replicates 0.29, 0.47 and 0.13~\si{\celsius}); $\bar d + u_\mathrm{comb} = 0.42$~\si{\celsius} does not exceed $m$, so C0 is supported for mask C. For mask B, $\bar d = 0.48 \pm 0.06$~\si{\celsius} (replicates 0.53, 0.49 and 0.42~\si{\celsius}); $\bar d + u_\mathrm{comb} = 0.54$~\si{\celsius} exceeds $m$ and $\bar d - u_\mathrm{comb} = 0.41$~\si{\celsius} does not, so the interval crosses the margin and C0 is inconclusive for mask B (Fig.~\ref{fig:c0}b). By the pre-registered combination rule, C0 is partially supported (PAR) and restricted to mask C; the outcome for mask B is recorded as the measured limit L3.
+
+The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C, against $+0.06$ and $+0.16$~\si{\celsius} for the PRBS-branch model (Table~\ref{tab:rmse}; Supplementary Fig.~\ref{fig:s-series}).
 
 \begin{figure}[htbp]
 \centering
@@ -257,7 +270,10 @@ C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
 
 \subsection{Interpretation: identified parameters and flow ranges (C3, C4)}
 \label{sec:c3c4}
-% C3 (exploratorio): intervalos de C1--C4 solapados (Fig. 5). C4: no evaluable (0 instantes con caudal medio en 200--267 L/h).
+% [P8: borrador de Claude anclado a figuras y tablas de P6/P7; pendiente de revisión del autor]
+The 95\% bootstrap intervals of the four heat capacities overlap between the two branches (Fig.~\ref{fig:c3}; Supplementary Table~\ref{tab:s-bil}), so C3, an exploratory claim, is supported. The intervals of the smooth branch are wider; for $C_1$, 8.7--18.5~kJ/K against 10.9--14.2~kJ/K for the PRBS branch.
+
+C4, also exploratory, compares the error of the smooth-branch model between flow ranges. In the six validation runs, no prediction instant had a mean measured flow between 200 and 267~L/h over its horizon: all 1864 instants of each run fell between 267 and 400~L/h. C4 cannot be evaluated with these data.
 
 \begin{figure}[htbp]
 \centering
