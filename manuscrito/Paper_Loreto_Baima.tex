@@ -26,15 +26,28 @@
 \usepackage{placeins}
 \usepackage{xurl}
 \usepackage{longtable}
-\usepackage{lineno}
+\usepackage[running]{lineno}
+% Numeración de líneas continua en todo el documento; parche para que lineno numere
+% también los párrafos con ecuaciones de amsmath (equation, align, gather...).
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}{\linenomath\csname old#1\endcsname}{\csname oldend#1\endcsname\endlinenomath}}
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}\patchAmsMathEnvironmentForLineno{#1*}}
+\AtBeginDocument{%
+  \patchBothAmsMathEnvironmentsForLineno{equation}%
+  \patchBothAmsMathEnvironmentsForLineno{align}%
+  \patchBothAmsMathEnvironmentsForLineno{gather}%
+  \patchBothAmsMathEnvironmentsForLineno{multline}}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 
 \bibliographystyle{elsarticle-num}
 
 \begin{document}
+\linenumbers
 
 \begin{frontmatter}
-\linenumbers
 \title{[TITLE -- to be decided by the authors]}
 
 \author[inst1]{[Author 1]\corref{cor1}}
@@ -52,6 +65,7 @@
 [keyword 1] \sep [keyword 2] \sep [keyword 3]
 \end{keyword}
 \end{frontmatter}
+\linenumbers
 
 % =====================================================================
 \section{Introduction}
