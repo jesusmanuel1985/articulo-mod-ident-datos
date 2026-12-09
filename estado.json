@@ -263,9 +263,29 @@
           "Desviación 5 (P5 v1.10 §8): VB r1 intento 2 no consume N",
           "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
         ],
-        "metricas_calculadas": false,
-        "siguiente_paso": "Evaluación de V5 por máscara (P5 v1.11 §4.1) y, si cumple, de C0 y C1 con los modelos congelados (§5.0)",
-        "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)"
+        "metricas_calculadas": "solo V5",
+        "siguiente_paso": "Evaluación de C0 y C1 con los modelos congelados (P5 §5.1–§5.4)",
+        "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)",
+        "V5": {
+          "resultado": "cumple en B y en C",
+          "fecha": "2026-12-09",
+          "P5": "v1.11 §4.1",
+          "script": "campana/evaluar_v5.py",
+          "script_sha256": "09e6d222ca072c9501c600dfd483d171d4cf738e36b65812662932080d2c5b05",
+          "resultado_archivo": "campana/resultados/v5.json",
+          "resultado_sha256": "2dbe6c83c2aeb7df44e75317c42fd935ca3feb666eead446d1d65e03b41110fb",
+          "B": {
+            "R_p": 0.583,
+            "R_pers": 5.109,
+            "FIT_H": 0.841
+          },
+          "C": {
+            "R_p": 0.574,
+            "R_pers": 3.356,
+            "FIT_H": 0.72
+          },
+          "consecuencia": "Identificación válida; no se requieren corridas nuevas; adquisición de la campaña cerrada"
+        }
       }
     }
   },

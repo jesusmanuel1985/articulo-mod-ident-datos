@@ -635,3 +635,25 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 | IS (no usada por este modelo; misma máscara A) | 1864 | 0.885 °C | 3.915 °C | 2.955 °C | 70.1 % |
 
 - Hasta este commit no se leyó ningún archivo de VB ni VC con el script. La evaluación de V5 sobre la validación se corre una sola vez, con este script.
+
+### V5 sobre la validación: **cumple en B y en C** `[AUTOR, 2026-12-09]`
+
+- Corrida única de `campana/evaluar_v5.py` (SHA-256 `09e6d222…5c2b05`, commit `0e5c932`) sobre VB r1–r3 y VC r1–r3. Resultado en `campana/resultados/v5.json` (SHA-256 `2dbe6c83c2aeb7df44e75317c42fd935ca3feb666eead446d1d65e03b41110fb`); los SHA-256 de los 6 CSV coinciden con los de `crudos/`. H = 455 pasos = 1001.0 s; 1864 instantes t por corrida.
+
+| Corrida | RMSE_H bilineal-PRBS | RMSE_H persistencia | s de T4 | FIT_H | Error medio |
+|---|---|---|---|---|---|
+| VB r1 | 0.508 °C | 5.244 °C | 3.731 °C | 86.4 % | +0.00 °C |
+| VB r2 | 0.584 °C | 4.915 °C | 3.587 °C | 83.7 % | −0.00 °C |
+| VB r3 | 0.657 °C | 5.170 °C | 3.709 °C | 82.3 % | +0.17 °C |
+| VC r1 | 0.568 °C | 3.465 °C | 2.136 °C | 73.4 % | +0.25 °C |
+| VC r2 | 0.529 °C | 3.276 °C | 1.980 °C | 73.3 % | −0.15 °C |
+| VC r3 | 0.625 °C | 3.327 °C | 2.035 °C | 69.3 % | +0.39 °C |
+
+| Máscara | R_p | R_pers | R_p < R_pers | FIT_H | ≥ 50 % | V5 |
+|---|---|---|---|---|---|---|
+| B | 0.583 °C | 5.109 °C | sí | 84.1 % | sí | cumple |
+| C | 0.574 °C | 3.356 °C | sí | 72.0 % | sí | cumple |
+
+- Identificación válida: el bilineal-PRBS sirve como referencia de C0. No hacen falta corridas nuevas en el banco; **la adquisición de la campaña queda cerrada** y el cableado provisorio de la v1.10 puede desarmarse.
+- Diagnóstico (§4.1, sin compuerta): el RMSE_H en validación (≈ 0.58 °C) es del orden del de IP (0.648 °C) y menor que el de IS (0.885 °C), con error medio pequeño; sin indicios de sobreajuste. El FIT_H menor en C se debe a la menor variación de T4 con esa máscara (s ≈ 2.0 frente a ≈ 3.7 °C), no a un error mayor.
+- Siguiente paso: C0 y C1 (§5.1–§5.4).
