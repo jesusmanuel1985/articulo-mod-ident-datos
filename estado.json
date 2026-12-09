@@ -10,10 +10,10 @@
       "P5"
     ],
     "P5_congelada": {
-      "version": "v1.10",
-      "fecha": "2026-12-06",
+      "version": "v1.11",
+      "fecha": "2026-12-09",
       "autor": "Jesús García",
-      "sha256": "b376826335c076e88acc4d116b27ce44e29a0fed0e6c14e6a970824bb2e8c3d0",
+      "sha256": "b47e54d92be1c7f751feb0f299cd5ce001ec7456a9ccebbef0044b27cbfb8f0f",
       "commit_campana": "ca90b07",
       "versiones_previas": [
         {
@@ -94,8 +94,17 @@
           "sha256": "2bfab2f7f6d2a4ec36440dcdd0a8d3920b52d5fbd8c41bcf410bde4a88275065",
           "commit_campana": "4915912",
           "archivo": "P5_Diseno_v1.9.md"
+        },
+        {
+          "version": "v1.10",
+          "fecha": "2026-12-06",
+          "autor": "Jesús García",
+          "sha256": "b376826335c076e88acc4d116b27ce44e29a0fed0e6c14e6a970824bb2e8c3d0",
+          "commit_campana": "ca90b07",
+          "archivo": "P5_Diseno_v1.10.md"
         }
-      ]
+      ],
+      "nota": "La v1.11 solo precisa V5 (§4.1); el código de campaña no cambia (VERSION_P5 = \"v1.10\" en ca90b07). Pasa a \"v1.11\" solo si hay que repetir IS e IP."
     },
     "P6": {
       "validacion": {
@@ -255,7 +264,7 @@
           "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
         ],
         "metricas_calculadas": false,
-        "siguiente_paso": "Evaluación de C0 y C1 con los modelos congelados (P5 §5.0), cuando el autor lo indique",
+        "siguiente_paso": "Evaluación de V5 por máscara (P5 v1.11 §4.1) y, si cumple, de C0 y C1 con los modelos congelados (§5.0)",
         "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)"
       }
     }

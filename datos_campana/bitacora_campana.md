@@ -609,3 +609,15 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 - 6 de 6 corridas de validación válidas; n_rep = 3 por máscara; 3 días consecutivos con el orden alternado de §2.4. Todas con P5 v1.10 (cableado de una resistencia por circuito) y reposo apagado (v1.9).
 - Desviaciones del bloque de validación: desviación 5 (VB r1, intento 2, no consume N; P5 §8) y horario de VC r1 (terminó a las 18:35:55; §2.4). VB r1 intento 1: INV común, consumió N.
 - Ninguna métrica de validación calculada hasta este cierre. Siguiente paso: evaluación de C0 y C1 con los modelos congelados (§5.0), cuando el autor lo indique.
+
+## 2026-12-09
+
+### P5 v1.11 congelada `[AUTOR, 2026-12-09]`
+
+- Precisiones de V5 (nueva §4.1), aprobadas antes de calcular cualquier métrica sobre la validación:
+  1. Por máscara: R_p (media del RMSE_H a 1000 s del bilineal-PRBS sobre las 3 réplicas) frente a R_pers (ídem de la persistencia, T̂4(t + H) = T4(t)), en los mismos t de §5.1; cumple si R_p < R_pers.
+  2. FIT_H,j = 1 − RMSE_H,j / s_j por réplica (s_j: desviación estándar, n − 1, de la T4 medida en t + H), promediado por máscara; cumple si ≥ 50 %.
+  3. Si falla en al menos una máscara, INV de toda la identificación: se repiten IS e IP (cableado v1.10, declarado), se reestiman los modelos con el código congelado y se reevalúan VB y VC sin repetirlas; consume N de IS e IP.
+- Sin cambios de umbrales, modelos, matriz ni datos. Código de campaña sin cambios (`VERSION_P5 = "v1.10"`, commit `ca90b07`); pasa a `"v1.11"` solo si hay que repetir IS e IP.
+- v1.10 archivada en `P5_Diseno_v1.10.md` (SHA-256 `b3768263…e8c3d0`). v1.11: SHA-256 `b47e54d92be1c7f751feb0f299cd5ce001ec7456a9ccebbef0044b27cbfb8f0f`. `estado.json` actualizado.
+- Siguiente paso: evaluación de V5 por máscara; si cumple en B y C, C0 y C1.
