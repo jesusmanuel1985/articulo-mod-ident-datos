@@ -621,3 +621,17 @@ Día 3 de validación (orden B → C, §2.4). Cableado de la v1.10 sin cambios d
 - Sin cambios de umbrales, modelos, matriz ni datos. Código de campaña sin cambios (`VERSION_P5 = "v1.10"`, commit `ca90b07`); pasa a `"v1.11"` solo si hay que repetir IS e IP.
 - v1.10 archivada en `P5_Diseno_v1.10.md` (SHA-256 `b3768263…e8c3d0`). v1.11: SHA-256 `b47e54d92be1c7f751feb0f299cd5ce001ec7456a9ccebbef0044b27cbfb8f0f`. `estado.json` actualizado.
 - Siguiente paso: evaluación de V5 por máscara; si cumple en B y C, C0 y C1.
+
+### Script de V5 fijado antes de leer la validación `[AUTOR, 2026-12-09]`
+
+- `campana/evaluar_v5.py`, SHA-256 `09e6d222ca072c9501c600dfd483d171d4cf738e36b65812662932080d2c5b05`. Importa sin cambios el preprocesamiento y la simulación de `estimar_modelos.py` (SHA-256 `7e2e8dad…51c2a6`) y los parámetros de `campana/modelos/estimacion.json` (`d0299c04…3612b`).
+- Detalles de implementación aprobados por el autor (E1–E5, cabecera del script): H = 455 pasos = 1001.0 s; primer t = 899.8 s y último con t + H = 5999.4 s; un t entra si t y t + H son válidos; persistencia y s_j con la T4 corregida de la grilla; retardo d como en la estimación.
+- Verificación: reproduce exactamente el RMSE de T4 de simulación libre congelado (IP, bilineal-PRBS: 0.654489 °C; IS, bilineal-suave: 0.723398 °C).
+- Prueba con datos de identificación (`campana/resultados/v5_prueba_identificacion.json`), solo como prueba del código:
+
+| | n de t | RMSE_H bilineal-PRBS | RMSE_H persistencia | s de T4 | FIT_H |
+|---|---|---|---|---|---|
+| IP (ajuste) | 1864 | 0.648 °C | 3.879 °C | 2.819 °C | 77.0 % |
+| IS (no usada por este modelo; misma máscara A) | 1864 | 0.885 °C | 3.915 °C | 2.955 °C | 70.1 % |
+
+- Hasta este commit no se leyó ningún archivo de VB ni VC con el script. La evaluación de V5 sobre la validación se corre una sola vez, con este script.
