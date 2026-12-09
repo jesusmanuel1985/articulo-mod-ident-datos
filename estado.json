@@ -357,11 +357,11 @@
       "fecha": "2026-12-09"
     },
     "P7_congelada": {
-      "version": "F-set v1.2",
+      "version": "F-set v1.3",
       "fecha": "2026-12-09",
       "autor": "Jesús García",
       "archivo": "P7_Estructura_figuras.md",
-      "sha256": "a0762636bafa388640dbe7866ec650018c4328195afe4b75a78a68672a527518",
+      "sha256": "4f3777aba1e947b7390b0654abc91a4f12892cf48340d82dd47d3629e2c6eeab",
       "manuscrito": "manuscrito/Paper_Loreto_Baima.tex"
     }
   },

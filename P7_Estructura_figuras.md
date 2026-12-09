@@ -3,7 +3,7 @@
 Entrada: C-set v1.8 (`P2_Claims.md`), J2.5 (`P3_Jerarquia.md`), E-set (`P4_Evidencia.md`), P5 v1.11 (`P5_Diseno.md`), resultados de P6 (`campana/resultados/`, `datos_campana/bitacora_campana.md`), enunciado de novedad y R# de P1 (`P1_Brecha_novedad.md`).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
-**Estado: F-set v1.2 CONGELADO — 2026-12-09** (v1.2: retorno RED desde P8; la serie temporal S-F1 pasa al cuerpo como F6, ancla secundaria de C0, C1 y E4, después de F4; sin cambios en anclas principales ni en datos de P6). v1.1 y v1 congeladas el mismo día; detalle en el historial.
+**Estado: F-set v1.3 CONGELADO — 2026-12-09** (v1.3: retorno RED desde P8; nuevo esquema TikZ del banco como Fig. 1 en Métodos §2.1, dentro del manuscrito; las demás figuras se corren un número). v1.2, v1.1 y v1 congeladas el mismo día; detalle en el historial.
 
 ---
 
@@ -122,6 +122,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
 | Ítem | Archivo | Generado por | Ubicación |
 | --- | --- | --- | --- |
+| F0 (Fig. 1 del manuscrito) | TikZ dentro de `manuscrito/Paper_Loreto_Baima.tex` (`fig:bench`) | a mano, adaptado del esquema del artículo anterior del autor | Métodos §2.1 (sostiene S4 y S1; contexto X5) |
 | F1 | `figuras/F1_senales.{pdf,png}` | `campana/figuras_p7.py` | Métodos (ancla de C2 en F1a) |
 | F2 | `figuras/F2_no_linealidad.{pdf,png}` | `campana/figuras_p7.py` (K_b con `analisis_bloque_nl.py`) | Resultados (C7) |
 | F3 | `figuras/F3_referencia_C1.{pdf,png}` | `campana/figuras_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (E4/V5, C1) |
@@ -174,6 +175,7 @@ Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras co
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
 | v1.1 (renombre) | 2026-12-09 | El manuscrito pasa a `manuscrito/Paper_Loreto_Baima.tex` (antes `manuscrito.tex`); sin otros cambios | Decisión del autor |
+| **v1.3** | 2026-12-09 | Retorno **RED** desde P8: esquema del banco (circuito hidráulico y capa de medición, con $Q_i = s_i R_i I_i^2$) como Fig. 1 en Métodos. Sostiene las premisas S4 (etapas en serie, ec. 2) y S1 (potencia medida) y el contexto X5; R8 de P7 pide que todo ítem del cuerpo sostenga un C#: aquí sostiene premisas y contexto, no un claim de resultado, y se declara. Adaptado de la idea del esquema del artículo anterior del autor, con otro estilo; ese artículo no está publicado y no se cita | Decisión del autor: el esquema es importante para el lector |
 | **v1.2** | 2026-12-09 | Retorno **RED** desde P8: S-F1 pasa al cuerpo como F6 (archivo `figuras/F6_series`), en Resultados §3.4 después de F4, como ancla secundaria de C0, C1 y E4; descripción solo con hechos y la explicación del sesgo sigue como hipótesis (I4) en la Discusión. Sin cambios en las anclas principales ni en los datos de P6. En el manuscrito, F6 queda numerada antes que F5 (orden de aparición) | Decisión del autor: el contraste medido frente a modelos es un resultado relevante para el lector |
 | **v1.1** | 2026-12-09 | Suplementario dentro del manuscrito único (Tablas S1–S5, Fig. S1); nuevo S-T4 (cronología del preregistro). Sin cambios en anclas ni en el cuerpo | Decisión del autor: el suplementario debe acompañar la revisión de los coautores |
 | **v1** | 2026-12-09 | Inventario final con archivos, verificación R1–R12 y manuscrito único (`manuscrito/Paper_Loreto_Baima.tex`). **F-set congelado** | Decisión del autor |

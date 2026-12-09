@@ -752,3 +752,8 @@ RMSE_H en °C.
 ### Retorno RED de P8 a P7: serie temporal al cuerpo (F-set v1.2) `[AUTOR, 2026-12-09]`
 
 - La figura de series de predicción (antes S-F1, suplementario) pasa al cuerpo como F6 (`figuras/F6_series`), en Resultados §3.4 después de F4, como ancla secundaria de C0, C1 y E4. Motivo: el contraste entre la T4 medida y las predicciones es un resultado relevante para el lector. Las anclas principales y los datos de P6 no cambian; la réplica sigue elegida por la regla fija (d_j más cercano a d̄). En Resultados se describe solo con hechos; la explicación del sesgo del modelo suave sigue como hipótesis (I4) en la Discusión.
+
+### Esquema del banco en Métodos (F-set v1.3) y sin cita al artículo anterior `[AUTOR, 2026-12-09]`
+
+- El artículo anterior del autor (banco de receptores) no está publicado: se quitó su cita del manuscrito y de `references.bib`. La descripción del banco queda parafraseada, sin cita.
+- Nuevo esquema TikZ del banco como Fig. 1 (Métodos §2.1), dentro del manuscrito único: misma idea del circuito del artículo anterior, con otro estilo, y la capa de medición de este estudio (T0–T4, caudal, s_i por SSR, I_i, Q_i = s_i R_i I_i², Raspberry Pi, LOGO!8, PC). Retorno RED de P8 a P7 registrado (F-set v1.3); las demás figuras se corren un número.
