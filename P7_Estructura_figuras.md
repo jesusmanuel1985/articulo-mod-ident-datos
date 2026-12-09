@@ -1,0 +1,140 @@
+# P7 — Estructura y plan de figuras · Banco de emulación termosolar (Tesis Loreto Baima) · Estudio 1
+
+Entrada: C-set v1.8 (`P2_Claims.md`), J2.5 (`P3_Jerarquia.md`), E-set (`P4_Evidencia.md`), P5 v1.11 (`P5_Diseno.md`), resultados de P6 (`campana/resultados/`, `datos_campana/bitacora_campana.md`), enunciado de novedad y R# de P1 (`P1_Brecha_novedad.md`).
+Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
+
+**Estado: F-set v0.2 (BORRADOR) — 2026-12-09.** Propuesta de Claude; anclas y ubicaciones decididas por el autor. Pendiente: formato del suplementario y de los datos (al elegir revista). Siguiente: generar F1–F5 y T1–T3 con scripts sobre los datos de P6 y contrastarlas con las tablas (verificación de P7).
+
+---
+
+## 1. Esqueleto argumental
+
+1. **Introducción.** Contexto X1–X5 con sus R#. Motivación de P1: el ensayo en plantas solares es escaso y la excitación persistente degrada el control. Brecha y enunciado de novedad (P1, aprobado el 2026-11-03). Pregunta H0.
+2. **Métodos.**
+   - 2.1 Banco: 4 colectores emulados con resistencias, caudal manipulado, sensores; potencia medida Q_i = estado·R_i·I_i² (E8, S1) y cableado de la v1.10.
+   - 2.2 Modelos: bilineal (S4, b_i de §5.6, T_amb medida) y FOPDT; estimación con el código congelado.
+   - 2.3 Señales: rama suave (C2), PRBS y máscaras de nubes A, B y C (F1).
+   - 2.4 Protocolo: matriz de corridas, K diaria, reposo, compuertas V1–V5, exclusiones y horario.
+   - 2.5 Métrica, incertidumbre (u_comb, GUM) y reglas de desenlace preregistradas (§5.1–§5.4).
+   - 2.6 **Tabla de paridad** (T2) y **log de robustez** (T1).
+3. **Resultados**, en el orden de dependencia de J2.5 (R7):
+   - 3.1 **C7**: no linealidad medida, que respalda a S4 y a la estructura bilineal (F2).
+   - 3.2 **C2**: la señal suave cumple su definición (F1, panel de comandos).
+   - 3.3 **V5 / E4 y C1**: el bilineal-PRBS supera a la persistencia y al FOPDT (F3).
+   - 3.4 **C0**: no inferioridad de la rama suave, **PAR** (F4); L3 visible en la figura.
+   - 3.5 **C3 y C4**, exploratorios, que interpretan a C0 (F5 y valor en texto).
+4. **Discusión y límites.**
+   - Todos los L: L1, L2, L3 (medido), L4 y L5.
+   - S5 sin respaldo, con los valores de paridad medidos.
+   - Alcance del PAR: B y C son realizaciones del mismo procedimiento.
+   - Hallazgos laterales: h_i no identificables y balance de energía ≈ 86–91 %.
+   - Hipótesis posteriores, sin rango de claim: sesgo del bilineal-suave y diferencias de diseño entre las máscaras.
+   - Trabajo futuro: Estudio 2 (MPC en lazo cerrado) y más realizaciones de nubes.
+
+## 2. Matriz de anclas
+
+| Claim | Estado reportado | Ancla principal | Ubicación | Anclas secundarias |
+| --- | --- | --- | --- | --- |
+| C7 | sostenido | **F2**: K(200), K(300), K(400) ± 2u y R = 1.963 [1.824, 2.101] frente a 1.5 | cuerpo | valor en texto |
+| C2 | se cumple | **F1b**: comando IS con tasa ≤ 2 L/h·s, saltos ≥ 100 L/h y rango 200–400 L/h marcados | cuerpo | manifiesto de señales (supl.) |
+| C1 | sostenido | **F3b**: d̄₁ ± u_comb por máscara frente a 0, con las réplicas | cuerpo | T3 |
+| E4 / V5 (validez de C1 y de la referencia de C0) | cumple | **F3a**: RMSE_H del bilineal-PRBS frente a la persistencia, y FIT_H por máscara | cuerpo | T3 |
+| **C0** | **parcial (PAR)** | **F4b**: d̄ ± u_comb por máscara frente al margen m = 0.5 °C, con las réplicas `[AUTOR, 2026-12-09]` | cuerpo (R11) | F4a (apoyo: magnitud absoluta de los errores), T3 |
+| L3 (medido) | B: no concluyente | la misma F4b: la barra de B cruza la línea de m | cuerpo (R6, R11) | Discusión |
+| C3 | sostenido (exploratorio) | **F5**: intervalos al 95 % de C1–C4 por rama | cuerpo `[AUTOR, 2026-12-09]` | c3.json |
+| C4 | no evaluable | valor en texto: 0 instantes con caudal medio en 200–267 L/h en las 6 corridas | cuerpo (Resultados 3.5) | Discusión |
+| L1, L2, L4, L5 | declarados | declaración en límites | cuerpo (Discusión) | — |
+| S5 (sin respaldo, acota C0) | — | declaración en límites, con la paridad medida (V3, PA1, PA6) | cuerpo (Discusión) | T2 |
+
+## 3. Fichas de display items
+
+### T1 — Log de robustez (Métodos, R9)
+
+- **Filas:** cada corrida del E-set y cada intento: K r1–r11, NL (intento 1 INV y NL200/400/300), IS, IP (intento 1 INV), VB r1 (intentos 1 y 2 INV), VB r2–r3 y VC r1–r3.
+- **Columnas:** fecha, versión de P5, veredicto, causa de la INV, ¿consume N?, desviación declarada.
+- **Pie:** las desviaciones 1–5 de P5 §8 y los horarios de IS y VC r1.
+- **Incertidumbre:** no aplica (registro).
+
+### T2 — Paridad (Métodos, R9)
+
+- **Filas:** PA1–PA6 de C0 y PA de C1.
+- **Columnas:** implementación, tolerancia, valor medido y si cumple.
+  - PA1: T0 0.72 °C y T amb 0.40 °C entre IS e IP.
+  - PA6: muestras útiles, 0.79 %.
+  - V3 de la validación: T amb media 22.9–23.7 °C frente a 23.94 °C.
+- **Incertidumbre:** no aplica (cumplimiento de tolerancias).
+
+### F1 — Señales de excitación (Métodos; ancla de C2 en el panel b)
+
+- **(a)** Máscaras A, B y C: estado de R1–R4 en el tiempo (0–6000 s), con la fracción del tiempo con las 4 encendidas anotada (descriptiva).
+- **(b)** Comando de caudal de IS (suave) y de IP (PRBS), en L/h, frente al tiempo. Se marcan 200 y 400 L/h y la tasa máxima de 1.8 L/h·s frente al tope de 2.
+- **(c)** Comando de la validación (`comando_V`).
+- **Incertidumbre:** no aplica (señales programadas, archivos con hash).
+- **Auto-explicación:** «la rama suave recorre el mismo rango que la PRBS con tasa limitada».
+
+### F2 — No linealidad (C7)
+
+- **Tipo:** barras o puntos de K_b en °C/kW frente al caudal (200, 300 y 400 L/h), con ± 2u. Recuadro con R = K(200)/K(400) y su intervalo [R − U, R + U].
+- **Contraste:**
+  - línea en 1.5, el umbral de C7;
+  - línea en 2, la predicción del balance sin pérdidas;
+  - línea en 1, un sistema lineal.
+- **Auto-explicación:** «la ganancia potencia→T4 cae con el caudal, como predice el término bilineal».
+
+### F3 — Calidad de la referencia y C1
+
+- **(a)** RMSE_H (°C) del bilineal-PRBS y de la persistencia por máscara, con las réplicas como puntos y el FIT_H anotado.
+- **(b)** d̄₁ = RMSE_H(bilineal-PRBS) − RMSE_H(FOPDT-PRBS) por máscara, con ± u_comb, las 3 réplicas como puntos y una línea en 0 (umbral de C1).
+- **Referencia (R5):** FOPDT-PRBS (b) y persistencia (a).
+- **Auto-explicación:** «el modelo de referencia es bueno y el bilineal supera al lineal».
+
+### F4 — C0: no inferioridad de la rama suave (ancla de C0 y de L3)
+
+- **(a)** RMSE_H (°C) del bilineal-suave y del bilineal-PRBS por máscara, con las réplicas, y la marca M = máx(1.5·R_p, R_p + 0.5) en cada máscara.
+- **(b)** d̄ = R_s − R_p por máscara, con ± u_comb, réplicas como puntos y líneas verticales en 0 y en el margen m = 0.5 °C. Se rotula el desenlace por máscara: C «sostenido», B «no concluyente (L3)».
+- **Contraste y límite visible (R5, R6):** la barra de B cruza m, que es la frontera de L3.
+- **Auto-explicación:** «con C la diferencia queda dentro del margen; con B la incertidumbre cruza el margen».
+
+### F5 — C3 (exploratorio)
+
+- **Tipo:** intervalos al 95 % de C1–C4 (kJ/K) por rama (suave y PRBS), lado a lado, con el estimado puntual.
+- **Auto-explicación:** «las capacidades estimadas no difieren entre ramas; los intervalos de la rama suave son más anchos».
+
+### T3 — RMSE_H por réplica (Resultados, soporte de C0, C1 y E4)
+
+- **Filas:** VB r1–r3 y VC r1–r3.
+- **Columnas:** RMSE_H del bilineal-suave, del bilineal-PRBS, del FOPDT y de la persistencia; s(T4); FIT_H del PRBS; error medio de cada modelo.
+- **Incertidumbre:** valores individuales por réplica; la incertidumbre de los agregados está en F3 y F4 (justificación R4).
+
+## 4. Material suplementario (inventario justificado)
+
+| Ítem | Contenido | Por qué suplementario |
+| --- | --- | --- |
+| S-T1 | K r3–r11: transmisor frente a DIN, 8 comparaciones por día | Respaldo de S1; en el cuerpo basta el resumen (máx. 2.4 % frente al 5 %) |
+| S-T2 | Parámetros de los tres modelos con intervalos bootstrap y retardos | Detalle de §5.0; C3 ya tiene su ancla en F5 |
+| S-F1 | Serie temporal de una réplica por máscara: T4 medida y predicciones a 1000 s de los tres modelos | Ilustra el sesgo del bilineal-suave (hipótesis posterior, sin rango de claim); suplementario `[AUTOR, 2026-12-09]` |
+| S-T3 | b_i de NL, balance de energía y desfase a potencia cero | Detalle de §5.6 y de los hallazgos laterales |
+
+## 5. Control de integridad
+
+- **Cobertura (R1):** todo claim activo tiene un ancla principal (sección 2). C4 se ancla en texto como no evaluable.
+- **Datos (R2):** todas las figuras y tablas salen de datos de P6 con hash: `campana/resultados/*.json`, crudos, `campana/senales/` y la evaluación de C7 en la bitácora con `analisis_bloque_nl.py`. Sin FSD.
+- **Incertidumbre (R4):** F2–F5 llevan ± u o intervalos; F1, T1, T2 y T3 están justificados.
+- **Orden (R7):** C7 → C2 → E4 y C1 → C0 → C3 y C4, coherente con J2.5.
+- **PAR y L medido (R11):** F4 en el cuerpo; L3 visible en F4b y discutido en Límites.
+- **Límites (R10):** L1–L5 y S5 en la Discusión.
+
+## Decisiones pendientes del autor
+
+1. ~~Ancla principal de C0~~: **F4b** como ancla y **F4a** como panel de apoyo `[AUTOR, 2026-12-09]`. F4b grafica la cantidad que evalúa la regla (§5.3), con la incertidumbre de la diferencia pareada, y deja visible la frontera de L3. F4a sola podría inducir a leer «sostenido» en B (media 1.061 < M = 1.083) sin la incertidumbre que exige la regla; por eso no es el ancla.
+2. ~~F5 (C3)~~: **cuerpo** `[AUTOR, 2026-12-09]`. Es pequeña y responde la motivación de P0.
+3. ~~S-F1~~: **suplementario** `[AUTOR, 2026-12-09]`. Es la base de una hipótesis posterior y no ancla ningún claim.
+4. **Formato del suplementario y de los datos** `[pendiente: al elegir revista]`. Propuesta: figuras y tablas suplementarias como material suplementario de la editorial (o anexo, si la revista no lo admite); CSV crudos con SHA-256, scripts congelados, JSON de resultados y P5 con su historial en un repositorio con DOI (p. ej., Zenodo), anónimo si la revisión es doble ciego. Qué se publica lo deciden el autor y los coautores.
+
+## Historial
+
+| Versión | Fecha | Cambio | Motivo |
+| --- | --- | --- | --- |
+| v0.2 | 2026-12-09 | F5 en el cuerpo; S-F1 en suplementario; formato del suplementario y de los datos pendiente hasta elegir revista | Decisiones del autor |
+| v0.1 | 2026-12-09 | Ancla de C0: F4b; F4a como apoyo | Decisión del autor |
+| v0 | 2026-12-09 | Borrador del F-set: esqueleto, matriz de anclas, fichas de F1–F5 y T1–T3, suplementario e integridad | Inicio de P7 tras el retorno PAR (C-set v1.8, J2.5) |
