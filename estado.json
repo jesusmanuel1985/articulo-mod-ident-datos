@@ -1,13 +1,15 @@
 {
   "meta": {
-    "fase_actual": "P6",
+    "fase_actual": "P8",
     "fases_completadas": [
       "P0",
       "P1",
       "P2",
       "P3",
       "P4",
-      "P5"
+      "P5",
+      "P6",
+      "P7"
     ],
     "P5_congelada": {
       "version": "v1.11",
@@ -264,7 +266,7 @@
           "Horario de VC r1 (§2.4): terminó a las 18:35:55, sin INV; decisión del autor previa a la corrida"
         ],
         "metricas_calculadas": "V5, C0, C1 (y E7 informado)",
-        "siguiente_paso": "P7: redacción del resultado (C0 PAR acotado a la máscara C, L3 medido; C1 sostenido)",
+        "siguiente_paso": "P8: redacción en manuscrito/manuscrito.tex",
         "registro": "datos_campana/bitacora_campana.md (2026-12-06 a 2026-12-08)",
         "V5": {
           "resultado": "cumple en B y en C",
@@ -353,6 +355,14 @@
     "J": {
       "version": "J2.5",
       "fecha": "2026-12-09"
+    },
+    "P7_congelada": {
+      "version": "F-set v1",
+      "fecha": "2026-12-09",
+      "autor": "Jesús García",
+      "archivo": "P7_Estructura_figuras.md",
+      "sha256": "ee35d72f07c4635806d35510deb61c8b204cb70457c4f4c2eb2d74528b4c60cd",
+      "manuscrito": "manuscrito/manuscrito.tex"
     }
   },
   "artefactos": {

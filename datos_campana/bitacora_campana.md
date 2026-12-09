@@ -735,3 +735,8 @@ RMSE_H en °C.
 
 - Regla de §5.4: sostenido si los intervalos se solapan; se solapan los cuatro, así que el resultado no depende de si se exige uno o todos.
 - Observaciones (sin efecto en el desenlace): intervalos de la rama suave más anchos (C1: 9.8 frente a 3.4 kJ/K), coherente con menos información sobre el término ṁ·cp con caudal suave; fuera de C3, los g1 apenas se tocan (suave 0.40–0.59, PRBS 0.59–0.70), en línea con el sesgo negativo del bilineal-suave en la validación. Con la tabla «interpreta» de P3: en la máscara C, C0 y C3 se cumplen («la rama suave identificó la misma física»).
+
+### P7: F-set v1 congelado `[AUTOR, 2026-12-09]`
+
+- `P7_Estructura_figuras.md` (SHA-256 `ee35d72f07c4635806d35510deb61c8b204cb70457c4f4c2eb2d74528b4c60cd`): esqueleto argumental, matriz de anclas (C0 en F4b), F1–F5 (`figuras/`, `campana/figuras_p7.py`), T1–T3 en el manuscrito único `manuscrito/manuscrito.tex` (T3 con `campana/tablas_p7.py`), suplementario y verificación R1–R12, sin FSD.
+- Figuras contrastadas con la bitácora y los JSON de P6. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).

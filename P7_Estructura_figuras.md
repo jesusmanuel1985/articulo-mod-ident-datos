@@ -3,7 +3,7 @@
 Entrada: C-set v1.8 (`P2_Claims.md`), J2.5 (`P3_Jerarquia.md`), E-set (`P4_Evidencia.md`), P5 v1.11 (`P5_Diseno.md`), resultados de P6 (`campana/resultados/`, `datos_campana/bitacora_campana.md`), enunciado de novedad y R# de P1 (`P1_Brecha_novedad.md`).
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
-**Estado: F-set v0.2 (BORRADOR) — 2026-12-09.** Propuesta de Claude; anclas y ubicaciones decididas por el autor. Pendiente: formato del suplementario y de los datos (al elegir revista). Siguiente: generar F1–F5 y T1–T3 con scripts sobre los datos de P6 y contrastarlas con las tablas (verificación de P7).
+**Estado: F-set v1 CONGELADO — 2026-12-09. Autor responsable: Jesús García.** Anclas, ubicaciones y display items decididos por el autor; propuesta y generación de figuras y tablas por Claude. Manuscrito único en `manuscrito/manuscrito.tex` (commit `f6aa3d3`): esqueleto de secciones, F1–F5 y T1–T3. Los epígrafes del `.tex` son borradores que se pulen en P8 sin cambiar datos ni anclas. Pendiente fuera de P7: formato del suplementario y de los datos, al elegir revista. Siguiente: P8 (redacción).
 
 ---
 
@@ -117,6 +117,39 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
 ## 5. Control de integridad
 
+### Inventario final (F-set v1)
+
+| Ítem | Archivo | Generado por | Ubicación |
+| --- | --- | --- | --- |
+| F1 | `figuras/F1_senales.{pdf,png}` | `campana/figuras_p7.py` | Métodos (ancla de C2 en F1a) |
+| F2 | `figuras/F2_no_linealidad.{pdf,png}` | `campana/figuras_p7.py` (K_b con `analisis_bloque_nl.py`) | Resultados (C7) |
+| F3 | `figuras/F3_referencia_C1.{pdf,png}` | `campana/figuras_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (E4/V5, C1) |
+| F4 | `figuras/F4_C0.{pdf,png}` | `campana/figuras_p7.py` (`c0_c1.json`) | Resultados (C0, ancla F4b; L3) |
+| F5 | `figuras/F5_C3.{pdf,png}` | `campana/figuras_p7.py` (`c3.json`) | Resultados (C3) |
+| T1 | `manuscrito/manuscrito.tex` (`tab:robustness`) | a mano desde la bitácora y P5 §7–§8 | Métodos |
+| T2 | `manuscrito/manuscrito.tex` (`tab:parity`) | a mano desde la bitácora y P5 §6 | Métodos |
+| T3 | `manuscrito/manuscrito.tex` (`tab:rmse`) | `campana/tablas_p7.py` (`v5.json`, `c0_c1.json`) | Resultados (soporte de C0, C1, E4) |
+| S-T1, S-T2, S-F1, S-T3 | por generar en P8 | — | Suplementario |
+
+Ancho: F1–F5 a una columna (8.5 cm); verificación numérica de las figuras contra la bitácora y los JSON de P6 hecha el 2026-12-09 (única diferencia: R de C7 = 1.962 frente a 1.963 por redondeo, sin valor escrito en la figura).
+
+### Verificación R1–R12
+
+| R | Resultado |
+| --- | --- |
+| R1 | Cumple: cada claim activo tiene un ancla principal (sección 2); C4 en texto, como no evaluable |
+| R2 | Cumple: todo sale de datos de P6 con hash; sin datos pendientes |
+| R3 | Cumple: ningún claim sin dato; sin FSD |
+| R4 | Cumple: F2–F5 con ± u o intervalos; F1, T1 y T2 sin incertidumbre por ser señales o registros; T3 con valores por réplica (la incertidumbre de los agregados está en F3 y F4) |
+| R5 | Cumple: C0 con la rama PRBS y las marcas M y m (F4); C1 con el FOPDT y la línea en 0 (F3) |
+| R6 | Cumple: F4b muestra la frontera de L3 (la barra de B cruza m) |
+| R7 | Cumple: C7 → C2 → E4 y C1 → C0 → C3 y C4 |
+| R8 | Cumple: ningún display item del cuerpo es decorativo |
+| R9 | Cumple: T1 y T2 en Métodos |
+| R10 | Cumple en la estructura: la Discusión lista L1–L5 y S5 (texto en P8) |
+| R11 | Cumple: F4 en el cuerpo con el estado real (PAR) |
+| R12 | Cumple: v1, 2026-12-09, autor responsable |
+
 - **Cobertura (R1):** todo claim activo tiene un ancla principal (sección 2). C4 se ancla en texto como no evaluable.
 - **Datos (R2):** todas las figuras y tablas salen de datos de P6 con hash: `campana/resultados/*.json`, crudos, `campana/senales/` y la evaluación de C7 en la bitácora con `analisis_bloque_nl.py`. Sin FSD.
 - **Incertidumbre (R4):** F2–F5 llevan ± u o intervalos; F1, T1, T2 y T3 están justificados.
@@ -135,6 +168,7 @@ Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P7.
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| **v1** | 2026-12-09 | Inventario final con archivos, verificación R1–R12 y manuscrito único (`manuscrito/manuscrito.tex`). **F-set congelado** | Decisión del autor |
 | v0.2 | 2026-12-09 | F5 en el cuerpo; S-F1 en suplementario; formato del suplementario y de los datos pendiente hasta elegir revista | Decisiones del autor |
 | v0.1 | 2026-12-09 | Ancla de C0: F4b; F4a como apoyo | Decisión del autor |
 | v0 | 2026-12-09 | Borrador del F-set: esqueleto, matriz de anclas, fichas de F1–F5 y T1–T3, suplementario e integridad | Inicio de P7 tras el retorno PAR (C-set v1.8, J2.5) |
