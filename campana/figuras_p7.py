@@ -32,6 +32,9 @@ plt.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "mathtext
                      "axes.linewidth": 0.8, "xtick.direction": "out", "ytick.direction": "out",
                      "legend.frameon": False, "legend.fontsize": 8})
 COL = {"suave": "r", "prbs": "k", "fopdt": "b", "persistencia": "0.6"}
+# Barras legibles en escala de grises: tono más trama (comentario del autor, 2026-12-09)
+BARRA = {"prbs": dict(color="0.25", hatch=""), "suave": dict(color="0.85", hatch="////"),
+         "fopdt": dict(color="0.6", hatch="...."), "persistencia": dict(color="white", hatch="xxx")}
 NOMBRE = {"suave": "Bilinear, smooth", "prbs": "Bilinear, PRBS", "fopdt": "FOPDT, PRBS", "persistencia": "Persistence"}
 REPLICA = dict(marker="o", markersize=3, markerfacecolor="white", markeredgecolor="k", markeredgewidth=0.6,
                linestyle="none", zorder=4)
@@ -60,71 +63,56 @@ def leer(ruta):
     return np.loadtxt(ruta, delimiter=",", skiprows=1)
 
 
-# ------------------------------------------------------------------ F1: señales
-def f1():
-    fig, axes = plt.subplots(3, 1, figsize=(W1, 11 * CM), gridspec_kw={"height_ratios": [1.2, 1.0, 1.3]})
-    ax = axes[0]
-    for rama, col, lab in (("IP", "k", "PRBS (IP)"), ("IS", "r", "Smooth (IS)")):
-        c = leer(SEN / f"comando_{rama}.csv")
-        ax.plot(c[:, 0], c[:, 1], color=col, linewidth=0.8, label=lab)
-    s = leer(SEN / "comando_IS.csv")
-    tasa = np.max(np.abs(np.diff(s[:, 1]) / np.diff(s[:, 0])))
-    for y in (200, 400):
-        ax.axhline(y, color="0.5", linestyle="--", linewidth=0.6)
-    ax.set_ylim(150, 470)
-    ax.set_ylabel("Command (L/h)")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=2, handlelength=1.5)
-    ax.text(0.99, 0.04, f"smooth: max. rate {tasa:.1f} L/(h s) (limit 2)", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=7)
-    letra(ax, "(a)")
-    print(f"F1a: tasa máx. del comando IS {tasa:.2f} L/h·s; rango IS {s[:, 1].min():.0f}–{s[:, 1].max():.0f} L/h")
-
-    ax = axes[1]
-    v = leer(SEN / "comando_V.csv")
-    ax.plot(v[:, 0], v[:, 1], color="k", linewidth=0.8)
-    for y in (200, 400):
-        ax.axhline(y, color="0.5", linestyle="--", linewidth=0.6)
-    ax.set_ylim(150, 470)
-    ax.set_ylabel("Command (L/h)")
-    ax.text(0.01, 0.04, "validation (recorded PI sequence)", transform=ax.transAxes, fontsize=7)
-    letra(ax, "(b)")
-    print(f"F1b: comando de validación {v[:, 1].min():.0f}–{v[:, 1].max():.0f} L/h")
-
-    ax = axes[2]
-    y0 = 0
-    ticks, etiquetas = [], []
-    for k in "CBA":
-        m = leer(SEN / f"mascara_{k}.csv")
-        for p in range(4, 0, -1):
-            t, e = m[:, 0], m[:, p]
+# ------------------------------------------------------------------ F1: señales (rehecha en v1.4b: paneles separados y máscaras por colector)
+def tramos_on(t, e):
+    out, ini = [], None
+    for i in range(len(t)):
+        if e[i] == 1 and ini is None:
+            ini = t[i]
+        if (e[i] == 0 or i == len(t) - 1) and ini is not None:
+            out.append((ini, t[i] - ini))
             ini = None
-            tramos = []
-            for i in range(len(t)):
-                if e[i] == 1 and ini is None:
-                    ini = t[i]
-                if (e[i] == 0 or i == len(t) - 1) and ini is not None:
-                    tramos.append((ini, t[i] - ini))
-                    ini = None
-            ax.broken_barh(tramos, (y0, 0.8), facecolors={"A": "0.45", "B": "k", "C": "r"}[k], linewidth=0)
-            ticks.append(y0 + 0.4)
-            etiquetas.append(f"{k}{p}")
-            y0 += 1
-        y0 += 0.6
+    return out
+
+
+def f1():
+    fig, axes = plt.subplots(6, 1, figsize=(W1, 17 * CM), sharex=True,
+                             gridspec_kw={"height_ratios": [1, 1, 1, 0.8, 0.8, 0.8]})
+    s_ = leer(SEN / "comando_IS.csv")
+    tasa = np.max(np.abs(np.diff(s_[:, 1]) / np.diff(s_[:, 0])))
+    for ax, archivo, txt, lab in ((axes[0], "comando_IP.csv", "PRBS identification command", "(a)"),
+                                  (axes[1], "comando_IS.csv", f"Smooth identification command, at most {tasa:.1f} L/h per second", "(b)"),
+                                  (axes[2], "comando_V.csv", "Validation command (recorded PI sequence)", "(c)")):
+        c = leer(SEN / archivo)
+        ax.plot(c[:, 0], c[:, 1], color="k", linewidth=0.8)
+        for y in (200, 400):
+            ax.axhline(y, color="0.6", linestyle="--", linewidth=0.6)
+        ax.set_ylim(150, 470)
+        ax.set_yticks([200, 300, 400])
+        ax.set_ylabel("L/h")
+        ax.text(0.01, 0.97, txt, transform=ax.transAxes, ha="left", va="top", fontsize=7,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
+        letra(ax, lab)
+    print(f"F1: tasa máx. del comando IS {tasa:.2f} L/h·s; rango IS {s_[:, 1].min():.0f}–{s_[:, 1].max():.0f} L/h")
+    for ax, k, lab in zip(axes[3:], "ABC", ("(d)", "(e)", "(f)")):
+        m = leer(SEN / f"mascara_{k}.csv")
+        for p in range(1, 5):
+            ax.broken_barh(tramos_on(m[:, 0], m[:, p]), (4 - p + 0.15, 0.7), facecolors="k", linewidth=0)
+        ax.set_yticks([3.5, 2.5, 1.5, 0.5])
+        ax.set_yticklabels(["Coll. 1", "Coll. 2", "Coll. 3", "Coll. 4"], fontsize=6.5)
+        ax.tick_params(axis="y", length=0)
+        ax.set_ylim(0, 4)
+        uso = {"A": "identification", "B": "validation", "C": "validation"}[k]
+        ax.set_ylabel(f"Mask {k}", fontsize=8)
+        ax.text(1.0, 1.02, f"heater on, mask {k} ({uso})", transform=ax.transAxes, ha="right", va="bottom", fontsize=6.5)
+        letra(ax, lab)
         tt = np.arange(0, 6000, 1.0)
         n = np.array([m[np.searchsorted(m[:, 0], x, side="right") - 1, 1:5].sum() for x in tt])
-        print(f"F1c: máscara {k}: fracción con las 4 encendidas {np.mean(n == 4):.2f}, media encendidas {n.mean():.2f}")
-    ax.set_yticks(ticks)
-    ax.set_yticklabels(etiquetas, fontsize=6.5)
-    ax.tick_params(axis="y", length=0)
-    ax.set_ylim(-0.3, y0 - 0.3)
-    for a in axes:
-        a.set_xlim(0, 6000)
-    axes[0].set_xticklabels([])
-    axes[1].set_xticklabels([])
-    ax.set_xlabel("time (s)")
-    ax.set_ylabel("Mask, heater")
-    letra(ax, "(c)")
+        print(f"F1: máscara {k}: fracción con las 4 encendidas {np.mean(n == 4):.2f}, media encendidas {n.mean():.2f}")
+    axes[-1].set_xlim(0, 6000)
+    axes[-1].set_xlabel("time (s)")
     fig.align_ylabels(axes)
+    fig.tight_layout(h_pad=0.5)
     guardar(fig, "F1_senales")
 
 
@@ -152,28 +140,29 @@ def f2():
     U = 2 * uR
     print("F2: K_b ± u (°C/kW):", {int(a): (round(b, 3), round(c, 3)) for a, b, c in zip(q, kb, u)},
           f"R = {R:.3f}, u(R) = {uR:.3f}, U = {U:.3f}, intervalo [{R - U:.3f}, {R + U:.3f}]")
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(W1, 5.2 * CM), gridspec_kw={"width_ratios": [1.8, 1.2]})
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 9 * CM), gridspec_kw={"height_ratios": [1.6, 1]})
     ax.errorbar(q, kb, yerr=2 * u, fmt="o", color="k", markersize=4, capsize=2, elinewidth=0.8)
     qq = np.linspace(190, 410, 50)
-    ax.plot(qq, K[400][0] * 400 / qq, color="0.6", linestyle=":", linewidth=0.8, label=r"$\propto 1/\dot m$")
+    ax.plot(qq, K[400][0] * 400 / qq, color="0.4", linestyle=":", linewidth=0.9,
+            label="inversely proportional to flow rate")
     ax.set_xlim(180, 420)
     ax.set_xticks([200, 300, 400])
-    ax.set_ylim(0, 4.6)
+    ax.set_ylim(0, 4.8)
     ax.set_xlabel("Flow rate (L/h)")
     ax.set_ylabel(r"Static gain $K$ (°C/kW)")
-    ax.legend(loc="upper right", handlelength=1.5)
+    ax.legend(loc="upper right", handlelength=1.8)
     letra(ax, "(a)")
-    ax2.errorbar([-0.3], [R], yerr=[[U], [U]], fmt="s", color="k", markersize=4, capsize=2, elinewidth=0.8)
-    for y, ls, lab in ((1.5, "--", "threshold 1.5"), (2.0, ":", "no losses, 2"), (1.0, "-.", "linear, 1")):
-        ax2.axhline(y, color="r" if y == 1.5 else "0.5", linestyle=ls, linewidth=0.8)
-        ax2.text(0.58, y + 0.02, lab, fontsize=6.5, va="bottom", ha="right")
-    ax2.set_xlim(-0.6, 0.6)
-    ax2.set_xticks([-0.3])
-    ax2.set_xticklabels([r"$K_{200}/K_{400}$"])
-    ax2.set_ylim(0.8, 2.4)
-    ax2.set_ylabel("Gain ratio")
+    ax2.errorbar([R], [0], xerr=[[U], [U]], fmt="s", color="k", markersize=4, capsize=2.5, elinewidth=0.9)
+    for x, ls, lab in ((1.0, "-.", "linear model,\nratio 1"), (1.5, "--", "threshold,\n1.5"),
+                       (2.0, ":", "balance without\nlosses, ratio 2")):
+        ax2.axvline(x, color="k", linestyle=ls, linewidth=0.8)
+        ax2.text(x, 0.62, lab, fontsize=6.5, ha="center", va="bottom")
+    ax2.set_ylim(-0.6, 1.25)
+    ax2.set_yticks([])
+    ax2.set_xlim(0.8, 2.3)
+    ax2.set_xlabel(r"Gain ratio $K(200)/K(400)$")
     letra(ax2, "(b)")
-    fig.tight_layout(w_pad=0.8)
+    fig.tight_layout(h_pad=0.8)
     guardar(fig, "F2_no_linealidad")
 
 
@@ -183,18 +172,18 @@ def por_mascara(res, modelo):
 
 
 def bosque(ax, valores, centros, u, margen, etiquetas, xlim, xlabel):
-    """Diferencia por máscara ± u_comb, réplicas como puntos; líneas en 0 y en el margen."""
+    """Diferencia por máscara ± u_comb, réplicas como puntos; líneas en 0 y en el margen.
+    El desenlace va en la etiqueta del eje y, para no cruzar las líneas verticales."""
     for i, g in enumerate("BC"):
         y = 1 - i
         ax.errorbar(centros[g], y, xerr=u[g], fmt="s", color="k", markersize=4, capsize=2.5, elinewidth=1.0, zorder=3)
-        ax.plot(valores[g], np.full(3, y - 0.18), **REPLICA)
-        ax.text(xlim[0] + 0.02 * (xlim[1] - xlim[0]), y + 0.2, etiquetas[g], ha="left", va="bottom", fontsize=7)
+        ax.plot(valores[g], np.full(3, y - 0.22), **REPLICA)
     ax.axvline(0, color="0.5", linewidth=0.8)
     if margen is not None:
-        ax.axvline(margen, color="r", linestyle="--", linewidth=0.9)
+        ax.axvline(margen, color="k", linestyle="--", linewidth=0.9)
     ax.set_yticks([1, 0])
-    ax.set_yticklabels(["Mask B", "Mask C"])
-    ax.set_ylim(-0.6, 1.95)
+    ax.set_yticklabels([etiquetas["B"], etiquetas["C"]], fontsize=7.5)
+    ax.set_ylim(-0.55, 1.4)
     ax.set_xlim(*xlim)
     ax.set_xlabel(xlabel)
 
@@ -206,8 +195,9 @@ def barras(ax, res, modelos, umbral=None):
         for i, g in enumerate("BC"):
             x = i + (j - (len(modelos) - 1) / 2) * ancho
             v = datos[m][g]
-            ax.bar(x, v.mean(), ancho * 0.9, color=COL[m], alpha=0.75, yerr=v.std(ddof=1), capsize=2,
-                   error_kw={"linewidth": 0.8}, label=NOMBRE[m] if i == 0 else None)
+            ax.bar(x, v.mean(), ancho * 0.9, color=BARRA[m]["color"], hatch=BARRA[m]["hatch"], edgecolor="k",
+                   linewidth=0.6, yerr=v.std(ddof=1), capsize=2, error_kw={"linewidth": 0.8},
+                   label=NOMBRE[m] if i == 0 else None)
             ax.plot(np.full(3, x), v, **REPLICA)
     ax.set_xticks([0, 1])
     ax.set_xticklabels(["Mask B", "Mask C"])
@@ -227,10 +217,9 @@ def f3():
     letra(ax, "(a)", dentro=True)
     c1 = {g: cc["grupos"][g]["C1"] for g in "BC"}
     bosque(ax2, {g: np.array(c1[g]["d_j"]) for g in "BC"}, {g: c1[g]["d_media"] for g in "BC"},
-           {g: c1[g]["u_comb"] for g in "BC"}, None, {g: f"$\\bar d_1$ = {num(c1[g]['d_media'])} ± {num(c1[g]['u_comb'])} °C"
-                                                     for g in "BC"}, (-0.95, 0.15),
+           {g: c1[g]["u_comb"] for g in "BC"}, None, {g: f"Mask {g}\nsupported" for g in "BC"}, (-0.95, 0.15),
            r"$\bar d_1$ = RMSE$_H$(bilinear) − RMSE$_H$(FOPDT) (°C)")
-    letra(ax2, "(b)", dentro=True)
+    letra(ax2, "(b)")
     fig.tight_layout(h_pad=0.6)
     for g in "BC":
         print(f"F3 {g}: R_p {v5['grupos'][g]['R_p']:.3f} R_pers {v5['grupos'][g]['R_pers']:.3f} FIT {100 * v5['grupos'][g]['FIT_H']:.1f} %;"
@@ -244,7 +233,7 @@ def f4():
     fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 10 * CM), gridspec_kw={"height_ratios": [1.2, 1]})
     barras(ax, cc, ["prbs", "suave"])
     for i, g in enumerate("BC"):
-        ax.plot([i - 0.42, i + 0.42], [c0[g]["M"]] * 2, color="r", linestyle="--", linewidth=0.9,
+        ax.plot([i - 0.42, i + 0.42], [c0[g]["M"]] * 2, color="k", linestyle="--", linewidth=0.9,
                 label=r"Margin $M$" if i == 0 else None)
     ax.set_ylim(0, 1.45)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1)
@@ -252,10 +241,10 @@ def f4():
     etiq = {g: ("supported" if c0[g]["desenlace"] == "sostenido" else "inconclusive") for g in "BC"}
     bosque(ax2, {g: np.array(c0[g]["d_j"]) for g in "BC"}, {g: c0[g]["d_media"] for g in "BC"},
            {g: c0[g]["u_comb"] for g in "BC"}, c0["B"]["m"],
-           {g: f"{c0[g]['d_media']:.2f} ± {c0[g]['u_comb']:.2f} °C: {etiq[g]}" for g in "BC"}, (-0.05, 0.75),
+           {g: f"Mask {g}\n{etiq[g]}" for g in "BC"}, (-0.05, 0.75),
            r"$\bar d$ = RMSE$_H$(smooth) − RMSE$_H$(PRBS) (°C)")
-    ax2.text(c0["B"]["m"], -0.55, r" $m$ = 0.5 °C", color="r", fontsize=7, va="bottom")
-    letra(ax2, "(b)", dentro=True)
+    ax2.text(c0["B"]["m"], -0.5, r" $m$ = 0.5 °C", color="k", fontsize=7, va="bottom")
+    letra(ax2, "(b)")
     fig.tight_layout(h_pad=0.6)
     for g in "BC":
         print(f"F4 {g}: R_s {c0[g]['R_a']:.3f} R_p {c0[g]['R_b']:.3f} M {c0[g]['M']:.3f} d {c0[g]['d_media']:.3f}"
@@ -301,13 +290,14 @@ def f6():
         d = em.cargar(cc.v5.CRUDOS / nombres[j])
         ts = cc.instantes(d)
         tH = d["t"][ts + cc.H]
-        ax.plot(d["t"], d["T"][:, 3], color="0.6", linewidth=1.6, label="Measured $T_4$")
-        for nombre, col in (("prbs", "k"), ("suave", "r")):
+        ax.plot(d["t"], d["T"][:, 3], color="0.75", linewidth=2.2, label="Measured $T_4$")
+        for nombre, col, ls in (("prbs", "k", "-"), ("suave", "r", (0, (5, 1.5)))):
             pr, kd = bil[nombre]
             pred = np.array([em.simular_bil(pr, d, kd, i, i + cc.H + 1)[-1, 3] for i in ts])
-            ax.plot(tH, pred, color=col, linewidth=0.8, label=NOMBRE[nombre])
+            ax.plot(tH, pred, color=col, linewidth=0.9, linestyle=ls, label=NOMBRE[nombre])
         y = cc.simular_fopdt_desde(p, em.entradas_fopdt(d), uop, kds, cc.U_REPOSO)
-        ax.plot(tH, d["T"][ts, 3] + y[ts + cc.H] - y[ts], color="b", linewidth=0.8, linestyle="--", label=NOMBRE["fopdt"])
+        ax.plot(tH, d["T"][ts, 3] + y[ts + cc.H] - y[ts], color="b", linewidth=1.0, linestyle=(0, (1, 1)), label=NOMBRE["fopdt"])
+        ax.axvline(tH[0], color="0.5", linewidth=0.6, linestyle=(0, (1, 1.5)))
         ax.set_ylabel(r"$T_4$ (°C)")
         ax.text(0.98, 0.04, f"mask {g}, replicate {j + 1}", transform=ax.transAxes, ha="right", fontsize=7)
         letra(ax, lab, dentro=True)

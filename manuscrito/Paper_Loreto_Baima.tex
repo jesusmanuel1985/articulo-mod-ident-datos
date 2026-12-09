@@ -108,20 +108,19 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
     \node[text width=#6-0.25cm, align=center, font=\scriptsize] at ($(#1.center)+(0,-\hb/2)$) {#5};
   }
   \def\W{4.9cm} \def\x{0}
-  \mblock{design}{(\x,0)}{cdist}{Frozen design}{Claims H1, A1--A3, E1--E2; metric; decision rules; gates V1--V5; replicates}{\W}{1.25cm}{4 Nov}
-  \mblock{nl}{(\x,-1.75)}{cctrl}{Fixed-flow runs}{200, 400 and 300~L/h; four heaters switched together}{\W}{1.0cm}{2 Dec}
-  \mblock{ident}{(\x,-3.25)}{cctrl}{Identification runs}{Smooth and PRBS flow commands, same mask A, same day}{\W}{1.0cm}{2 Dec}
-  \mblock{est}{(\x,-4.8)}{cdist}{Model estimation, frozen}{Bilinear model from each branch; FOPDT model from the PRBS run}{\W}{1.0cm}{3 Dec}
-  \mblock{val}{(\x,-6.35)}{cctrl}{Validation runs}{Masks B and C, three replicates each, on alternating days; PI command replayed in open loop}{\W}{1.25cm}{6--8 Dec}
-  \node[diamond, aspect=2.6, draw=cctrl, line width=0.6pt, fill=cctrl!7, inner sep=0.4pt, font=\scriptsize, align=center] (v5) at (\x,-8.0) {V5 met in\\both masks?};
-  \mblock{eval}{(\x,-9.7)}{ceval}{Evaluation}{Paired differences per mask with $u_\mathrm{comb}$; decision rules applied once}{\W}{1.25cm}{9 Dec}
+  \mblock{design}{(\x,0)}{cdist}{1\enspace Frozen design}{Claims of Table~\ref{tab:claims}, error index, decision rules, validity gates and replicates}{\W}{1.25cm}{4 Nov}
+  \mblock{nl}{(\x,-1.8)}{cctrl}{2\enspace Fixed-flow runs}{200, 400 and 300~L/h, four heaters switched together, to test whether the gain falls with flow (A3)}{\W}{1.25cm}{2 Dec}
+  \mblock{ident}{(\x,-3.45)}{cctrl}{3\enspace Identification runs}{Smooth and PRBS flow commands, same mask A, same day. The smooth command is checked against its definition (A2)}{\W}{1.25cm}{2 Dec}
+  \mblock{est}{(\x,-5.1)}{cdist}{4\enspace Model estimation, frozen}{Bilinear model from each branch and FOPDT model from the PRBS run, with parameter intervals (E1)}{\W}{1.25cm}{3 Dec}
+  \mblock{val}{(\x,-6.75)}{cctrl}{5\enspace Validation runs}{Masks B and C, three replicates each, on alternating days, with a recorded PI command replayed in open loop}{\W}{1.25cm}{6--8 Dec}
+  \node[diamond, aspect=2.6, draw=cctrl, line width=0.6pt, fill=cctrl!7, inner sep=0.4pt, font=\scriptsize, align=center] (v5) at (\x,-8.45) {6\enspace V5 met in\\both masks?};
+  \mblock{eval}{(\x,-10.15)}{ceval}{7\enspace Evaluation}{Rules of Table~\ref{tab:claims} applied once to the paired differences per mask, for H1 and A1, and to E2}{\W}{1.25cm}{9 Dec}
   % lateral: condiciones de cada corrida, con llave sobre las corridas
   \def\Ws{1.95cm} \def\xs{-3.75}
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
     ($(nl.north west)+(-0.12,0)$) -- ($(val.south west)+(-0.12,0)$);
-  \mblock{run}{(\xs,-4.05)}{cplant}{Each run}{Daily current check; rest criterion; gates V1--V4; one retry if invalid}{\Ws}{2.5cm}{}
-  \draw[line width=0.6pt, draw=cplant] (run.east) -- ($(\x-\W/2-0.3,-4.05)$);
-  \mblock{rep}{(\xs,-8.0)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
+  \mblock{run}{(\x-\W/2-0.33-\Ws/2,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
+  \mblock{rep}{(\xs,-8.45)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
   % flechas principales
   \draw[arr] (design) -- (nl);
   \draw[arr] (nl) -- (ident);
@@ -146,7 +145,7 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
   \node[sec] at (val.south east) {Sec.~\ref{sec:protocol}};
   \node[sec] at (eval.south east) {Sec.~\ref{sec:metric}};
 \end{tikzpicture}
-\caption{Procedure of the study, with the dates of 2026 on which each step took place. Blue blocks are design and analysis steps, orange blocks are bench runs, each subject to the conditions in the grey box, and the green block is the evaluation. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5.}
+\caption{Procedure of the study, in seven numbered steps with the dates of 2026 on which they took place. Steps 1 and 4 are design and analysis steps (blue), steps 2, 3 and 5 are bench runs (orange), step 6 is the gate on the reference model and step 7 is the evaluation (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5.}
 \label{fig:method}
 \end{figure}
 
@@ -223,8 +222,8 @@ A desktop computer runs the acquisition and the experiment scripts. It communica
   \node[sens] (T4) at ($(o4)+(0.35,-0.38)$) {T}; \node[right=0pt of T4] {$T_4$};
   \node[below, align=center] at ($(o4)+(0.35,{-\H+\yb-0.05})$) {To drain};
   % capa de adquisición
-  \node[box] (rpi) at (0.6,-2.05) {Raspberry Pi + RTD board\\$T_0$--$T_4$};
-  \node[box] (plc) at (4.9,-2.05) {LOGO!8 controller\\$\dot V$, valve, $s_i$ (SSR), $I_i$};
+  \node[box] (rpi) at (-0.45,-2.05) {Raspberry Pi + RTD board\\$T_0$--$T_4$};
+  \node[box] (plc) at (6.05,-2.05) {LOGO!8 controller\\$\dot V$, valve, $s_i$ (SSR), $I_i$};
   \node[box] (pc) at (2.75,-3.0) {PC: acquisition and experiment scripts\\$Q_i = s_i R_i I_i^2$};
   \draw[sig, -{Stealth[length=3pt]}] (rpi.south) |- (pc.west);
   \draw[sig, -{Stealth[length=3pt]}] (plc.south) |- (pc.east);
@@ -278,7 +277,7 @@ A cloud mask is the on/off sequence of the heater of each collector during a run
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F1_senales.pdf}
-\caption{Excitation signals. (a) Flow-rate command of the PRBS and smooth identification runs; dashed lines mark the 200--400~L/h range, and the smooth command changes by at most 1.8~L/h per second, against a limit of 2~L/h per second. (b) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. (c) Cloud masks: on-time of each heater for mask A (identification, both branches) and masks B and C (validation), generated with the same procedure and different seeds.}
+\caption{Excitation signals. (a) Flow-rate command of the PRBS identification run. (b) Flow-rate command of the smooth identification run, which changes by at most 1.8~L/h per second, against a limit of 2~L/h per second. (c) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. Dashed lines mark the 200--400~L/h range. (d)--(f) Cloud masks A, B and C, shown as the intervals during which the heater of each collector is on. Mask A was used in both identification runs and masks B and C in validation. All three masks were generated with the same procedure and different seeds.}
 \label{fig:signals}
 \end{figure}
 
@@ -431,7 +430,7 @@ As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F2_no_linealidad.pdf}
-\caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $K$ at 200, 300 and 400~L/h with $\pm 2u$ bars; the dotted line is proportional to $1/\dot m$, anchored at 400~L/h. (b) Ratio $K_{200}/K_{400}$ with its expanded uncertainty ($k = 2$), against the pre-registered threshold of 1.5, the lossless energy-balance value of 2 and the value of 1 for a linear system.}
+\caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $K$ at 200, 300 and 400~L/h, with bars of two standard uncertainties. The dotted line is inversely proportional to the flow rate and passes through the value at 400~L/h. (b) Ratio $K(200)/K(400)$ with its expanded uncertainty for $k = 2$. The vertical lines mark the value of 1 of a linear model, the pre-registered threshold of 1.5 and the value of 2 of the energy balance without losses.}
 \label{fig:nl}
 \end{figure}
 
@@ -472,7 +471,7 @@ Figure~\ref{fig:series} shows the predictions of the three models against the me
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F6_series.pdf}
-\caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, plotted at the predicted time $t+H$, for one replicate per validation mask. The replicate shown is the one whose paired difference $d_j$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. (a) Mask B, replicate 2. (b) Mask C, replicate 1. Predictions start after the 900~s transient.}
+\caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, for one replicate per validation mask. (a) Mask B, replicate 2. (b) Mask C, replicate 1. The replicate shown is the one whose paired difference $d_j$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. Each prediction is plotted at the instant it predicts, $t+H$. The first prediction starts at $t = 900$~s, after the discarded transient, so the curves begin at about 1900~s, marked by the dotted vertical line. Each bilinear prediction needs only the temperatures measured at $t$ and the inputs from $t$ minus the delay of about 30~s up to $t+H$.}
 \label{fig:series}
 \end{figure}
 

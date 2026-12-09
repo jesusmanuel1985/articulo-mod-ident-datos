@@ -762,3 +762,10 @@ RMSE_H en °C.
 
 - En el manuscrito los claims pasan a H1 (C0), A1 (C1), A2 (C2), A3 (C7), E1 (C3) y E2 (C4), definidos en una tabla de claims (Tabla 1). Se usó H1 y no H porque H es el horizonte de predicción. Los límites y la premisa S5 quedan con títulos descriptivos; las corridas con nombres descriptivos, y sus códigos solo en la Tabla 2 y la Tabla S5, definidos en el pie.
 - Diagrama de flujo de la metodología (TikZ, una columna, con fechas) como Fig. 1 al inicio de Métodos, en el estilo del diagrama del artículo anterior del autor. Retorno RED de P8 a P7 registrado (F-set v1.4). La trazabilidad conserva los C# internos con la tabla de equivalencias.
+
+### Comentarios del autor al borrador (2026-12-09): A y B aplicados `[AUTOR, 2026-12-09]`
+
+- Texto: MPC, cita y aclaración en la Introducción; unidades como «L/h per second»; sin referencias entre paréntesis; inglés de EE. UU.; Δt en vez de T_s; ecuación del bilineal con ρ c_p V̇ (caudal volumétrico medido); explicaciones de simulación libre, óptimo, bootstrap, permanencias, compuertas, reintento, confirmatorio y exploratorio, u_B, no inferioridad, margen de 0.5 °C, FIT de 50 % y umbral de 1.5; log de robustez antes que paridad; sin subtítulo «Interpretation». Origen de las tolerancias de paridad: redactado desde P5 §2.4, pendiente de confirmación del autor.
+- Figuras: legibles en escala de grises; señales en paneles separados y máscaras por colector; F4 vertical; desenlace en el eje y de los paneles de diferencias; diagrama numerado con el propósito de cada paso; cajas del esquema del banco separadas (F-set v1.4b, solo presentación).
+- Pendiente (C, aprobado): reescritura de la novedad e introducción de H1–E2 en la Introducción, parámetros de los modelos en el cuerpo, fusión de §3.1 y §3.2, sección de preregistro y desviaciones con la declaración de IA al final, y revisión del término «error index».
+- Riesgo declarado por el autor: el banco debe desarmarse en menos de un mes, antes de la publicación; un pedido de más corridas por parte de un revisor no podría cumplirse con el mismo banco.

@@ -39,8 +39,8 @@ Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto
 | §2.5 ¶3 | C0 | Eq. (3); GUM 2008 | met. | u_comb, margen justificado, regla y combinación |
 | §2.5 ¶4 | C1, C7, C3 | — | met. | Reglas de los demás claims |
 | §2.5 ¶5 | C0, C1, V5 | Tabla S5 | met. | Diseño congelado; scripts fijados antes de leer la validación |
-| §2.6 ¶1 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida |
-| §2.6 ¶2 | — | Tabla 2 | met. | Log de robustez (R4 de P8) |
+| §2.6 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8) |
+| §2.6 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias (por confirmar con el autor) |
 | §2.7 | — | — | **pendiente** | Declaración de transparencia: la redacta el autor (R13) |
 
 ## 3. Resultados
@@ -64,19 +64,19 @@ Verificación de R2: ningún párrafo de Resultados usa lenguaje causal ni de me
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §4.1 ¶1 (I1) | C7, C1 | Figs. 4 y 5; Roca 2008, Ampuño 2018/2019 | conf. + ctx | Estructura bilineal respaldada |
-| §4.1 ¶2 (I2) | C0; X1 | Bagle 2026, Larsson 2015 | ctx | Acota los trabajos previos a una máscara; no generaliza |
-| §4.1 ¶3 (I3) | C3 | Fig. 8 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
-| §4.1 ¶4 (I4, I5) | — | Tabla 4; diseño de las máscaras | **hip.** | Declaradas como no probadas; no deben ir al Resumen ni a Conclusiones (R12) |
-| §4.1 ¶5 (I6, I7) | — | L1 | **hip.** | Implicación práctica y déficit de energía |
-| §4.2 ¶1 | — | — | lím. | Introducción de la subsección |
-| §4.2 L1 | L1 | Zhan 2022 | lím. (declarado) | — |
-| §4.2 L2 | L2 | — | lím. (declarado) | Una campaña, una identificación por rama |
-| §4.2 L3 | L3 | Fig. 6b | lím. (**medido**) | Alcance del PAR |
-| §4.2 L4 | L4 | Roca 2008, Ampuño 2019 | lím. (declarado) | — |
-| §4.2 L5 | L5 | — | lím. (declarado) | — |
-| §4.2 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
-| §4.2 otros | — | Tabla S4 | lím. | T_amb, h_i, déficit de energía, b_i, C4, rango |
+| §4 ¶1 (I1) | C7, C1 | Figs. 4 y 5; Roca 2008, Ampuño 2018/2019 | conf. + ctx | Estructura bilineal respaldada |
+| §4 ¶2 (I2) | C0; X1 | Bagle 2026, Larsson 2015 | ctx | Acota los trabajos previos a una máscara; no generaliza |
+| §4 ¶3 (I3) | C3 | Fig. 8 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
+| §4 ¶4 (I4, I5) | — | Tabla 4; diseño de las máscaras | **hip.** | Declaradas como no probadas; no deben ir al Resumen ni a Conclusiones (R12) |
+| §4 ¶5 (I6, I7) | — | L1 | **hip.** | Implicación práctica y déficit de energía |
+| §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
+| §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | — |
+| §4.1 L2 | L2 | — | lím. (declarado) | Una campaña, una identificación por rama |
+| §4.1 L3 | L3 | Fig. 6b | lím. (**medido**) | Alcance del PAR |
+| §4.1 L4 | L4 | Roca 2008, Ampuño 2019 | lím. (declarado) | — |
+| §4.1 L5 | L5 | — | lím. (declarado) | — |
+| §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
+| §4.1 otros | — | Tabla S4 | lím. | T_amb, h_i, déficit de energía, b_i, C4, rango |
 
 Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S5.
 
