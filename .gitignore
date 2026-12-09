@@ -6,3 +6,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Paquete de datos para Zenodo/Mendeley Data (copia de preparación; no se versiona)
+paquete_datos/
