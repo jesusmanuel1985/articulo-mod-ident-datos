@@ -757,3 +757,8 @@ RMSE_H en °C.
 
 - El artículo anterior del autor (banco de receptores) no está publicado: se quitó su cita del manuscrito y de `references.bib`. La descripción del banco queda parafraseada, sin cita.
 - Nuevo esquema TikZ del banco como Fig. 1 (Métodos §2.1), dentro del manuscrito único: misma idea del circuito del artículo anterior, con otro estilo, y la capa de medición de este estudio (T0–T4, caudal, s_i por SSR, I_i, Q_i = s_i R_i I_i², Raspberry Pi, LOGO!8, PC). Retorno RED de P8 a P7 registrado (F-set v1.3); las demás figuras se corren un número.
+
+### Etiquetas para el lector, tabla de claims y diagrama de la metodología (F-set v1.4) `[AUTOR, 2026-12-09]`
+
+- En el manuscrito los claims pasan a H1 (C0), A1 (C1), A2 (C2), A3 (C7), E1 (C3) y E2 (C4), definidos en una tabla de claims (Tabla 1). Se usó H1 y no H porque H es el horizonte de predicción. Los límites y la premisa S5 quedan con títulos descriptivos; las corridas con nombres descriptivos, y sus códigos solo en la Tabla 2 y la Tabla S5, definidos en el pie.
+- Diagrama de flujo de la metodología (TikZ, una columna, con fechas) como Fig. 1 al inicio de Métodos, en el estilo del diagrama del artículo anterior del autor. Retorno RED de P8 a P7 registrado (F-set v1.4). La trazabilidad conserva los C# internos con la tabla de equivalencias.

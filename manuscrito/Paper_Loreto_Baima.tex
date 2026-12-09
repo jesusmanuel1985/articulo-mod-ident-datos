@@ -18,7 +18,11 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,decorations.pathreplacing,shapes.geometric}
+\definecolor{cplant}{HTML}{4D5D6C}
+\definecolor{cdist}{HTML}{0072B2}
+\definecolor{cctrl}{HTML}{D55E00}
+\definecolor{ceval}{HTML}{009E73}
 \usepackage{placeins}
 \usepackage{xurl}
 \usepackage{longtable}
@@ -67,6 +71,70 @@ The question is whether the bilinear model of the bench, identified with a flow 
 \label{sec:methods}
 % [P8: borrador de Claude desde P5 v1.11 y el código congelado (estimar_modelos.py, evaluar_v5.py, evaluar_c0_c1.py); revisado con las reglas de redacción del autor el 2026-12-09; pendiente de revisión del autor]
 % Convención de nombres (regla 18): «smooth branch» y «PRBS branch» para las ramas de identificación; «smooth-branch model» y «PRBS-branch model» para los dos modelos bilineales («Bilinear, smooth» y «Bilinear, PRBS» en las figuras); «FOPDT model»; «cloud mask» al definirla y luego «mask».
+
+Figure~\ref{fig:method} summarises the procedure. The design was frozen before any campaign run. The bench runs then followed in a fixed order, and the models were frozen before the validation runs. A gate on the quality of the reference model preceded the evaluation, and each decision rule was applied once.
+
+\begin{figure}[htbp]
+\centering
+% Diagrama de la metodología (TikZ, una columna, ≈ 8.45 cm de ancho natural; incluir sin escalar). Estilo y paleta del diagrama de flujo del artículo anterior del autor.
+\begin{tikzpicture}[
+    arr/.style={-{Triangle[length=4.5pt, width=4pt]}, line width=0.7pt, draw=black!75},
+    sec/.style={font=\tiny\itshape, text=black!55, anchor=north east, inner sep=1pt},
+    lbl/.style={font=\tiny\itshape, text=black!70, inner sep=1.5pt},
+    date/.style={font=\tiny\bfseries, text=white, anchor=east, inner sep=2pt},
+  ]
+  \def\hb{0.42cm}
+  % caja con cabecera: nombre, posición, color, título, texto, ancho, alto, fecha
+  \newcommand{\mblock}[8]{%
+    \node[minimum width=#6, minimum height=#7, inner sep=0pt, fill=#3!7, rounded corners=2pt] (#1) at #2 {};
+    \fill[#3] ($(#1.north west)+(0,-\hb)$) [rounded corners=2pt] -- (#1.north west) -- (#1.north east) [sharp corners] -- ($(#1.north east)+(0,-\hb)$) -- cycle;
+    \draw[#3, line width=0.6pt, rounded corners=2pt] (#1.south west) rectangle (#1.north east);
+    \node[text=white, font=\scriptsize\bfseries, anchor=west] at ($(#1.north west)+(0.08,-\hb/2)$) {#4};
+    \node[date] at ($(#1.north east)+(-0.04,-\hb/2)$) {#8};
+    \node[text width=#6-0.25cm, align=center, font=\scriptsize] at ($(#1.center)+(0,-\hb/2)$) {#5};
+  }
+  \def\W{4.9cm} \def\x{0}
+  \mblock{design}{(\x,0)}{cdist}{Frozen design}{Claims H1, A1--A3, E1--E2; metric; decision rules; gates V1--V5; replicates}{\W}{1.25cm}{4 Nov}
+  \mblock{nl}{(\x,-1.75)}{cctrl}{Fixed-flow runs}{200, 400 and 300~L/h; four heaters switched together}{\W}{1.0cm}{2 Dec}
+  \mblock{ident}{(\x,-3.25)}{cctrl}{Identification runs}{Smooth and PRBS flow commands, same mask A, same day}{\W}{1.0cm}{2 Dec}
+  \mblock{est}{(\x,-4.8)}{cdist}{Model estimation, frozen}{Bilinear model from each branch; FOPDT model from the PRBS run}{\W}{1.0cm}{3 Dec}
+  \mblock{val}{(\x,-6.35)}{cctrl}{Validation runs}{Masks B and C, three replicates each, on alternating days; PI command replayed in open loop}{\W}{1.25cm}{6--8 Dec}
+  \node[diamond, aspect=2.6, draw=cctrl, line width=0.6pt, fill=cctrl!7, inner sep=0.4pt, font=\scriptsize, align=center] (v5) at (\x,-8.0) {V5 met in\\both masks?};
+  \mblock{eval}{(\x,-9.7)}{ceval}{Evaluation}{Paired differences per mask with $u_\mathrm{comb}$; decision rules applied once}{\W}{1.25cm}{9 Dec}
+  % lateral: condiciones de cada corrida, con llave sobre las corridas
+  \def\Ws{1.95cm} \def\xs{-3.75}
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
+    ($(nl.north west)+(-0.12,0)$) -- ($(val.south west)+(-0.12,0)$);
+  \mblock{run}{(\xs,-4.05)}{cplant}{Each run}{Daily current check; rest criterion; gates V1--V4; one retry if invalid}{\Ws}{2.5cm}{}
+  \draw[line width=0.6pt, draw=cplant] (run.east) -- ($(\x-\W/2-0.3,-4.05)$);
+  \mblock{rep}{(\xs,-8.0)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
+  % flechas principales
+  \draw[arr] (design) -- (nl);
+  \draw[arr] (nl) -- (ident);
+  \draw[arr] (ident) -- (est);
+  \draw[arr] (est) -- (val);
+  \draw[arr] (val) -- (v5);
+  \draw[arr] (v5) -- node[lbl, right] {yes} (eval);
+  \draw[arr] (v5) -- node[lbl, above] {no} (rep);
+  % resultados que salen de cada bloque
+  \node[font=\scriptsize, anchor=west] (a3) at ($(nl.east)+(0.15,0)$) {A3};
+  \draw[arr] (nl.east) -- (a3.west);
+  \node[font=\scriptsize, anchor=west, align=left] (oth) at ($(eval.east)+(0.15,0)$) {H1, A1\\E2};
+  \node[font=\scriptsize, anchor=west] (e1) at ($(est.east)+(0.15,0)$) {E1};
+  \draw[arr] (est.east) -- (e1.west);
+  \draw[arr] (eval.east) -- (oth.west);
+  \node[font=\scriptsize, anchor=west] (a2) at ($(ident.east)+(0.15,0)$) {A2};
+  \draw[arr] (ident.east) -- (a2.west);
+  % secciones
+  \node[sec] at (design.south east) {Sec.~\ref{sec:metric}, Table~S5};
+  \node[sec] at (ident.south east) {Secs.~\ref{sec:signals}, \ref{sec:protocol}};
+  \node[sec] at (est.south east) {Sec.~\ref{sec:models}};
+  \node[sec] at (val.south east) {Sec.~\ref{sec:protocol}};
+  \node[sec] at (eval.south east) {Sec.~\ref{sec:metric}};
+\end{tikzpicture}
+\caption{Procedure of the study, with the dates of 2026 on which each step took place. Blue blocks are design and analysis steps, orange blocks are bench runs, each subject to the conditions in the grey box, and the green block is the evaluation. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5.}
+\label{fig:method}
+\end{figure}
 
 \subsection{Test bench}
 \label{sec:bench}
@@ -166,9 +234,9 @@ The heater power enters every model as a measured signal,
 Q_i(t) = s_i(t)\,R_i\,I_i(t)^2,
 \label{eq:power}
 \end{equation}
-where $s_i \in \{0,1\}$ is the heater state and $R_i$ the cold resistance (17.2, 17.7, 17.6 and 17.6~\si{\ohm}). The current $I_i$ comes from a transmitter (0--20~A input) followed by a first-order filter with a time constant of about 5~s. A nominal power would not be adequate. The phase-angle regulators remain in the circuit, and the mains voltage drops when several heaters are on. The power of each heater thus falls from 1.5--1.6~kW when it runs alone to 1.3--1.4~kW with the four heaters on. The transmitters were calibrated on 27 November 2026 against panel (DIN-rail) meters, with an RMS error of at most 0.044~A. A run K at the start of every campaign day checked this calibration. It compared transmitter and meter currents for each heater alone and with the four heaters on, and all eight comparisons had to agree within 5\% before any other run of that day (Supplementary Table~\ref{tab:s-k}). The panel meters are not certified, so the absolute scale of the power is not traceable (limitation L5). A constant scale error per heater is absorbed by the identified gain $g_i$ and is the same for all models.
+where $s_i \in \{0,1\}$ is the heater state and $R_i$ the cold resistance (17.2, 17.7, 17.6 and 17.6~\si{\ohm}). The current $I_i$ comes from a transmitter (0--20~A input) followed by a first-order filter with a time constant of about 5~s. A nominal power would not be adequate. The phase-angle regulators remain in the circuit, and the mains voltage drops when several heaters are on. The power of each heater thus falls from 1.5--1.6~kW when it runs alone to 1.3--1.4~kW with the four heaters on. The transmitters were calibrated on 27 November 2026 against panel (DIN-rail) meters, with an RMS error of at most 0.044~A. A daily current check at the start of every campaign day verified this calibration. It compared transmitter and meter currents for each heater alone and with the four heaters on, and all eight comparisons had to agree within 5\% before any other run of that day (Supplementary Table~\ref{tab:s-k}). The panel meters are not certified, so the absolute scale of the power is not traceable (Section~\ref{sec:limitations}). A constant scale error per heater is absorbed by the identified gain $g_i$ and is the same for all models.
 
-During the validation runs each heater was supplied from a separate 16~A circuit. Before that, two heaters shared each circuit, and the thermal trip of a breaker interrupted two validation attempts (Table~\ref{tab:robustness}). The change only modified the outlets that supply the relays, and the run K after rewiring met the criterion.
+During the validation runs each heater was supplied from a separate 16~A circuit. Before that, two heaters shared each circuit, and the thermal trip of a breaker interrupted two validation attempts (Table~\ref{tab:robustness}). The change only modified the outlets that supply the relays, and the daily current check after rewiring met the criterion.
 
 \subsection{Models}
 \label{sec:models}
@@ -177,9 +245,9 @@ The bilinear model is the stage-wise energy balance used for collector fields wi
 C_i \frac{\mathrm{d}T_i}{\mathrm{d}t} = \dot m\, c_p \left(T_{i-1} - T_i\right) + g_i Q_i - h_i \left(T_i - T_\mathrm{amb}\right), \qquad i = 1,\dots,4,
 \label{eq:bilinear}
 \end{equation}
-where $\dot m$ is the measured mass flow rate and $c_p = 4181$~J/(kg\,K). The inlet temperature $T_0$ and the ambient temperature $T_\mathrm{amb}$ are measured inputs. The parameters of each stage are the heat capacity $C_i$, the power gain $g_i$ and the loss coefficient $h_i$. A single transport delay $d$ applies to all inputs. Each sensor reads $T_i + b_i$, where $b_i$ is its offset relative to the inlet sensor. The offsets were fixed beforehand as the mean of $T_i - T_0$ over the six zero-power windows of the NL runs, and they were subtracted from $T_1$--$T_4$ in every run (Supplementary Table~\ref{tab:s-energy}).
+where $\dot m$ is the measured mass flow rate and $c_p = 4181$~J/(kg\,K). The inlet temperature $T_0$ and the ambient temperature $T_\mathrm{amb}$ are measured inputs. The parameters of each stage are the heat capacity $C_i$, the power gain $g_i$ and the loss coefficient $h_i$. A single transport delay $d$ applies to all inputs. Each sensor reads $T_i + b_i$, where $b_i$ is its offset relative to the inlet sensor. The offsets were fixed beforehand as the mean of $T_i - T_0$ over the six zero-power windows of the fixed-flow runs, and they were subtracted from $T_1$--$T_4$ in every run (Supplementary Table~\ref{tab:s-energy}).
 
-Each bilinear model was estimated by minimising the free-simulation error of $T_1$--$T_4$, with equal weights, over its identification run after the first 900~s. The delay $d$ was searched on a grid from 0 to 198~s in steps of $T_s$. For each $d$, the remaining parameters were fitted from ten random starting points with a fixed seed, within the bounds $C_i \in [1, 200]$~kJ/K, $g_i \in [0.1, 1.5]$ and $h_i \in [0, 500]$~W/K, and the $d$ with the lowest cost was kept. Temperatures were interpolated on a uniform 2.2~s grid, flow rate and power were held between samples, and the equations were integrated with the implicit Euler method. The same procedure produced the smooth-branch model, from run IS, and the PRBS-branch model, from run IP. These are labelled ``Bilinear, smooth'' and ``Bilinear, PRBS'' in the figures.
+Each bilinear model was estimated by minimising the free-simulation error of $T_1$--$T_4$, with equal weights, over its identification run after the first 900~s. The delay $d$ was searched on a grid from 0 to 198~s in steps of $T_s$. For each $d$, the remaining parameters were fitted from ten random starting points with a fixed seed, within the bounds $C_i \in [1, 200]$~kJ/K, $g_i \in [0.1, 1.5]$ and $h_i \in [0, 500]$~W/K, and the $d$ with the lowest cost was kept. Temperatures were interpolated on a uniform 2.2~s grid, flow rate and power were held between samples, and the equations were integrated with the implicit Euler method. The same procedure produced the smooth-branch model, from the smooth identification run, and the PRBS-branch model, from the PRBS identification run. These are labelled ``Bilinear, smooth'' and ``Bilinear, PRBS'' in the figures.
 
 Parameter uncertainty was obtained with a block bootstrap \citep{Kunsch1989}. The useful record was split into five blocks of about 1000~s, each simulated from the temperatures measured at its start. Each of 200 resamples was re-estimated from the optimum with $d$ fixed, and the 95\% intervals are percentiles.
 
@@ -191,18 +259,18 @@ The three models were estimated and frozen on 3 December 2026, before any valida
 \label{sec:signals}
 The two identification branches use the same flow range and the same heater mask (Fig.~\ref{fig:signals}). The smooth command visits random levels in \{200, 250, 300, 350, 400\}~L/h with dwell times of 300--900~s. Ramps of 1.8~L/(h\,s) join the levels, below the limit of 2~L/(h\,s) that defines a smooth signal in this work. This limit is the largest command rate that the PI flow controller of the bench produces in normal operation. Consecutive levels differ by at least 100~L/h, which is four steps of the flow-meter resolution. The PRBS switches between 200 and 400~L/h with a 6-bit register (63 bits) and a clock of 90~s, repeated until 6000~s. It changes level at the rate allowed by the hardware, about 38~L/(h\,s) \citep{Braun2002,Rivera2009}. Fixed seeds generated both commands before the campaign.
 
-A cloud mask is the on/off sequence of each heater during a run. Each mask switches every heater independently, with random dwell times of 300--900~s and at least six transitions per heater in 6000~s. Mask A was used in both identification runs. Masks B and C, used in validation, were generated with the same procedure and different seeds. Two validation masks, rather than one, keep the outcome from depending on a single cloud sequence. The validation flow command is the sequence that the bench PI controller produced in closed loop during a recording run (PS). Every validation run replays it in open loop.
+A cloud mask is the on/off sequence of each heater during a run. Each mask switches every heater independently, with random dwell times of 300--900~s and at least six transitions per heater in 6000~s. Mask A was used in both identification runs. Masks B and C, used in validation, were generated with the same procedure and different seeds. Two validation masks, rather than one, keep the outcome from depending on a single cloud sequence. The validation flow command is the sequence that the bench PI controller produced in closed loop during a recording run. Every validation run replays it in open loop.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F1_senales.pdf}
-\caption{Excitation signals. (a) Flow-rate command of the PRBS (IP) and smooth (IS) identification runs; dashed lines mark the 200--400~L/h range, and the maximum rate of the smooth command is 1.8~L/(h\,s) against a limit of 2~L/(h\,s). (b) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. (c) Cloud masks: on-time of each heater for mask A (identification, both branches) and masks B and C (validation), generated with the same procedure and different seeds.}
+\caption{Excitation signals. (a) Flow-rate command of the PRBS and smooth identification runs; dashed lines mark the 200--400~L/h range, and the maximum rate of the smooth command is 1.8~L/(h\,s) against a limit of 2~L/(h\,s). (b) Flow-rate command of the validation runs, a recorded PI sequence replayed in open loop. (c) Cloud masks: on-time of each heater for mask A (identification, both branches) and masks B and C (validation), generated with the same procedure and different seeds.}
 \label{fig:signals}
 \end{figure}
 
 \subsection{Experimental protocol}
 \label{sec:protocol}
-The campaign comprised a daily run K, three non-linearity runs (NL), the two identification runs (IS and IP) and six validation runs, three per mask (VB and VC). Each NL run held the flow at 200, 400 or 300~L/h, in that pre-drawn order. It switched the four heaters together through plateaus of 1200~s off, on and off. IS and IP were run on the same day, one after the other, in a pre-drawn order. The validation runs took place on three consecutive days with the mask order alternating (B then C, C then B, B then C). With this order, neither the day nor the time of day coincides with a mask.
+The campaign comprised a daily current check, three fixed-flow runs, the two identification runs and six validation runs, three per mask. Each fixed-flow run held the flow at 200, 400 or 300~L/h, in that pre-drawn order. It switched the four heaters together through plateaus of 1200~s off, on and off. The two identification runs were made on the same day, one after the other, in a pre-drawn order. The validation runs took place on three consecutive days with the mask order alternating (B then C, C then B, B then C). With this order, neither the day nor the time of day coincides with a mask.
 
 Three replicates per mask were planned so that the uncertainty of the mean paired difference stays well below the 0.5~\si{\celsius} margin. A pilot with identical inputs gave a repeatability of $T_4$ of 0.12~\si{\celsius}, below the pre-set threshold of 0.25~\si{\celsius} that would have raised the number to five.
 
@@ -217,37 +285,60 @@ Each planned run had one retry. Interruptions caused by an identified external l
 
 \subsection{Metric, uncertainty and pre-registered decision rules}
 \label{sec:metric}
+Table~\ref{tab:claims} lists the claims tested in this work. H1 is the main hypothesis. A1--A3 are auxiliary claims that check its premises, and E1--E2 are exploratory. Each claim has a decision rule fixed before the data it uses were acquired.
+
+\begin{table}[htbp]
+\centering
+\caption{Claims tested, with their status, decision rule and the figure or table that reports the result. $R_p$ is the RMSE$_H$ of the PRBS-branch model, $\bar d$ and $\bar d_1$ are mean paired differences over the replicates of a mask, $u_\mathrm{comb}$ their combined standard uncertainty and $m$ the non-inferiority margin (Section~\ref{sec:metric}).}
+\label{tab:claims}
+\footnotesize
+\begin{tabular}{@{}lL{4.3cm}L{1.6cm}L{2.9cm}L{1.3cm}@{}}
+\toprule
+ID & Statement & Status & Decision rule & Result \\
+\midrule
+H1 & The bilinear model identified with the smooth flow command predicts $T_4$ 1000~s ahead with an RMSE$_H$ no larger than $\max(1.5 R_p,\, R_p + 0.5~\si{\celsius})$ & Confirmatory & Per mask, supported if $\bar d + u_\mathrm{comb} \le m$; masks combined as in Section~\ref{sec:metric} & Fig.~\ref{fig:c0} \\
+A1 & The bilinear model identified with PRBS predicts $T_4$ 1000~s ahead with a lower RMSE$_H$ than a FOPDT model identified with the same data & Confirmatory & Per mask, supported if $\bar d_1 + u_\mathrm{comb} < 0$ & Fig.~\ref{fig:c1}b \\
+A2 & The smooth command has a rate of at most 2~L/(h\,s), jumps of at least 100~L/h and values within 200--400~L/h & Confirmatory & Checked on the command file & Fig.~\ref{fig:signals}a \\
+A3 & The static power-to-$T_4$ gain decreases with flow rate, with $K(200)/K(400) \ge 1.5$ & Confirmatory & Lower bound of the expanded interval above 1.5 and $K$ decreasing & Fig.~\ref{fig:nl} \\
+E1 & The heat capacities $C_i$ identified in both branches do not differ beyond their uncertainty & Exploratory & 95\% bootstrap intervals overlap & Fig.~\ref{fig:c3} \\
+E2 & The error of the smooth-branch model is larger at low flow rates than at high flow rates & Exploratory & RMSE$_H$ compared between flow ranges & Section~\ref{sec:c3c4} \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize Gate V5 checks the quality of the PRBS-branch model, the reference of H1, before H1 is evaluated (Fig.~\ref{fig:c1}a).
+\end{table}
+
 The metric is the root-mean-square error of $T_4$ predicted $H = 1000$~s ahead, RMSE$_H$. This horizon, about the dead time plus four time constants of the flow-to-$T_4$ channel, is the one relevant for the model predictive controller intended for the bench. Predictions start at every instant $t$ of a validation run from 900~s to the end minus $H$. Each bilinear model was initialised with the temperatures measured at $t$, corrected by $b_i$, and simulated over $H$ with the measured inputs. The FOPDT model was simulated over the whole run and anchored to the measurement as $\hat T_4(t+H) = T_4(t) + y(t+H) - y(t)$, so that all models start from the measured $T_4(t)$. In the validation runs its initial state was the steady state for the rest inputs (300~L/h and zero power). Persistence, $\hat T_4(t+H) = T_4(t)$, serves as the reference of no model. On the 2.2~s grid, $H$ is 455 steps (1001~s). An instant enters the metric only if the samples at $t$ and $t+H$ are valid, which left 1864 instants per run. RMSE$_H$ is computed per replicate and averaged over the three replicates of each mask.
 
-Gate V5 checks that the reference of C0, the PRBS-branch model, predicts well on data it did not see. Per mask, its mean RMSE$_H$ must be lower than that of persistence. In addition, FIT$_H = 1 - \mathrm{RMSE}_H / s(T_4)$, averaged over the replicates, must be at least 50\%, where $s(T_4)$ is the standard deviation of the measured $T_4$ at the predicted instants. A failure in either mask would invalidate the identification.
+Gate V5 checks that the reference of H1, the PRBS-branch model, predicts well on data it did not see. Per mask, its mean RMSE$_H$ must be lower than that of persistence. In addition, FIT$_H = 1 - \mathrm{RMSE}_H / s(T_4)$, averaged over the replicates, must be at least 50\%, where $s(T_4)$ is the standard deviation of the measured $T_4$ at the predicted instants. A failure in either mask would invalidate the identification.
 
-For C0, $d_j = \mathrm{RMSE}_{H,j}(\text{smooth}) - \mathrm{RMSE}_{H,j}(\text{PRBS})$ is the paired difference in replicate $j$, and $\bar d$ is its mean over the replicates of a mask. Its combined standard uncertainty follows the GUM \citep{GUM2008},
+For H1, $d_j = \mathrm{RMSE}_{H,j}(\text{smooth}) - \mathrm{RMSE}_{H,j}(\text{PRBS})$ is the paired difference in replicate $j$, and $\bar d$ is its mean over the replicates of a mask. Its combined standard uncertainty follows the GUM \citep{GUM2008},
 \begin{equation}
 u_\mathrm{comb} = \sqrt{u_A^2 + u_B^2}, \qquad u_A = \frac{\sigma_d}{\sqrt{3}}, \qquad u_B = \left|\frac{\bar e_s}{R_s} - \frac{\bar e_p}{R_p}\right| u_T,
 \label{eq:ucomb}
 \end{equation}
-where $\sigma_d$ is the standard deviation of $d_j$ and $u_T = 0.15/\sqrt{3}$~\si{\celsius}. The term $u_B$ accounts for a common bias of the $T_4$ sensor, and $\bar e$ and $R$ are the mean error and the mean RMSE$_H$ of each model. The non-inferiority margin is $M = \max(1.5\,R_p,\, R_p + 0.5~\si{\celsius})$, so $m = M - R_p$. The relative term allows the smooth-branch model to be up to 50\% worse. The absolute floor of 0.5~\si{\celsius} keeps the margin above the noise of the experiment when the reference is very good. Per mask, C0 is inconclusive if $\sigma_d > m/2$. Otherwise it is supported if $\bar d + u_\mathrm{comb} \le m$, refuted if $\bar d - u_\mathrm{comb} > m$ and inconclusive in between. The two masks combine as follows.
+where $\sigma_d$ is the standard deviation of $d_j$ and $u_T = 0.15/\sqrt{3}$~\si{\celsius}. The term $u_B$ accounts for a common bias of the $T_4$ sensor, and $\bar e$ and $R$ are the mean error and the mean RMSE$_H$ of each model. The non-inferiority margin is $M = \max(1.5\,R_p,\, R_p + 0.5~\si{\celsius})$, so $m = M - R_p$. The relative term allows the smooth-branch model to be up to 50\% worse. The absolute floor of 0.5~\si{\celsius} keeps the margin above the noise of the experiment when the reference is very good. Per mask, H1 is inconclusive if $\sigma_d > m/2$. Otherwise it is supported if $\bar d + u_\mathrm{comb} \le m$, refuted if $\bar d - u_\mathrm{comb} > m$ and inconclusive in between. The two masks combine as follows.
 \begin{itemize}
-\item Supported in both masks: C0 is supported.
-\item Refuted in both masks: C0 is refuted.
-\item Supported in one mask only: C0 is partially supported (PAR), restricted to that mask.
-\item Refuted in one mask and inconclusive in the other, or inconclusive in both: C0 is inconclusive.
+\item Supported in both masks: H1 is supported.
+\item Refuted in both masks: H1 is refuted.
+\item Supported in one mask only: H1 is partially supported (PAR), restricted to that mask.
+\item Refuted in one mask and inconclusive in the other, or inconclusive in both: H1 is inconclusive.
 \end{itemize}
 Masks B and C were declared as the subsets for a partial outcome before any data were acquired.
 
-C1 uses the same construction with $d_{1,j} = \mathrm{RMSE}_{H,j}(\text{bilinear, PRBS}) - \mathrm{RMSE}_{H,j}(\text{FOPDT})$. It is supported if $\bar d_1 + u_\mathrm{comb} < 0$, refuted if $\bar d_1 - u_\mathrm{comb} \ge 0$ and inconclusive otherwise. C7 compares the static gain $K = \Delta T_4/\Delta Q$ of the NL runs. Each gain was estimated from the last 300~s of the plateaus around both switching edges, and its uncertainty combines the asymmetry between the two edges with the noise of the plateau means. C7 is supported if the lower bound of the expanded interval ($k = 2$) of $K(200)/K(400)$ exceeds 1.5 and $K$ decreases from 200 to 300 to 400~L/h. C3, which is exploratory, is supported if the 95\% bootstrap intervals of the heat capacities $C_i$ of both branches overlap.
+A1 uses the same construction with $d_{1,j} = \mathrm{RMSE}_{H,j}(\text{bilinear, PRBS}) - \mathrm{RMSE}_{H,j}(\text{FOPDT})$. It is supported if $\bar d_1 + u_\mathrm{comb} < 0$, refuted if $\bar d_1 - u_\mathrm{comb} \ge 0$ and inconclusive otherwise. A3 compares the static gain $K = \Delta T_4/\Delta Q$ of the fixed-flow runs. Each gain was estimated from the last 300~s of the plateaus around both switching edges, and its uncertainty combines the asymmetry between the two edges with the noise of the plateau means. A3 is supported if the lower bound of the expanded interval ($k = 2$) of $K(200)/K(400)$ exceeds 1.5 and $K$ decreases from 200 to 300 to 400~L/h. E1, which is exploratory, is supported if the 95\% bootstrap intervals of the heat capacities $C_i$ of both branches overlap.
 
-All rules were fixed in the frozen design before the data they govern were acquired (Supplementary Table~\ref{tab:s-prereg}). The scripts that evaluate V5, C0 and C1 were fixed with their SHA-256 recorded. They were tested on identification data only, and then read the validation runs once.
+All rules were fixed in the frozen design before the data they govern were acquired (Supplementary Table~\ref{tab:s-prereg}). The scripts that evaluate V5, H1 and A1 were fixed with their SHA-256 recorded. They were tested on identification data only, and then read the validation runs once.
 
 \subsection{Parity and robustness log}
 \label{sec:parity}
 Table~\ref{tab:parity} lists the parity conditions of the comparisons. The two identification runs used the same mask, range, day, acquisition code and power conversion. They were also processed with the same estimation code. Their mean ambient temperatures differed by 0.40~\si{\celsius}, their initial inlet temperatures by 0.72~\si{\celsius} and their numbers of useful samples by 0.79\%. The mean ambient temperature of every validation run was within 1.02~\si{\celsius} of the mean of the identification runs, against a tolerance of 5~\si{\celsius}.
 
-Table~\ref{tab:robustness} logs every run of the campaign. Eight runs or attempts were invalid or failed the daily check. Two early K runs preceded the current calibration. Two K runs on 1 December failed because of a loose contact in one current channel and a suspected meter reading. External loads interrupted one NL attempt and one IP attempt. The breaker trips described above interrupted two validation attempts. Five deviations from the methodology were declared in the design as they arose, and they are listed under Table~\ref{tab:robustness}. None changed a validity gate, a decision rule or the data of a valid run. Two valid runs ended after the planned daily time window, which is not a validity gate. Pilot runs (P and PS) are not part of the evidence.
+Table~\ref{tab:robustness} logs every run of the campaign. Eight runs or attempts were invalid or failed the daily check. Two early current checks preceded the current calibration. Two checks on 1 December failed because of a loose contact in one current channel and a suspected meter reading. External loads interrupted one fixed-flow attempt and one PRBS identification attempt. The breaker trips described above interrupted two validation attempts. Five deviations from the methodology were declared in the design as they arose, and they are listed under Table~\ref{tab:robustness}. None changed a validity gate, a decision rule or the data of a valid run. Two valid runs ended after the planned daily time window, which is not a validity gate. Pilot runs are not part of the evidence.
 
 \begin{table}[htbp]
 \centering
-\caption{Robustness log of the campaign runs (E-set). INV: invalid run; N: retry budget (one per planned run).}
+\caption{Robustness log of the campaign runs that provide evidence. INV: invalid run; N: retry budget (one per planned run).}
 \label{tab:robustness}
 \footnotesize
 \begin{tabular}{llllL{4.1cm}}
@@ -261,8 +352,8 @@ Date & Run & Protocol & Outcome & Notes \\
 1 Dec & K r5 & v1.6 & Met & -- \\
 1 Dec & NL attempt 1 & v1.6 & INV & External load on the shared circuit; does not consume N (deviation 1) \\
 2 Dec & K r6 & v1.7 & Met & -- \\
-2 Dec & NL200, NL400, NL300 & v1.7 & Valid & NL split into three runs (deviation 3) \\
-2 Dec & IP attempt 1 & v1.7 & INV & External power cut; does not consume N (rule of \S7.1) \\
+2 Dec & NL200, NL400, NL300 & v1.7 & Valid & Fixed-flow test split into three runs (deviation 3) \\
+2 Dec & IP attempt 1 & v1.7 & INV & External power cut; does not consume N (external-cut rule) \\
 2 Dec & IP & v1.7 & Valid & -- \\
 2 Dec & IS & v1.7 & Valid & Launch aborted during rest (not an attempt); ended 17~min after the time window \\
 6 Dec & K r7, K r8 & v1.8 & Met & K r7 with displaced knobs; readjusted before K r8 \\
@@ -275,7 +366,7 @@ Date & Run & Protocol & Outcome & Notes \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\raggedright\footnotesize Pilot runs P and PS (not part of the E-set) are omitted. Declared deviations: (1) NL attempt 1 does not consume N; (2) external-cut rule; (3) NL split into three runs; (4) model structure changed (measured ambient temperature, fixed sensor offsets) before estimation and before acquiring validation data; (5) VB r1 attempt 2 does not consume N.
+\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; r, replicate. Pilot runs are omitted. Declared deviations: (1) the first fixed-flow attempt does not consume N; (2) external-cut rule; (3) the fixed-flow test split into three runs; (4) model structure changed (measured ambient temperature, fixed sensor offsets) before estimation and before acquiring validation data; (5) VB r1 attempt 2 does not consume N.
 % Fuente: datos_campana/bitacora_campana.md y P5_Diseno.md §7–§8.
 \end{table}
 
@@ -284,17 +375,17 @@ Date & Run & Protocol & Outcome & Notes \\
 \caption{Parity between the identification branches and between identification and validation.}
 \label{tab:parity}
 \footnotesize
-\begin{tabular}{lL{3.9cm}L{2.8cm}l}
+\begin{tabular}{@{}L{2.2cm}L{3.6cm}L{2.6cm}L{1.9cm}@{}}
 \toprule
 Category & Implementation & Tolerance & Measured \\
 \midrule
-PA1 (C0) & Same mask A, same range, IS and IP on the same day & $|\Delta T_\mathrm{amb}| \le 3$~\si{\celsius}; $|\Delta T_0| \le 1$~\si{\celsius} & 0.40 and 0.72~\si{\celsius} \\
-PA2 (C0) & Same acquisition script, unfiltered flow, same current calibration, offsets $b_i$ and measured $T_\mathrm{amb}$ & Identity & Met \\
-PA3 (C0) & Same estimation code (SHA-256 recorded), structure, initialisation and stopping rule & Identity & Met \\
-PA5 (C0) & Same metric script, windows and 900~s transient discard & Identity & Met \\
-PA6 (C0) & IS and IP of equal duration & Useful samples within 1\% & 0.79\% \\
-PA (C1) & FOPDT with flow and four powers, delays on a 0--200~s grid, same IP data, windows and replicates & Identity & Met \\
-V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS and IP & $\pm 5$~\si{\celsius} & max.\ 1.02~\si{\celsius} \\
+Test conditions (H1) & Same mask A and range, both identification runs on the same day & $|\Delta T_\mathrm{amb}| \le 3$~\si{\celsius}; $|\Delta T_0| \le 1$~\si{\celsius} & 0.40 and 0.72~\si{\celsius} \\
+Acquisition and inputs (H1) & Same acquisition script, unfiltered flow, same current calibration, offsets $b_i$ and measured $T_\mathrm{amb}$ & Identity & Met \\
+Estimation (H1) & Same estimation code (SHA-256 recorded), structure, initialisation and stopping rule & Identity & Met \\
+Metric (H1) & Same metric script, windows and 900~s transient discard & Identity & Met \\
+Duration (H1) & Identification runs of equal duration & Useful samples within 1\% & 0.79\% \\
+Linear rival (A1) & FOPDT with flow and four powers, delays on the same grid, same PRBS data, windows and replicates & Identity & Met \\
+Ambient, validation (V3) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of the identification runs & $\pm 5$~\si{\celsius} & max.\ 1.02~\si{\celsius} \\
 \bottomrule
 \end{tabular}
 % Fuente: bitácora (Paridad IP–IS; entradas de VB y VC) y P5 §6.
@@ -316,39 +407,39 @@ V3 (validation) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mean of IS a
 % Orden de J2.5 (R7 de P7): C7 -> C2 -> E4 y C1 -> C0 -> C3 y C4.
 % [P8: borrador de Claude anclado a figuras y tablas de P6/P7; revisado con las reglas de redacción del autor el 2026-12-09; pendiente de revisión del autor]
 
-\subsection{Flow-dependent gain (C7)}
+\subsection{Flow-dependent gain (A3)}
 \label{sec:c7}
-The static power-to-$T_4$ gain decreased with flow rate (Fig.~\ref{fig:nl}a). It was $K = 3.95 \pm 0.05$, $2.64 \pm 0.02$ and $2.01 \pm 0.07$~\si{\celsius\per\kilo\watt} at 200, 300 and 400~L/h (standard uncertainties). Both successive differences exceed twice their uncertainty, with 1.31 against 0.10~\si{\celsius\per\kilo\watt} and 0.63 against 0.14~\si{\celsius\per\kilo\watt}. The ratio $K(200)/K(400)$ is 1.96 with an expanded uncertainty of 0.14 ($k = 2$). Its interval, 1.82--2.10, lies above the pre-registered threshold of 1.5 and contains the value of 2 expected from the energy balance without losses (Fig.~\ref{fig:nl}b). C7 is supported.
+The static power-to-$T_4$ gain decreased with flow rate (Fig.~\ref{fig:nl}a). It was $K = 3.95 \pm 0.05$, $2.64 \pm 0.02$ and $2.01 \pm 0.07$~\si{\celsius\per\kilo\watt} at 200, 300 and 400~L/h (standard uncertainties). Both successive differences exceed twice their uncertainty, with 1.31 against 0.10~\si{\celsius\per\kilo\watt} and 0.63 against 0.14~\si{\celsius\per\kilo\watt}. The ratio $K(200)/K(400)$ is 1.96 with an expanded uncertainty of 0.14 ($k = 2$). Its interval, 1.82--2.10, lies above the pre-registered threshold of 1.5 and contains the value of 2 expected from the energy balance without losses (Fig.~\ref{fig:nl}b). A3 is supported.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F2_no_linealidad.pdf}
-\caption{Static power-to-$T_4$ gain measured at fixed flow (NL runs). (a) Gain $K$ at 200, 300 and 400~L/h with $\pm 2u$ bars; the dotted line is proportional to $1/\dot m$, anchored at 400~L/h. (b) Ratio $K_{200}/K_{400}$ with its expanded uncertainty ($k = 2$), against the pre-registered threshold of 1.5, the lossless energy-balance value of 2 and the value of 1 for a linear system.}
+\caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $K$ at 200, 300 and 400~L/h with $\pm 2u$ bars; the dotted line is proportional to $1/\dot m$, anchored at 400~L/h. (b) Ratio $K_{200}/K_{400}$ with its expanded uncertainty ($k = 2$), against the pre-registered threshold of 1.5, the lossless energy-balance value of 2 and the value of 1 for a linear system.}
 \label{fig:nl}
 \end{figure}
 
-\subsection{Smooth excitation (C2)}
+\subsection{Smooth excitation (A2)}
 \label{sec:c2}
-The smooth command applied in run IS (Fig.~\ref{fig:signals}a) has a maximum rate of 1.8~L/(h\,s), against the limit of 2~L/(h\,s). Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. C2 holds.
+The smooth command applied in the smooth identification run (Fig.~\ref{fig:signals}a) has a maximum rate of 1.8~L/(h\,s), against the limit of 2~L/(h\,s). Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. A2 holds.
 
-\subsection{Reference model quality and comparison with a linear model (V5/E4, C1)}
+\subsection{Reference model quality and comparison with a linear model (V5, A1)}
 \label{sec:c1}
-On the validation runs, the PRBS-branch model predicted $T_4$ 1000~s ahead with a mean RMSE$_H$ of 0.58~\si{\celsius} for mask B and 0.57~\si{\celsius} for mask C. Persistence gave 5.11 and 3.36~\si{\celsius} (Fig.~\ref{fig:c1}a, Table~\ref{tab:rmse}). The FIT$_H$ of the model was 84.1\% for mask B and 72.0\% for mask C, above the 50\% required by gate V5, and no replicate fell below 69\%. V5 is met for both masks. The identification is therefore valid, and this model serves as the reference for C0.
+On the validation runs, the PRBS-branch model predicted $T_4$ 1000~s ahead with a mean RMSE$_H$ of 0.58~\si{\celsius} for mask B and 0.57~\si{\celsius} for mask C. Persistence gave 5.11 and 3.36~\si{\celsius} (Fig.~\ref{fig:c1}a, Table~\ref{tab:rmse}). The FIT$_H$ of the model was 84.1\% for mask B and 72.0\% for mask C, above the 50\% required by gate V5, and no replicate fell below 69\%. V5 is met for both masks. The identification is therefore valid, and this model serves as the reference for H1.
 
-The FOPDT model identified with the same data had a mean RMSE$_H$ of 1.15~\si{\celsius} for mask B and 1.27~\si{\celsius} for mask C. The paired difference between the bilinear and FOPDT models was $\bar d_1 = -0.57 \pm 0.06$~\si{\celsius} for mask B and $-0.70 \pm 0.04$~\si{\celsius} for mask C ($\pm u_\mathrm{comb}$). It was negative in all six replicates (Fig.~\ref{fig:c1}b). Since $\bar d_1 + u_\mathrm{comb} < 0$ for both masks, C1 is supported.
+The FOPDT model identified with the same data had a mean RMSE$_H$ of 1.15~\si{\celsius} for mask B and 1.27~\si{\celsius} for mask C. The paired difference between the bilinear and FOPDT models was $\bar d_1 = -0.57 \pm 0.06$~\si{\celsius} for mask B and $-0.70 \pm 0.04$~\si{\celsius} for mask C ($\pm u_\mathrm{comb}$). It was negative in all six replicates (Fig.~\ref{fig:c1}b). Since $\bar d_1 + u_\mathrm{comb} < 0$ for both masks, A1 is supported.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F3_referencia_C1.pdf}
-\caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$; circles are the replicates; C1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
+\caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$; circles are the replicates; A1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
 \label{fig:c1}
 \end{figure}
 
-\subsection{Non-inferiority of the smooth branch (C0)}
+\subsection{Non-inferiority of the smooth branch (H1)}
 \label{sec:c0}
 The smooth-branch model had a mean RMSE$_H$ of 1.06~\si{\celsius} for mask B and 0.87~\si{\celsius} for mask C. The PRBS-branch model had 0.58 and 0.57~\si{\celsius} (Fig.~\ref{fig:c0}a, Table~\ref{tab:rmse}). With these values the absolute term sets the margin, $M = R_p + 0.5$~\si{\celsius} (1.08 and 1.07~\si{\celsius}), so $m = 0.5$~\si{\celsius} for both masks. The spread of the paired differences between replicates, $\sigma_d = 0.06$ and 0.17~\si{\celsius}, is below $m/2 = 0.25$~\si{\celsius} in both masks.
 
-For mask C, the paired difference was $\bar d = 0.30 \pm 0.12$~\si{\celsius} ($\pm u_\mathrm{comb}$), with replicates of 0.29, 0.47 and 0.13~\si{\celsius}. The upper end, $\bar d + u_\mathrm{comb} = 0.42$~\si{\celsius}, does not exceed $m$, so C0 is supported for mask C. For mask B, $\bar d = 0.48 \pm 0.06$~\si{\celsius}, with replicates of 0.53, 0.49 and 0.42~\si{\celsius}. Its upper end, 0.54~\si{\celsius}, exceeds $m$, and its lower end, 0.41~\si{\celsius}, does not. The interval crosses the margin, so C0 is inconclusive for mask B (Fig.~\ref{fig:c0}b). By the pre-registered combination rule, C0 is partially supported (PAR) and restricted to mask C. The outcome for mask B is recorded as the measured limit L3.
+For mask C, the paired difference was $\bar d = 0.30 \pm 0.12$~\si{\celsius} ($\pm u_\mathrm{comb}$), with replicates of 0.29, 0.47 and 0.13~\si{\celsius}. The upper end, $\bar d + u_\mathrm{comb} = 0.42$~\si{\celsius}, does not exceed $m$, so H1 is supported for mask C. For mask B, $\bar d = 0.48 \pm 0.06$~\si{\celsius}, with replicates of 0.53, 0.49 and 0.42~\si{\celsius}. Its upper end, 0.54~\si{\celsius}, exceeds $m$, and its lower end, 0.41~\si{\celsius}, does not. The interval crosses the margin, so H1 is inconclusive for mask B (Fig.~\ref{fig:c0}b). By the pre-registered combination rule, H1 is partially supported (PAR) and restricted to mask C. The outcome for mask B is a measured limit of H1 (Section~\ref{sec:limitations}).
 
 The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C. The PRBS-branch model had $+0.06$ and $+0.16$~\si{\celsius} (Table~\ref{tab:rmse}).
 
@@ -357,7 +448,7 @@ Figure~\ref{fig:series} shows the predictions of the three models against the me
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F4_C0.pdf}
-\caption{Non-inferiority of the model identified with the smooth flow command (C0), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports C0 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$ (measured limit L3).}
+\caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports H1 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
 \label{fig:c0}
 \end{figure}
 
@@ -393,16 +484,16 @@ C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
 \end{tabular}
 \end{table}
 
-\subsection{Identified parameters and flow ranges (C3, C4)}
+\subsection{Identified parameters and flow ranges (E1, E2)}
 \label{sec:c3c4}
-The 95\% bootstrap intervals of the four heat capacities overlap between the two branches (Fig.~\ref{fig:c3}, Supplementary Table~\ref{tab:s-bil}). C3, an exploratory claim, is therefore supported. The intervals of the smooth branch are wider. For $C_1$, the interval is 8.7--18.5~kJ/K for the smooth branch and 10.9--14.2~kJ/K for the PRBS branch.
+The 95\% bootstrap intervals of the four heat capacities overlap between the two branches (Fig.~\ref{fig:c3}, Supplementary Table~\ref{tab:s-bil}). E1, an exploratory claim, is therefore supported. The intervals of the smooth branch are wider. For $C_1$, the interval is 8.7--18.5~kJ/K for the smooth branch and 10.9--14.2~kJ/K for the PRBS branch.
 
-C4, also exploratory, compares the error of the smooth-branch model between flow ranges. In the six validation runs, no prediction instant had a mean measured flow between 200 and 267~L/h over its horizon. All 1864 instants of each run fell between 267 and 400~L/h. C4 cannot be evaluated with these data.
+E2, also exploratory, compares the error of the smooth-branch model between flow ranges. In the six validation runs, no prediction instant had a mean measured flow between 200 and 267~L/h over its horizon. All 1864 instants of each run fell between 267 and 400~L/h. E2 cannot be evaluated with these data.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{F5_C3.pdf}
-\caption{Heat capacities $C_1$--$C_4$ of the bilinear model identified with PRBS and with the smooth command, with 95\% block-bootstrap intervals (200 resamples). Overlapping intervals support C3 (exploratory).}
+\caption{Heat capacities $C_1$--$C_4$ of the bilinear model identified with PRBS and with the smooth command, with 95\% block-bootstrap intervals (200 resamples). Overlapping intervals support E1 (exploratory).}
 \label{fig:c3}
 \end{figure}
 
@@ -414,34 +505,34 @@ C4, also exploratory, compares the error of the smooth-branch model between flow
 \label{sec:interpretation}
 % [P8: redactado por Claude con los estatus I1–I7 decididos por el autor el 2026-12-09; revisado con las reglas de redacción del autor; pendiente de revisión del autor]
 % I1 hallazgo confirmatorio + contexto; I2 contexto; I3 exploratorio; I4, I5, I6, I7 hipótesis no probadas.
-The two confirmatory results that do not depend on the excitation support the bilinear structure in this bench. The static gain from power to outlet temperature fell with flow rate in the proportion expected from the stage energy balance without losses (C7). The PRBS-branch model also predicted 1000~s ahead with about half the error of a linear FOPDT model identified with the same data (C1). This agrees with the bilinear description established for collector fields with manipulated flow \citep{Roca2008,Ampuno2018,Ampuno2019}. It also means that C0 was tested against a reference that a linear model does not match.
+The two confirmatory results that do not depend on the excitation support the bilinear structure in this bench. The static gain from power to outlet temperature fell with flow rate in the proportion expected from the stage energy balance without losses (A3). The PRBS-branch model also predicted 1000~s ahead with about half the error of a linear FOPDT model identified with the same data (A1). This agrees with the bilinear description established for collector fields with manipulated flow \citep{Roca2008,Ampuno2018,Ampuno2019}. It also means that H1 was tested against a reference that a linear model does not match.
 
 Previous comparisons found that models identified from normal-operation or low-perturbation data can match those identified with abrupt excitation, in both cases with models linear in the input \citep{Bagle2026,Larsson2015}. In the present bilinear system, the manipulated flow multiplies the temperature difference. Here the smooth-branch model stayed within the pre-registered margin for one of the two validation masks and at the margin for the other. The result therefore neither extends those findings to the bilinear case in general nor contradicts them. It bounds them to one cloud mask.
 
-The bootstrap intervals of the heat capacities were wider for the smooth branch than for the PRBS branch, while still overlapping (C3, exploratory). This is consistent with a concern raised when the study was designed. A smooth command visits fewer flow transitions and may therefore carry less information on the flow-dependent term $\dot m\, c_p (T_{i-1} - T_i)$. With one identification run per branch, this effect cannot be separated from run-to-run variability.
+The bootstrap intervals of the heat capacities were wider for the smooth branch than for the PRBS branch, while still overlapping (E1, exploratory). This is consistent with a concern raised when the study was designed. A smooth command visits fewer flow transitions and may therefore carry less information on the flow-dependent term $\dot m\, c_p (T_{i-1} - T_i)$. With one identification run per branch, this effect cannot be separated from run-to-run variability.
 
 Two observations made after the data were analysed may help to read the outcome, but this study did not test them, and they remain hypotheses. First, the smooth-branch model underestimated $T_4$ by 0.4--0.6~\si{\celsius} on average, while the PRBS-branch model showed almost no bias. Its estimated power gain of the first stage was also lower ($g_1 = 0.55$ against 0.68). A bias of this size could account for a large part of its higher RMSE$_H$. Second, mask B kept the four heaters on for 13\% of the time, against 2\% for mask C. $T_4$ also varied more under mask B, with a standard deviation of about 3.7 against 2.0~\si{\celsius}. This difference could explain why mask B ended at the margin. Testing it requires more realisations of the same mask procedure.
 
-A practical reading would be that a smooth, less disruptive excitation could replace PRBS when identifying models for predictive control of collector fields. This remains a hypothesis. The study measured prediction error, not control performance (L1), and the outcome was partial. A closed-loop comparison of controllers built on each model, and a larger set of cloud realisations, are the tests that would address it. Likewise, the energy deficit with zero identified losses suggests losses or sensor offsets that these runs cannot separate. Its cause is not established.
+A practical reading would be that a smooth, less disruptive excitation could replace PRBS when identifying models for predictive control of collector fields. This remains a hypothesis. The study measured prediction error, not control performance, and the outcome was partial. A closed-loop comparison of controllers built on each model, and a larger set of cloud realisations, are the tests that would address it. Likewise, the energy deficit with zero identified losses suggests losses or sensor offsets that these runs cannot separate. Its cause is not established.
 
 \subsection{Limitations and scope}
 \label{sec:limitations}
 % [P8: borrador de Claude con los límites L1–L5 y la premisa S5 de P2/P3; revisado con las reglas de redacción del autor; pendiente de revisión del autor]
 The results hold for the bench, the operating range and the conditions tested. The following limits bound them.
 
-\textit{Prediction error, not control performance (L1).} C0 and C1 compare prediction errors 1000~s ahead. Equal prediction error does not imply equal performance of a model predictive controller built on each model \citep{Zhan2022}. No closed-loop test was performed.
+\textit{Prediction error, not control performance.} H1 and A1 compare prediction errors 1000~s ahead. Equal prediction error does not imply equal performance of a model predictive controller built on each model \citep{Zhan2022}. No closed-loop test was performed.
 
-\textit{One campaign and two cloud masks (L2).} The comparison rests on a single campaign, with one identification run per branch on one day and three validation replicates for each of two masks. The variability between identification runs, and the behaviour under other ambient conditions or campaigns, were not measured.
+\textit{One campaign and two cloud masks.} The comparison rests on a single campaign, with one identification run per branch on one day and three validation replicates for each of two masks. The variability between identification runs, and the behaviour under other ambient conditions or campaigns, were not measured.
 
-\textit{Inconclusive outcome for mask B (L3, measured).} For mask B the paired difference, $0.48 \pm 0.06$~\si{\celsius}, lies at the margin of 0.5~\si{\celsius}, and its interval includes values on both sides. C0 was neither supported nor refuted for that mask. Masks B and C were generated by the same procedure with different seeds. The partial outcome is therefore restricted to mask C as such, and it does not define a class of cloud patterns for which C0 holds.
+\textit{Inconclusive outcome for mask B (measured limit).} For mask B the paired difference, $0.48 \pm 0.06$~\si{\celsius}, lies at the margin of 0.5~\si{\celsius}, and its interval includes values on both sides. H1 was neither supported nor refuted for that mask. Masks B and C were generated by the same procedure with different seeds. The partial outcome is therefore restricted to mask C as such, and it does not define a class of cloud patterns for which H1 holds.
 
-\textit{Electric heaters instead of solar input (L4).} The heat input of the bench comes from switched electric heaters. The bench shares the bilinear structure of the collector-field models used for control \citep{Roca2008,Ampuno2019}. It has not been compared with a solar plant, and C0 is not claimed for one.
+\textit{Electric heaters instead of solar input.} The heat input of the bench comes from switched electric heaters. The bench shares the bilinear structure of the collector-field models used for control \citep{Roca2008,Ampuno2019}. It has not been compared with a solar plant, and H1 is not claimed for one.
 
-\textit{Absolute scale of the power (L5).} The current transmitters were calibrated against panel meters that are not certified. In the circuit of heater 2 the instruments differ by about $\pm 4.5\%$ in current, or $\pm 9\%$ in power. The power is measured at every sample, so its variation between samples and runs enters the models. A constant scale error per heater is absorbed by the gain $g_i$ and affects all models alike. It affects only absolute power values.
+\textit{Absolute scale of the power.} The current transmitters were calibrated against panel meters that are not certified. In the circuit of heater 2 the instruments differ by about $\pm 4.5\%$ in current, or $\pm 9\%$ in power. The power is measured at every sample, so its variation between samples and runs enters the models. A constant scale error per heater is absorbed by the gain $g_i$ and affects all models alike. It affects only absolute power values.
 
-\textit{Comparable conditions (premise S5).} The comparison assumes that the conditions not manipulated, namely ambient temperature, inlet temperature and initial state, are comparable across runs. The measured parity met its tolerances (Table~\ref{tab:parity}), but this premise has no independent support. Two differences between identification and validation are declared. The rest before the identification runs kept one heater on, whereas the validation runs started from all heaters off. This difference is confined to the discarded first 900~s. The validation runs also used one heater per electrical circuit, which raised the power with the four heaters on from about 5.1 to 6.0~kW. The power is a measured input of every model.
+\textit{Comparable conditions (unsupported premise).} The comparison assumes that the conditions not manipulated, namely ambient temperature, inlet temperature and initial state, are comparable across runs. The measured parity met its tolerances (Table~\ref{tab:parity}), but this premise has no independent support. Two differences between identification and validation are declared. The rest before the identification runs kept one heater on, whereas the validation runs started from all heaters off. This difference is confined to the discarded first 900~s. The validation runs also used one heater per electrical circuit, which raised the power with the four heaters on from about 5.1 to 6.0~kW. The power is a measured input of every model.
 
-\textit{Other limits.} Ambient temperature varied by about 0.5~\si{\celsius} within a run, so the response of the models to larger ambient changes was not tested. The loss coefficients $h_i$ reached zero in both branches. Losses to the ambient were therefore not identifiable from the identification runs, and the energy deficit appears in the gains $g_i$. The measured static gains were 86--91\% of the lossless values, and the cause of the deficit is not established (Supplementary Table~\ref{tab:s-energy}). The sensor offsets $b_i$ were fixed as constants, although they vary with flow rate by about 0.4--1.0~\si{\celsius} at 200~L/h. The validation flow command did not dwell at low flow rates, so C4 could not be evaluated. All results apply to flow commands of 200--400~L/h and binary heater power.
+\textit{Other limits.} Ambient temperature varied by about 0.5~\si{\celsius} within a run, so the response of the models to larger ambient changes was not tested. The loss coefficients $h_i$ reached zero in both branches. Losses to the ambient were therefore not identifiable from the identification runs, and the energy deficit appears in the gains $g_i$. The measured static gains were 86--91\% of the lossless values, and the cause of the deficit is not established (Supplementary Table~\ref{tab:s-energy}). The sensor offsets $b_i$ were fixed as constants, although they vary with flow rate by about 0.4--1.0~\si{\celsius} at 200~L/h. The validation flow command did not dwell at low flow rates, so E2 could not be evaluated. All results apply to flow commands of 200--400~L/h and binary heater power.
 
 % =====================================================================
 \section{Conclusions}
@@ -464,7 +555,7 @@ The results hold for the bench, the operating range and the conditions tested. T
 
 \begin{table}[htbp]
 \centering
-\caption{Daily current-calibration check (run K): difference between the current transmitter and the DIN meter, in \%, for each heater alone and with the four heaters on. Criterion: all eight comparisons within $\pm 5$\%. No E-set run was executed on a day before K was met.}
+\caption{Daily current-calibration check: difference between the current transmitter and the DIN meter, in \%, for each heater alone and with the four heaters on. Criterion: all eight comparisons within $\pm 5$\%. No other run was executed on a day before the check was met.}
 \label{tab:s-k}
 \footnotesize
 \begin{tabular}{llrrrrrrrrl}
@@ -497,7 +588,7 @@ r11 & v1.10 & 2.1 & 0.4 & 0.6 & 2.3 & 1.8 & 0.8 & 1.2 & 2.1 & Met \\
 \footnotesize
 \begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{Smooth (IS)} & \multicolumn{2}{c}{PRBS (IP)} \\
+ & \multicolumn{2}{c}{Smooth branch} & \multicolumn{2}{c}{PRBS branch} \\
 \cmidrule(lr){2-3} \cmidrule(lr){4-5}
 Stage $i$ & $C_i$ (kJ/K) & $g_i$ & $C_i$ (kJ/K) & $g_i$ \\
 \midrule
@@ -532,7 +623,7 @@ $Q_4$ & 2.7213 & 12 & 19.8 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Sensor offsets and energy balance from the zero-power and heated plateaus of the NL runs.}
+\caption{Sensor offsets and energy balance from the zero-power and heated plateaus of the fixed-flow runs.}
 \label{tab:s-energy}
 \footnotesize
 \begin{tabular}{lcccc}
@@ -560,30 +651,30 @@ Measured over lossless static gain & 0.86 & 0.90 & 0.91 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Pre-registration timeline: frozen versions of the experimental design (P5), with the E-set data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
+\caption{Pre-registration timeline: frozen versions of the experimental design, with the campaign data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
 \label{tab:s-prereg}
 \scriptsize
 \begin{tabular}{@{}L{0.9cm}L{2.4cm}L{4.0cm}L{3.3cm}@{}}
 \toprule
-Date & Version & Main change & E-set data existing \\
+Date & Version & Main change & Campaign data existing \\
 \midrule
 4 Nov & v1--v1.2 (06acae87, d9d430af, 66648d4b) & Initial design: claims, metric, decision rules, gates, $n_\mathrm{rep}$ & None \\
 25 Nov & v1.3 (2101e3a9) & Power measured at every sample from calibrated currents & None \\
 27 Nov & v1.4 (2e0a6883) & Daily K check against DIN meters; calibration of 27 Nov & K r1, r2 \\
-27 Nov & v1.5 (25c576c9) & Pilot P and PS run 2 redefined & K r1, r2 \\
-30 Nov & v1.6 (e274085d) & Analysis of the NL runs (C7) fully specified & K r1, r2 \\
-1 Dec & v1.7 (4a3934ad) & Time window, NL split into three runs, external-cut rule & K r3--r5; NL attempt 1 (INV) \\
-3 Dec & v1.8 (c567077d) & Measured $T_\mathrm{amb}$ as model input; fixed sensor offsets & + K r6, NL, IS, IP (identification); no validation \\
+27 Nov & v1.5 (25c576c9) & Pilot runs redefined & K r1, r2 \\
+30 Nov & v1.6 (e274085d) & Analysis of the fixed-flow runs (A3) fully specified & K r1, r2 \\
+1 Dec & v1.7 (4a3934ad) & Time window, fixed-flow test split into three runs, external-cut rule & K r3--r5; first fixed-flow attempt (INV) \\
+3 Dec & v1.8 (c567077d) & Measured $T_\mathrm{amb}$ as model input; fixed sensor offsets & + K r6, fixed-flow runs, IS, IP (identification); no validation \\
 3 Dec & Models frozen (d0299c04) & Estimation of the three models; no refit afterwards & No validation \\
 6 Dec & v1.9 (2bfab2f7) & Rest with all heaters off & + VB r1 attempt 1 (INV, not analysed) \\
 6 Dec & v1.10 (b3768263) & One heater per electrical circuit & + VB r1 attempt 2 (INV, not analysed) \\
 6--8 Dec & -- & Validation runs (VB r1--r3, VC r1--r3) & -- \\
 9 Dec & v1.11 (b47e54d9) & Aggregation of gate V5 clarified & Validation complete, no metric computed \\
-9 Dec & Scripts fixed (09e6d222, 69b82e90) & V5 and C0/C1 evaluation scripts, tested on identification data only & Validation read once afterwards \\
+9 Dec & Scripts fixed (09e6d222, 69b82e90) & V5 and H1/A1 evaluation scripts, tested on identification data only & Validation read once afterwards \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\raggedright\footnotesize Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
+\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; r, replicate. Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
 % Fuente: P5_Diseno.md (historial), estado.json (versiones_previas, SHA-256) y bitácora.
 \end{table}
 

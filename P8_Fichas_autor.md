@@ -5,6 +5,8 @@ Estas fichas reúnen los hechos, las cifras exactas y las restricciones. **El te
 
 Preparadas por Claude el 2026-12-09.
 
+**Etiquetas del artículo (usar estas en el Resumen, los highlights y las Conclusiones):** C0 = **H1**, C1 = **A1**, C2 = **A2**, C7 = **A3**, C3 = **E1**, C4 = **E2** (Tabla 1 del manuscrito). Los límites van con su título descriptivo, sin L#. Las corridas, con nombre descriptivo (smooth/PRBS identification run, validation runs, fixed-flow runs, daily current check).
+
 ---
 
 ## 1. Resumen (Abstract)

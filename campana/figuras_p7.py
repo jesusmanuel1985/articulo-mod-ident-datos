@@ -249,7 +249,7 @@ def f4():
     ax.set_ylim(0, 1.45)
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1)
     letra(ax, "(a)", dentro=True)
-    etiq = {g: ("supported" if c0[g]["desenlace"] == "sostenido" else "inconclusive (L3)") for g in "BC"}
+    etiq = {g: ("supported" if c0[g]["desenlace"] == "sostenido" else "inconclusive") for g in "BC"}
     bosque(ax2, {g: np.array(c0[g]["d_j"]) for g in "BC"}, {g: c0[g]["d_media"] for g in "BC"},
            {g: c0[g]["u_comb"] for g in "BC"}, c0["B"]["m"],
            {g: f"{c0[g]['d_media']:.2f} ± {c0[g]['u_comb']:.2f} °C: {etiq[g]}" for g in "BC"}, (-0.05, 0.75),
