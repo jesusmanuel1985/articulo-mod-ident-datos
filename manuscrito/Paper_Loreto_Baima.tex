@@ -108,13 +108,13 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
     \node[text width=#6-0.25cm, align=center, font=\scriptsize] at ($(#1.center)+(0,-\hb/2)$) {#5};
   }
   \def\W{4.9cm} \def\x{0}
-  \mblock{design}{(\x,0)}{cdist}{1\enspace Frozen design}{Claims of Table~\ref{tab:claims}, error index, decision rules, validity gates and replicates}{\W}{1.25cm}{4 Nov}
-  \mblock{nl}{(\x,-1.8)}{cctrl}{2\enspace Fixed-flow runs}{200, 400 and 300~L/h, four heaters switched together, to test whether the gain falls with flow (A3)}{\W}{1.25cm}{2 Dec}
-  \mblock{ident}{(\x,-3.45)}{cctrl}{3\enspace Identification runs}{Smooth and PRBS flow commands, same mask A, same day. The smooth command is checked against its definition (A2)}{\W}{1.25cm}{2 Dec}
-  \mblock{est}{(\x,-5.1)}{cdist}{4\enspace Model estimation, frozen}{Bilinear model from each branch and FOPDT model from the PRBS run, with parameter intervals (E1)}{\W}{1.25cm}{3 Dec}
-  \mblock{val}{(\x,-6.75)}{cctrl}{5\enspace Validation runs}{Masks B and C, three replicates each, on alternating days, with a recorded PI command replayed in open loop}{\W}{1.25cm}{6--8 Dec}
-  \node[diamond, aspect=2.6, draw=cctrl, line width=0.6pt, fill=cctrl!7, inner sep=0.4pt, font=\scriptsize, align=center] (v5) at (\x,-8.45) {6\enspace V5 met in\\both masks?};
-  \mblock{eval}{(\x,-10.15)}{ceval}{7\enspace Evaluation}{Rules of Table~\ref{tab:claims} applied once to the paired differences per mask, for H1 and A1, and to E2}{\W}{1.25cm}{9 Dec}
+  \mblock{design}{(\x,0)}{cdist}{(1)\enspace Frozen design}{Claims of Table~\ref{tab:claims}, error index, decision rules, validity gates and replicates}{\W}{1.25cm}{4 Nov}
+  \mblock{nl}{(\x,-1.8)}{cctrl}{(2)\enspace Fixed-flow runs}{200, 400 and 300~L/h, four heaters switched together, to test whether the gain falls with flow (A3)}{\W}{1.25cm}{2 Dec}
+  \mblock{ident}{(\x,-3.45)}{cctrl}{(3)\enspace Identification runs}{Smooth and PRBS flow commands, same mask A, same day. The smooth command is checked against its definition (A2)}{\W}{1.25cm}{2 Dec}
+  \mblock{est}{(\x,-5.1)}{cdist}{(4)\enspace Model estimation, frozen}{Bilinear model from each branch and FOPDT model from the PRBS run, with parameter intervals (E1)}{\W}{1.25cm}{3 Dec}
+  \mblock{val}{(\x,-6.75)}{cctrl}{(5)\enspace Validation runs}{Masks B and C, three replicates each, on alternating days, with a recorded PI command replayed in open loop}{\W}{1.25cm}{6--8 Dec}
+  \node[diamond, aspect=2.6, draw=cctrl, line width=0.6pt, fill=cctrl!7, inner sep=0.4pt, font=\scriptsize, align=center] (v5) at (\x,-8.45) {(6)\enspace V5 met in\\both masks?};
+  \mblock{eval}{(\x,-10.15)}{ceval}{(7)\enspace Evaluation}{Rules of Table~\ref{tab:claims} applied once to the paired differences per mask, for H1 and A1, and to E2}{\W}{1.25cm}{9 Dec}
   % lateral: condiciones de cada corrida, con llave sobre las corridas
   \def\Ws{1.95cm} \def\xs{-3.75}
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
@@ -147,7 +147,7 @@ The procedure followed seven steps, summarized in Fig.~\ref{fig:method}. The des
   \node[sec] at (val.south east) {Sec.~\ref{sec:protocol}};
   \node[sec] at (eval.south east) {Sec.~\ref{sec:metric}};
 \end{tikzpicture}
-\caption{Procedure of the study, in seven numbered steps with the dates of 2026 on which they took place. Steps 1 and 4 are design and analysis steps (blue), steps 2, 3 and 5 are bench runs (orange), step 6 is the gate on the reference model and step 7 is the evaluation (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5.}
+\caption{Procedure of the study, in seven numbered steps with the dates of 2026 on which they took place. Steps (1) and (4) are design and analysis steps (blue), steps (2), (3) and (5) are bench runs (orange), step (6) is the gate on the reference model and step (7) is the evaluation (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5.}
 \label{fig:method}
 \end{figure}
 
