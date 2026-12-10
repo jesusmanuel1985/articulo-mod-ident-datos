@@ -91,13 +91,14 @@ def parametros():
                 v, (lo, hi) = b["parametros"][nom], b["bootstrap"]["ic95"][nom]
                 cel.append(f"{v:.{d}f} [{lo:.{d}f}, {hi:.{d}f}]")
         print(f"{i} & " + " & ".join(cel) + " \\\\")
-    print(f"% retardo d: suave {m['bilineal_suave']['retardo_s']} s, PRBS {m['bilineal_prbs']['retardo_s']} s; "
+    print(f"% retardo θ: suave {m['bilineal_suave']['retardo_s']} s, PRBS {m['bilineal_prbs']['retardo_s']} s; "
           f"h_i en cota 0: suave {m['bilineal_suave']['en_cota']}, PRBS {m['bilineal_prbs']['en_cota']}")
     fo = m["fopdt_prbs"]
     print("% --- S-T2 (FOPDT) ---")
     for c in ("caudal", "Q1", "Q2", "Q3", "Q4"):
         k = fo["parametros"]["K_caudal_C_por_L_h" if c == "caudal" else f"K_{c}_C_por_kW"]
-        print(f"{c} & {k:.4f} & {fo['parametros'][f'tau_{c}_s']:.0f} & {fo['retardos_s'][c]:.1f} \\\\")
+        dec = 4 if c == "caudal" else 2              # caudal: 3 cifras significativas; potencias: 2 decimales, como en el texto
+        print(f"{c} & {k:.{dec}f} & {fo['parametros'][f'tau_{c}_s']:.0f} & {fo['retardos_s'][c]:.1f} \\\\")
     print(f"% punto de operación IP: {fo['punto_operacion_IP']}")
 
 

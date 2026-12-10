@@ -325,7 +325,7 @@ ID & Statement & Status & Decision rule & Result \\
 \midrule
 H1 & The bilinear model identified with the smooth flow command predicts $T_4$ 1000~s ahead with an RMSE$_H$ no larger than $\max(1.5 R_p,\, R_p + 0.5~\si{\celsius})$ & Confirmatory & Per mask, supported if $\bar d + u_\mathrm{comb} \le m$; masks combined as in Section~\ref{sec:metric} & Fig.~\ref{fig:c0} \\
 A1 & The bilinear model identified with PRBS predicts $T_4$ 1000~s ahead with a lower RMSE$_H$ than a FOPDT model identified with the same data & Confirmatory & Per mask, supported if $\bar d_1 + u_\mathrm{comb} < 0$ & Fig.~\ref{fig:c1}b \\
-A2 & The smooth command changes by at most 2~L/h per second, has jumps of at least 100~L/h and values within 200--400~L/h & Confirmatory & Checked on the command file & Fig.~\ref{fig:signals}a \\
+A2 & The smooth command changes by at most 2~L/h per second, has jumps of at least 100~L/h and values within 200--400~L/h & Confirmatory & Checked on the command file & Fig.~\ref{fig:signals}b \\
 A3 & The static power-to-$T_4$ gain decreases with flow rate, with $G(200)/G(400) \ge 1.5$ & Confirmatory & Lower bound of the expanded interval above 1.5 and $G$ decreasing & Fig.~\ref{fig:nl} \\
 E1 & The heat capacities $C_i$ identified in both branches do not differ beyond their uncertainty & Exploratory & 95\% bootstrap intervals overlap & Fig.~\ref{fig:c3} \\
 E2 & The error of the smooth-branch model is larger at low flow rates than at high flow rates & Exploratory & RMSE$_H$ at 200--267~L/h larger than at 333--400~L/h & Section~\ref{sec:c0} \\
@@ -350,7 +350,7 @@ For H1, $d_j = \mathrm{RMSE}_{H,j}(\text{smooth}) - \mathrm{RMSE}_{H,j}(\text{PR
 u_\mathrm{comb} = \sqrt{u_A^2 + u_B^2}, \qquad u_A = \frac{\sigma_d}{\sqrt{3}}, \qquad u_B = \left|\frac{\bar e_s}{R_s} - \frac{\bar e_p}{R_p}\right| u_T,
 \label{eq:ucomb}
 \end{equation}
-where $\sigma_d$ is the standard deviation of $d_j$ and $u_T = 0.15/\sqrt{3}$~\si{\celsius} is the standard uncertainty of the PT100, taken as a uniform distribution within its accuracy. The term $u_A$ captures the spread between replicates. The term $u_B$ captures a possible constant bias of the $T_4$ sensor. Such a bias shifts the errors of both models alike, so its effect on each RMSE$_H$ depends on the ratio of the mean error $\bar e$ to the RMSE$_H$ $R$ of that model, and it largely cancels in the difference. A standard uncertainty is the standard deviation attributed to an estimate.
+where $\sigma_d$ is the standard deviation of $d_j$ and $u_T = 0.15/\sqrt{3}$~\si{\celsius} is the standard uncertainty of the PT100, taken as a uniform distribution within its accuracy. The term $u_A$ captures the spread between replicates. The term $u_B$ captures a possible constant bias of the $T_4$ sensor. Such a bias shifts the errors of both models alike, so its effect on each RMSE$_H$ depends on the ratio of the mean error $\bar e$ to the RMSE$_H$ $R$ of that model. Its effect on the difference is small when both models have similar ratios, and it grows when their mean errors have opposite signs. A standard uncertainty is the standard deviation attributed to an estimate.
 
 H1 is a non-inferiority claim. It does not require the smooth-branch model to be as good as the PRBS-branch model, only not worse than it by more than a margin fixed in advance. The margin is $M = \max(1.5\,R_p,\, R_p + 0.5~\si{\celsius})$, so the allowed excess is $m = M - R_p$. The relative term allows the smooth-branch model to be up to 50\% worse, a degradation judged acceptable for a model used by a predictive controller, whose feedback corrects slow level errors. The absolute floor of 0.5~\si{\celsius} keeps the margin above the noise of the experiment when the reference is very good. It is about three times the sensor accuracy and four times the repeatability of $T_4$ measured in the pilot. Per mask, H1 is inconclusive if $\sigma_d > m/2$, because the replicates then disagree too much to decide. Below this limit, $u_A = \sigma_d/\sqrt 3$ is less than a third of $m$. Otherwise it is supported if $\bar d + u_\mathrm{comb} \le m$, refuted if $\bar d - u_\mathrm{comb} > m$ and inconclusive in between. Each mask is evaluated separately, because the outcome may depend on the sequence of clouds. The two masks then combine as follows.
 \begin{itemize}
@@ -464,7 +464,7 @@ As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow 
 \end{figure}
 
 \label{sec:c2}
-The smooth command applied in the smooth identification run, plotted in Fig.~\ref{fig:signals}a, changes by at most 1.8~L/h per second, against the limit of 2~L/h per second. Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. A2 holds.
+The smooth command applied in the smooth identification run, plotted in Fig.~\ref{fig:signals}b, changes by at most 1.8~L/h per second, against the limit of 2~L/h per second. Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. A2 holds.
 
 \subsection{Identified models (E1)}
 \label{sec:identified}
@@ -501,17 +501,17 @@ Stage $i$ & $C_i$ (kJ/K) & $g_i$ & $C_i$ (kJ/K) & $g_i$ \\
 Input channel & Gain & $\tau$ (s) & Delay (s) \\
 \midrule
 Flow (\si{\celsius\per(\liter\per\hour)}) & $-$0.0275 & 107 & 24.2 \\
-$Q_1$ (\si{\celsius\per\kilo\watt}) & 1.8982 & 16 & 123.2 \\
-$Q_2$ & 2.7062 & 51 & 94.6 \\
-$Q_3$ & 2.5372 & 54 & 37.4 \\
-$Q_4$ & 2.7213 & 12 & 19.8 \\
+$Q_1$ (\si{\celsius\per\kilo\watt}) & 1.90 & 16 & 123.2 \\
+$Q_2$ & 2.71 & 51 & 94.6 \\
+$Q_3$ & 2.54 & 54 & 37.4 \\
+$Q_4$ & 2.72 & 12 & 19.8 \\
 \bottomrule
 \end{tabular}
 \par\smallskip
 \raggedright\footnotesize Power gains in \si{\celsius\per\kilo\watt}. No parameter reached its bounds.
 \end{table}
 
-Figure~\ref{fig:c3} shows that the 95\% bootstrap intervals of the four heat capacities overlap between the two branches, and Table~\ref{tab:s-bil} lists their values. E1, an exploratory claim, is therefore supported. The intervals of the smooth branch are wider. For $C_1$, the interval is 8.7--18.5~kJ/K for the smooth branch and 10.9--14.2~kJ/K for the PRBS branch.
+Figure~\ref{fig:c3} shows that the 95\% bootstrap intervals of the four heat capacities overlap between the two branches, and Table~\ref{tab:s-bil} lists their values. The intervals overlap for all four heat capacities, as E1, an exploratory claim, anticipated. The intervals of the smooth branch are wider. For $C_1$, the interval is 8.7--18.5~kJ/K for the smooth branch and 10.9--14.2~kJ/K for the PRBS branch.
 
 \begin{figure}[htbp]
 \centering
@@ -531,17 +531,17 @@ The FOPDT model identified with the same data had a mean RMSE$_H$ of 1.15~\si{\c
 \centering
 % Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
 \includegraphics{F3_referencia_C1.pdf}
-\caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$; circles are the replicates; A1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
+\caption{Quality of the reference model and comparison with a linear model, 1000~s ahead. (a) RMSE$_H$ of the bilinear model identified with PRBS, the FOPDT model identified with the same data, and persistence ($\hat T_4(t+H) = T_4(t)$), per validation mask. Bars are means of three replicates, shown as circles, with $\pm 1$ standard deviation. FIT$_H$ refers to the bilinear model. (b) Paired difference $\bar d_1$ between the bilinear and FOPDT models with $\pm u_\mathrm{comb}$. Circles are the replicates. A1 is supported if $\bar d_1 + u_\mathrm{comb} < 0$.}
 \label{fig:c1}
 \end{figure}
 
-\subsection{Is the smooth-branch model nearly as good as the PRBS-branch model? Masks B and C (H1, E2)}
+\subsection{Non-inferiority of the smooth-branch model, masks B and C (H1, E2)}
 \label{sec:c0}
-The smooth-branch model had a mean RMSE$_H$ of 1.06~\si{\celsius} for mask B and 0.87~\si{\celsius} for mask C. The PRBS-branch model had 0.58 and 0.57~\si{\celsius}, as Fig.~\ref{fig:c0}a and Table~\ref{tab:rmse} show. With these values the absolute term sets the margin, $M = R_p + 0.5$~\si{\celsius}, that is 1.08 and 1.07~\si{\celsius}, so $m = 0.5$~\si{\celsius} for both masks. The spread of the paired differences between replicates, $\sigma_d = 0.06$ and 0.17~\si{\celsius}, is below $m/2 = 0.25$~\si{\celsius} in both masks.
+H1 is a non-inferiority claim, which means that the smooth-branch model does not have to predict as well as the PRBS-branch model. It only has to stay within a margin of the PRBS-branch error that was fixed in advance. The smooth-branch model had a mean RMSE$_H$ of 1.06~\si{\celsius} for mask B and 0.87~\si{\celsius} for mask C. The PRBS-branch model had 0.58 and 0.57~\si{\celsius}, as Fig.~\ref{fig:c0}a and Table~\ref{tab:rmse} show. With these values the absolute term sets the margin, $M = R_p + 0.5$~\si{\celsius}, that is 1.08 and 1.07~\si{\celsius}, so $m = 0.5$~\si{\celsius} for both masks. The spread of the paired differences between replicates, $\sigma_d = 0.06$ and 0.17~\si{\celsius}, is below $m/2 = 0.25$~\si{\celsius} in both masks.
 
 For mask C, the paired difference was $\bar d = 0.30 \pm 0.12$~\si{\celsius}, with replicates of 0.29, 0.47 and 0.13~\si{\celsius}. The upper end, $\bar d + u_\mathrm{comb} = 0.42$~\si{\celsius}, does not exceed $m$, so H1 is supported for mask C. For mask B, $\bar d = 0.48 \pm 0.06$~\si{\celsius}, with replicates of 0.53, 0.49 and 0.42~\si{\celsius}. Its upper end, 0.54~\si{\celsius}, exceeds $m$, and its lower end, 0.41~\si{\celsius}, does not. As Fig.~\ref{fig:c0}b shows, the interval crosses the margin, so H1 is inconclusive for mask B. By the combination rule fixed in advance, H1 is partially supported and restricted to mask C. The outcome for mask B is a measured limit of H1, which Section~\ref{sec:limitations} discusses.
 
-The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C. The PRBS-branch model had $+0.06$ and $+0.16$~\si{\celsius}, as listed in Table~\ref{tab:rmse}.
+The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B and $-0.40$~\si{\celsius} for mask C. The PRBS-branch model had $+0.06$ and $+0.16$~\si{\celsius}, as listed in Table~\ref{tab:rmse}. A negative mean error means that the model predicted $T_4$ too low on average.
 
 Figure~\ref{fig:series} shows the predictions of the three models against the measured $T_4$ for one replicate per mask. The PRBS-branch model follows the measurement, with an RMSE$_H$ of 0.58 and 0.57~\si{\celsius} in these two replicates. The FOPDT model shows larger excursions than the measurement after several changes of flow and heater state. The smooth-branch model lies below the measurement in several intervals of both replicates, in line with its negative mean error.
 
@@ -551,7 +551,7 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 \centering
 % Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
 \includegraphics{F4_C0.pdf}
-\caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-specified rule supports H1 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
+\caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask. Bars are means of three replicates, shown as circles, with $\pm 1$ standard deviation. Dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}. Circles are the replicates. The pre-specified rule supports H1 if $\bar d + u_\mathrm{comb} \le m$. The rule holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
 \label{fig:c0}
 \end{figure}
 
@@ -565,7 +565,7 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 
 \begin{table}[htbp]
 \centering
-\caption{Prediction error 1000~s ahead per validation replicate. RMSE$_H$, $s(T_4)$ and mean errors in \si{\celsius}; FIT$_H$ of the bilinear-PRBS model in \%; mean error is prediction minus measurement.}
+\caption{Prediction error 1000~s ahead per validation replicate. RMSE$_H$, $s(T_4)$ and mean errors are in \si{\celsius}, and FIT$_H$ of the bilinear-PRBS model is in \%. The mean error is prediction minus measurement.}
 \label{tab:rmse}
 \footnotesize
 \begin{tabular}{llcccccccc}
