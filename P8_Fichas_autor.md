@@ -5,7 +5,7 @@ Estas fichas reúnen los hechos, las cifras exactas y las restricciones. **El te
 
 Preparadas por Claude el 2026-12-09.
 
-**Etiquetas del artículo (usar estas en el Resumen, los highlights y las Conclusiones):** C0 = **H1**, C1 = **A1**, C2 = **A2**, C7 = **A3**, C3 = **E1**, C4 = **E2** (Tabla 1 del manuscrito). Los límites van con su título descriptivo, sin L#. Las corridas, con nombre descriptivo (smooth/PRBS identification run, validation runs, fixed-flow runs, daily current check).
+**Etiquetas del artículo (usar estas en el Resumen, los highlights y las Conclusiones):** C0 = **H1**, C1 = **A1**, C2 = **A2**, C7 = **A3**, C3 = **E1**, C4 = **E2** (Tabla 1 del manuscrito). Extensión: **H1x**, **A1x**, **E3x**, **E4x**, y la compuerta V5x. Los límites van con su título descriptivo, sin L#. Las corridas, con nombre descriptivo (smooth/PRBS identification run, validation runs, fixed-flow runs, daily current check).
 
 ---
 
@@ -53,32 +53,64 @@ La mayoría de las revistas de Elsevier los piden: 3 a 5 frases de hasta unos 85
 - Mencionar el límite principal (L1 y L3).
 - No presentar como conclusión la implicación práctica (I6) ni las explicaciones del resultado de B (I4, I5). Si se nombra el trabajo futuro (lazo cerrado con MPC, más realizaciones de nubes), debe ir como trabajo futuro, no como hallazgo.
 
-## 3. Declaración de transparencia (Métodos, §2.7)
+## 3. Pre-specification and deviations (Métodos, §2.9)
 
-R13 exige cuatro elementos: la etiqueta de cada claim, los datos vistos y el anclaje en modo B, las fechas del diseño frente a la adquisición y el uso de IA.
+Actualizada por Claude el 2026-12-10 con las etiquetas del artículo, el término decidido y la extensión. **El texto lo redacta el autor** (R13 de P8, no delegable).
 
-**Etiquetas:** C0, C1, C2 y C7 son confirmatorios; C3 y C4 son exploratorios. C0 tiene la misma etiqueta que H0 (confirmatoria).
+R13 exige: el estatus de cada claim, los datos vistos al fijar las reglas, las fechas del diseño frente a la adquisición y las desviaciones. El uso de IA va en su propia declaración (sección 4).
 
-**Modo:** A (campaña principal). Ningún dato de validación existía al formular los claims ni al fijar las reglas. No aplica el anclaje de modo B.
+### 3.1 Término `[AUTOR, 2026-12-10]`
 
-**Fechas** (Tabla S3):
+Usar **«pre-specified»** o frases como «rules fixed before the data were acquired». No usar «pre-registered»: **no hubo registro externo** (OSF u otro). §2.9 debe decirlo explícitamente; esa frase es la que hace honesto el término. Datos para decirlo:
+- Las versiones del diseño se congelaron con fecha y hash SHA-256, y se guardan en control de versiones desde el 13-11-2026. v1–v1.2 (4-11) son anteriores al primer commit; sus hashes están en la Tabla S3.
+- Publicación del historial: pendiente de decisión (ver 3.6).
+
+### 3.2 Estatus de cada claim (Tabla 1)
+
+| Bloque | Confirmatorios | Exploratorios |
+| --- | --- | --- |
+| Estudio principal (máscaras B y C) | H1, A1, A2, A3 | E1, E2 |
+| Extensión (máscaras D–J y L) | H1x, A1x | E3x, E4x |
+
+Compuertas, que no son claims: V5 (calidad de la referencia, antes de H1) y V5x (lo mismo en la extensión).
+
+### 3.3 Datos vistos al fijar las reglas
+
+- **Estudio principal (modo A).** Ningún dato de validación existía al fijar los claims, el índice y las reglas (P5 v1, 4-11). Los modelos se congelaron el 3-12; la validación se adquirió del 6 al 8-12; los scripts de V5 y de H1/A1 se fijaron el 9-12, probados solo con datos de identificación, y luego leyeron la validación una sola vez.
+- **Cambio de estructura del modelo con datos de identificación a la vista (desviación 4, v1.8, 3-12).** La temperatura ambiente pasó de parámetro estimado a entrada medida, y los desfases b_i se fijaron de antemano. Se decidió **después de una prueba del código de estimación con IS e IP**, en la que la T_amb estimada se fue a la cota de 0 °C (con 23–24 °C medidos). Fue antes de estimar los modelos definitivos y antes de adquirir la validación. Conviene decirlo tal cual: el cambio vio datos de identificación, no de validación.
+- **Extensión.** Se diseñó **después de ver el resultado de H1 en B y C** (evaluación del 9-12), motivada por el desenlace no concluyente de B. Sus reglas se congelaron el 10-12 (P5-X v1, y v1.1 el mismo día por el nombre de la máscara L), antes de generar sus máscaras y de adquirir cualquiera de sus corridas. E3x y E4x ponen a prueba, con datos nuevos, dos explicaciones que surgieron del Estudio 1; por eso son exploratorios.
+
+### 3.4 Fechas (Tabla S3)
 
 | Hito | Fecha |
 | --- | --- |
-| H0 v1 (P0 cerrada) | 2026-11-02 |
-| P1 (búsqueda ejecutada y cerrada) | 2026-11-03 |
-| P5 v1 congelada (claims, métrica, reglas, compuertas, n_rep) | 2026-11-04 |
-| Primera corrida del E-set (K r1) | 2026-11-27 |
-| Identificación (IS, IP) y NL | 2026-12-02 |
-| Modelos congelados | 2026-12-03 |
+| H1 formulada (P0) | 2026-11-02 |
+| Búsqueda bibliográfica cerrada (P1) | 2026-11-03 |
+| Diseño v1 congelado (claims, índice, reglas, compuertas, réplicas) | 2026-11-04 |
+| Primera corrida de la campaña (K r1) | 2026-11-27 |
+| Corridas de caudal fijo, identificación IS e IP | 2026-12-02 |
+| v1.8 (T_amb medida, b_i fijos) y modelos congelados | 2026-12-03 |
 | Validación (VB r1–r3, VC r1–r3) | 2026-12-06 a 2026-12-08 |
-| P5 v1.11 (precisiones de V5) y scripts de V5 y de C0/C1 fijados | 2026-12-09, antes de leer la validación |
+| v1.11 y scripts de V5 y H1/A1 fijados | 2026-12-09, antes de leer la validación |
+| Evaluación de V5, H1, A1, E1, E2 | 2026-12-09 |
+| Diseño de la extensión congelado (P5-X v1.1, SHA-256 `b9cc428b…`) | 2026-12-10 |
+| Máscaras D–J y L generadas; script `evaluar_extension.py` fijado (`05bf88c3…`), probado solo con B y C | 2026-12-10 |
+| Corridas de la extensión | desde 2026-12-14 (por completar) |
 
-**Desviaciones declaradas:** las cinco de la Tabla 1, más el horario de IS y el de VC r1. Ninguna cambió una compuerta, una regla ni los datos de una corrida válida.
+**Pendiente (Claude):** la Tabla S3 del manuscrito aún no tiene las filas de la extensión. Se agregan con las fechas reales al terminar las corridas.
 
-**Cómo describir el preregistro (honestidad):** las versiones se registraron en un sistema de control de versiones desde el 13‑11; v1–v1.2 (4‑11) son anteriores al primer commit. **No hubo registro externo** (OSF u otro) antes de adquirir los datos. Redacción sugerida, para que el autor la decida: «design versions frozen and tracked in version control» y no «pre-registered» en el sentido de un registro público.
+### 3.5 Desviaciones
 
-**Uso de IA:** ver la sección 4.
+- **Las cinco de la Tabla 2:** (1) el primer intento de caudal fijo no consume N; (2) regla de corte externo; (3) caudal fijo en tres corridas; (4) estructura del modelo (ver 3.3); (5) VB r1 intento 2 no consume N.
+- **Horario:** IS terminó 17 min y VC r1 36 min después de la ventana diaria, que no es una compuerta.
+- **Protocolo antes de los datos:** el contraste de las tolerancias con ensayos previos llevó a correr IS e IP seguidas (§2.8). No es una desviación, porque ocurrió antes de adquirir datos, pero muestra cómo se ajustó el diseño.
+- Ninguna desviación cambió una compuerta, una regla de decisión ni los datos de una corrida válida.
+- **Extensión:** las desviaciones que ocurran se agregan aquí y en la Tabla 2.
+
+### 3.6 Decisiones pendientes del autor
+
+- Publicación del historial de git: filtrado (sin los PDF de editoriales, la tesis de Loreto ni las exportaciones de bases de datos) o solo los diseños congelados y los scripts con sus hashes. Mientras tanto, el repositorio de GitHub debe seguir privado.
+- Registro de la extensión en OSF antes del 14-12: daría a esa parte una fecha certificada por un tercero.
 
 ## 4. Registro de uso de IA (para la declaración de Elsevier)
 
