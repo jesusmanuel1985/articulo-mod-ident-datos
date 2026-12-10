@@ -61,7 +61,7 @@ R13 exige cuatro elementos: la etiqueta de cada claim, los datos vistos y el anc
 
 **Modo:** A (campaña principal). Ningún dato de validación existía al formular los claims ni al fijar las reglas. No aplica el anclaje de modo B.
 
-**Fechas** (Tabla S5):
+**Fechas** (Tabla S3):
 
 | Hito | Fecha |
 | --- | --- |

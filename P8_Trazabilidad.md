@@ -2,7 +2,7 @@
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: parcial — 2026-12-09** (figuras renumeradas tras agregar el esquema del banco como Fig. 2). Cubre Introducción, Métodos, Resultados y Discusión. Faltan Resumen, highlights, Conclusiones y la declaración de transparencia, que redacta el autor. Elaborada por Claude a partir del texto compilado. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: parcial — 2026-12-09; pendiente de regenerar tras la reestructuración del 2026-12-10 y los resultados de la extensión** (secciones, tablas y figuras renumeradas: ver P7 v1.5). (figuras renumeradas tras agregar el esquema del banco como Fig. 2). Cubre Introducción, Métodos, Resultados y Discusión. Faltan Resumen, highlights, Conclusiones y la declaración de transparencia, que redacta el autor. Elaborada por Claude a partir del texto compilado. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
 
@@ -38,7 +38,7 @@ Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto
 | §2.5 ¶2 | V5 / E4 | — | met. | Compuerta V5 |
 | §2.5 ¶3 | C0 | Eq. (3); GUM 2008 | met. | u_comb, margen justificado, regla y combinación |
 | §2.5 ¶4 | C1, C7, C3 | — | met. | Reglas de los demás claims |
-| §2.5 ¶5 | C0, C1, V5 | Tabla S5 | met. | Diseño congelado; scripts fijados antes de leer la validación |
+| §2.5 ¶5 | C0, C1, V5 | Tabla S3 | met. | Diseño congelado; scripts fijados antes de leer la validación |
 | §2.6 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8) |
 | §2.6 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias (por confirmar con el autor) |
 | §2.7 | — | — | **pendiente** | Declaración de transparencia: la redacta el autor (R13) |
