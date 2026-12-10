@@ -76,9 +76,9 @@ Identifying such a model on the real plant is costly, and the cost grows with th
 
 Input signals with limited move sizes, designed to be plant-friendly, reduce the disturbance that identification causes \citep{Braun2002,Rivera2009}. Models identified from normal-operation data or from low-perturbation excitation have matched or outperformed those identified with abrupt excitation such as a pseudo-random binary sequence, PRBS \citep{Bagle2026,Larsson2015}. In both cases, however, the models were linear in the input. Solar thermal fields cannot rely on that evidence, because their model is bilinear in the flow. This creates a tension that linear systems do not have. A smooth command changes the flow slowly and therefore explores fewer distinct flow levels during the test. It may thus identify the flow-dependent gain, dynamics and delay less well than PRBS does, although these are the very features that justify the bilinear model. Recent input design for nonlinear identification, in contrast, deliberately spreads the excitation over the operating range \citep{Kiss2024,Heinz2017}. Whether plant-friendliness and an accurate bilinear model can be obtained together is an open question. To our knowledge, no previous work has compared a low-order bilinear model identified with a designed smooth flow excitation against the same model identified with PRBS, in the same system with manipulated flow and under the same disturbances. Such a comparison should evaluate the prediction error at the horizon of the predictive controller, with a non-inferiority criterion fixed in advance.
 
-This work makes that comparison, and it runs it as a pre-registered test rather than as a retrospective analysis. The stakes reach beyond the bench. If the smooth excitation proves non-inferior, gentle commands suffice for the bilinear dynamics. This result would then be a step toward an identification methodology for larger and slower plants, such as a solar tower field. There, experiments cost more, interrupt operation longer, and cannot be repeated at will \citep{GroteRamm2024,Soto2026}. If it does not, the methodology must be revised before the next step is taken.
+This work makes that comparison, and it runs it as a test whose rules were fixed before the data were acquired, rather than as a retrospective analysis. The stakes reach beyond the bench. If the smooth excitation proves non-inferior, gentle commands suffice for the bilinear dynamics. This result would then be a step toward an identification methodology for larger and slower plants, such as a solar tower field. There, experiments cost more, interrupt operation longer, and cannot be repeated at will \citep{GroteRamm2024,Soto2026}. If it does not, the methodology must be revised before the next step is taken.
 
-Section~\ref{sec:methods} describes the bench, the models, the protocol and the claims tested, together with the decision rules fixed in advance. Section~\ref{sec:results} reports the comparison, first for the two original cloud masks and then for eight additional masks of a pre-registered extension. Section~\ref{sec:discussion} discusses what the result means for the next step toward larger plants, and Section~\ref{sec:conclusions} closes the paper.
+Section~\ref{sec:methods} describes the bench, the models, the protocol and the claims tested, together with the decision rules fixed in advance. Section~\ref{sec:results} reports the comparison, first for the two original cloud masks and then for eight additional masks of a pre-specified extension. Section~\ref{sec:discussion} discusses what the result means for the next step toward larger plants, and Section~\ref{sec:conclusions} closes the paper.
 
 % =====================================================================
 \section{Methods}
@@ -156,7 +156,7 @@ The procedure followed nine steps, summarized in Fig.~\ref{fig:method}. The desi
   \node[sec] at (eval.south east) {Sec.~\ref{sec:metric}};
   \node[sec] at (ext.south east) {Sec.~\ref{sec:extension}};
 \end{tikzpicture}
-\caption{Procedure of the study, in nine numbered steps with the dates of 2026 on which they took place. Steps (1) and (4) are design and analysis steps (blue), steps (2), (3), (5) and (8) are bench runs (orange), step (6) is the gate on the reference model and steps (7) and (9) are evaluations (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5. Steps (8) and (9) form the pre-registered extension, designed after step (7).}
+\caption{Procedure of the study, in nine numbered steps with the dates of 2026 on which they took place. Steps (1) and (4) are design and analysis steps (blue), steps (2), (3), (5) and (8) are bench runs (orange), step (6) is the gate on the reference model and steps (7) and (9) are evaluations (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5. Steps (8) and (9) form the pre-specified extension, designed after step (7).}
 \label{fig:method}
 \end{figure}
 
@@ -435,14 +435,14 @@ Ambient, validation (V3) & Mean $T_\mathrm{amb}$ of each validation run vs.\ mea
 % Fuente: bitácora (Paridad IP–IS; entradas de VB y VC) y P5 §6.
 \end{table}
 
-\subsection{Pre-registration and deviations}
+\subsection{Pre-specification and deviations}
 \label{sec:transparency}
 % [NO DELEGABLE: redacta el autor (R13 de P8). Contenido mínimo:]
 % - Etiqueta de cada claim: C0, C1, C2 y C7 confirmatorios; C3 y C4 exploratorios.
 % - Modo A: los datos de validación no se habían adquirido al fijar las reglas (Tabla S5); ningún dato visto al formular los claims.
 % - Fechas: diseño congelado v1 (4 nov) frente a la primera adquisición del E-set (27 nov); modelos congelados (3 dic) frente a la validación (6–8 dic).
 % - Desviaciones 1–5 (Tabla 1) y desviaciones de horario.
-% - Preregistro: versiones en control de versiones desde el 13 nov; v1–v1.2 anteriores; sin registro externo previo.
+% - Término decidido por el autor (2026-12-10): «pre-specified», no «pre-registered» (no hubo registro externo). Versiones en control de versiones desde el 13 nov; v1–v1.2 anteriores.
 % - Extensión: diseño P5-X congelado el 10 dic, después de la primera evaluación y antes de sus datos (máscara K renombrada L en v1.1).
 % - La declaración de uso de IA va al final, en la sección que pide Elsevier.
 
@@ -460,7 +460,7 @@ As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow 
 \centering
 % Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
 \includegraphics{F2_no_linealidad.pdf}
-\caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $G$ at 200, 300 and 400~L/h, with bars of two standard uncertainties. The dotted line is inversely proportional to the flow rate and passes through the value at 400~L/h. (b) Ratio $G(200)/G(400)$ with its expanded uncertainty for a coverage factor of 2. The vertical lines mark the value of 1 of a linear model, the pre-registered threshold of 1.5 and the value of 2 of the energy balance without losses.}
+\caption{Static power-to-$T_4$ gain measured in the fixed-flow runs. (a) Gain $G$ at 200, 300 and 400~L/h, with bars of two standard uncertainties. The dotted line is inversely proportional to the flow rate and passes through the value at 400~L/h. (b) Ratio $G(200)/G(400)$ with its expanded uncertainty for a coverage factor of 2. The vertical lines mark the value of 1 of a linear model, the pre-specified threshold of 1.5 and the value of 2 of the energy balance without losses.}
 \label{fig:nl}
 \end{figure}
 
@@ -552,7 +552,7 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 \centering
 % Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
 \includegraphics{F4_C0.pdf}
-\caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-registered rule supports H1 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
+\caption{Non-inferiority of the model identified with the smooth flow command (H1), 1000~s ahead. (a) RMSE$_H$ of the bilinear models identified with PRBS and with the smooth command, per validation mask; bars are means of three replicates (circles) with $\pm 1$ standard deviation; dashed lines mark the margin $M = \max(1.5 R_p, R_p + 0.5$~\si{\celsius}$)$. (b) Paired difference $\bar d$ with $\pm u_\mathrm{comb}$ against the margin $m = M - R_p = 0.5$~\si{\celsius}; circles are the replicates. The pre-specified rule supports H1 if $\bar d + u_\mathrm{comb} \le m$: it holds for mask C and is inconclusive for mask B, whose interval crosses $m$.}
 \label{fig:c0}
 \end{figure}
 
@@ -601,7 +601,7 @@ C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
 \label{sec:interpretation}
 Two results support the bilinear form of the model in this bench, and neither depends on how the models were excited. First, the static gain from power to outlet temperature fell with flow rate in the proportion that the energy balance without losses predicts, as A3 found. Second, the PRBS-branch model predicted 1000~s ahead with about half the error of a linear FOPDT model identified with the same data, as A1 found. Both agree with the bilinear description established for collector fields with manipulated flow \citep{Roca2008,Ampuno2018,Ampuno2019}. They also mean that H1 was tested against a reference that a linear model does not match.
 
-Previous comparisons found that models identified from normal-operation or low-perturbation data can match those identified with abrupt excitation, in both cases with models linear in the input \citep{Bagle2026,Larsson2015}. In the present bilinear system, the manipulated flow multiplies the temperature difference. Here the smooth-branch model stayed within the pre-registered margin for one of the two validation masks and at the margin for the other. The result therefore neither extends those findings to the bilinear case in general nor contradicts them. It bounds them to one cloud mask.
+Previous comparisons found that models identified from normal-operation or low-perturbation data can match those identified with abrupt excitation, in both cases with models linear in the input \citep{Bagle2026,Larsson2015}. In the present bilinear system, the manipulated flow multiplies the temperature difference. Here the smooth-branch model stayed within the pre-specified margin for one of the two validation masks and at the margin for the other. The result therefore neither extends those findings to the bilinear case in general nor contradicts them. It bounds them to one cloud mask.
 
 The bootstrap intervals of the heat capacities were wider for the smooth branch than for the PRBS branch, while still overlapping, as the exploratory claim E1 found. This is consistent with a concern raised when the study was designed. A smooth command visits fewer flow transitions and may therefore carry less information on the flow-dependent term $\rho\, c_p\, \dot V (T_{i-1} - T_i)$. With one identification run per branch, this effect cannot be separated from run-to-run variability.
 
@@ -719,7 +719,7 @@ Measured over lossless static gain & 0.86 & 0.90 & 0.91 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Pre-registration timeline: frozen versions of the experimental design, with the campaign data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
+\caption{Timeline of the pre-specified design: frozen versions of the experimental design, with the campaign data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
 \label{tab:s-prereg}
 \scriptsize
 \begin{tabular}{@{}L{0.9cm}L{2.4cm}L{4.0cm}L{3.3cm}@{}}
