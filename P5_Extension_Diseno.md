@@ -57,7 +57,7 @@ Notas:
 | Corridas | 8 corridas de validación, una por máscara: VD, VE, VF, VG, VH, VI, VJ y VK, réplica 1 |
 | Duración | 6000 s más reposo (≈ 1 h 50 min por corrida) |
 | Por día | Chequeo diario de corriente y hasta 3 corridas dentro de 07:30–18:00 |
-| Días | No necesariamente consecutivos `[AUTOR, 2026-12-10]`; todos dentro de una ventana de **14 días** desde la primera corrida y antes de desarmar el banco `[DECIDE AUTOR: fecha de inicio y de desarme]` |
+| Días | No necesariamente consecutivos `[AUTOR, 2026-12-10]`. Inicio: **lunes 14-12-2026**. Ventana de **14 días**: todas las corridas, incluidos los reintentos, entre el 14-12-2026 y el **27-12-2026**. Límite absoluto: el banco se desarma desde el **11-01-2027** `[AUTOR, 2026-12-10]`; una corrida entre el 28-12-2026 y el 10-01-2027 solo es admisible como reintento por corte externo y se declara como desviación |
 | Orden | Sorteado antes de la primera corrida con la semilla SEMILLA_BASE + 30 (20261134) y registrado en la bitácora; así ninguna máscara queda ligada a un día o una hora |
 | V3 | Temperatura ambiente media de cada corrida dentro de ± 5 °C de la media de las corridas de identificación (23.94 °C), es decir, entre ≈ 18.9 y 28.9 °C. En días calurosos, correr de mañana |
 
@@ -109,7 +109,7 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 
 ## Decisiones pendientes del autor
 
-1. **Fechas:** inicio de la campaña de la extensión y fecha límite de desarme del banco.
+1. ~~Fechas~~: inicio el 14-12-2026, ventana hasta el 27-12-2026, desarme desde el 11-01-2027 `[AUTOR, 2026-12-10]`.
 2. ~~Regla principal~~: H1x sobre e_k con límite unilateral al 95 %, B y C fuera del análisis principal y análisis de las 10 máscaras como sensibilidad `[AUTOR, 2026-12-10: confirmado]`.
 3. ~~Exploratorios~~: E3x y E4x `[AUTOR, 2026-12-10: confirmados]`.
 
