@@ -110,8 +110,8 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 ## Decisiones pendientes del autor
 
 1. **Fechas:** inicio de la campaña de la extensión y fecha límite de desarme del banco.
-2. **Confirmar la regla principal** (H1x sobre e_k con límite unilateral al 95 %) y que B y C queden fuera del análisis principal, con el análisis de las 10 máscaras como sensibilidad.
-3. **Confirmar los exploratorios E3x y E4x**, que ponen a prueba con datos nuevos las hipótesis I5 e I4 del Estudio 1.
+2. ~~Regla principal~~: H1x sobre e_k con límite unilateral al 95 %, B y C fuera del análisis principal y análisis de las 10 máscaras como sensibilidad `[AUTOR, 2026-12-10: confirmado]`.
+3. ~~Exploratorios~~: E3x y E4x `[AUTOR, 2026-12-10: confirmados]`.
 
 ## Historial
 
