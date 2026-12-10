@@ -9,3 +9,7 @@ __pycache__/
 
 # Paquete de datos para Zenodo/Mendeley Data (copia de preparación; no se versiona)
 paquete_datos/
+
+# PDF de artículos con derechos de autor (no publicar)
+Articulos nuevos/
+TReQ Tools*.pdf
