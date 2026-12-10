@@ -3,7 +3,7 @@
 Entrada: P5 v1.11 (`P5_Diseno.md`, congelado el 2026-12-09), modelos congelados del 2026-12-03 (`campana/modelos/estimacion.json`), resultados de P6 del Estudio 1 (`campana/resultados/`), C-set v1.8.
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P5. **Modo A**: el diseño se congela antes de adquirir.
 
-**Estado: v0 (BORRADOR) — 2026-12-10.** Redacción de Claude a partir de las decisiones del autor del 2026-12-10 (8 máscaras; días no necesariamente consecutivos). Pendientes del autor marcados `[DECIDE AUTOR]`. **Ningún dato de la extensión puede adquirirse antes de congelar esta versión (R10).**
+**Estado: v1.1 CONGELADA — 2026-12-10** (v1.1: la octava máscara se llama L, no K; v1 congelada el mismo día). **Autor responsable: Jesús García.** Congelada antes de generar las máscaras D–J y L y antes de adquirir cualquier dato de la extensión. Cualquier cambio posterior exige una versión nueva fechada antes de la corrida afectada. **Ningún dato de la extensión puede adquirirse bajo una versión posterior a su fecha de aprobación (R10).**
 
 ---
 
@@ -45,8 +45,8 @@ Notas:
 
 ## 3. Máscaras nuevas
 
-- **Ocho máscaras, D a K**, generadas con el mismo procedimiento que A, B y C (`campana/generar_senales.py`: permanencias aleatorias de 300–900 s por colector, colectores independientes, al menos 6 transiciones por colector en 6000 s, 10 s mínimos entre transiciones de colectores distintos).
-- **Semillas fijadas antes de generar**: SEMILLA_BASE + 10 a + 17 (20261114 a 20261121) para D a K. Las semillas +6 a +9 quedan sin usar para evitar cualquier coincidencia con las de la estimación (20261111, 20261112). Si una semilla no da al menos 6 transiciones por colector, se usa la siguiente libre (+18, +19…) y se declara.
+- **Ocho máscaras, D a J y L** (se omite la letra K, ya usada por la máscara del chequeo diario de corriente, `mascara_K.csv`), generadas con el mismo procedimiento que A, B y C (`campana/generar_senales.py`: permanencias aleatorias de 300–900 s por colector, colectores independientes, al menos 6 transiciones por colector en 6000 s, 10 s mínimos entre transiciones de colectores distintos).
+- **Semillas fijadas antes de generar**: SEMILLA_BASE + 10 a + 17 (20261114 a 20261121) para D, E, F, G, H, I, J y L, en ese orden. Las semillas +6 a +9 quedan sin usar para evitar cualquier coincidencia con las de la estimación (20261111, 20261112). Si una semilla no da al menos 6 transiciones por colector, se usa la siguiente libre (+18, +19…) y se declara.
 - Las máscaras se generan y se archivan con su hash **antes** de la primera corrida. Generarlas no es adquirir datos: son parte del diseño, y sus propiedades (por ejemplo, la fracción del tiempo con las cuatro encendidas) se registran antes de correr, porque E3x las usa.
 - B y C no se vuelven a correr.
 
@@ -54,7 +54,7 @@ Notas:
 
 | Elemento | Valor |
 | --- | --- |
-| Corridas | 8 corridas de validación, una por máscara: VD, VE, VF, VG, VH, VI, VJ y VK, réplica 1 |
+| Corridas | 8 corridas de validación, una por máscara: VD, VE, VF, VG, VH, VI, VJ y VL, réplica 1 |
 | Duración | 6000 s más reposo (≈ 1 h 50 min por corrida) |
 | Por día | Chequeo diario de corriente y hasta 3 corridas dentro de 07:30–18:00 |
 | Días | No necesariamente consecutivos `[AUTOR, 2026-12-10]`. Inicio: **lunes 14-12-2026**. Ventana de **14 días**: todas las corridas, incluidos los reintentos, entre el 14-12-2026 y el **27-12-2026**. Límite absoluto: el banco se desarma desde el **11-01-2027** `[AUTOR, 2026-12-10]`; una corrida entre el 28-12-2026 y el 10-01-2027 solo es admisible como reintento por corte externo y se declara como desviación |
@@ -86,19 +86,19 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 
 **E3x y E4x.** Correlación de Spearman con su intervalo por bootstrap (2000 remuestreos, semilla SEMILLA_BASE + 31) y media del error medio del modelo suave con su intervalo t. Sin umbral.
 
-**Análisis de sensibilidad, declarado y secundario.** H1x repetido con las 10 máscaras (D a K más B y C, estas con la media de sus tres réplicas). No cambia el desenlace principal; se informa para mostrar si incluir B y C altera la conclusión.
+**Análisis de sensibilidad, declarado y secundario.** H1x repetido con las 10 máscaras (D a J y L, más B y C, estas con la media de sus tres réplicas). No cambia el desenlace principal; se informa para mostrar si incluir B y C altera la conclusión.
 
 **Qué podría esperarse (orientativo, no es parte de la regla).** Con B y C, la variación entre máscaras de d parece de ≈ 0.13 °C, estimada con solo dos máscaras. Con 8 máscaras, t·u_A ≈ 1.895·0.13/√8 ≈ 0.09 °C: la extensión sostendría H1x si el exceso medio queda por debajo de ≈ −0.09 °C, es decir, si d medio queda bajo ≈ 0.41 °C.
 
 ## 6. Código y orden de las operaciones
 
 1. Congelar este diseño (versión fechada, hash en `estado.json`).
-2. Generar las máscaras D–K con las semillas de §3; archivar los CSV y el manifiesto con hashes; registrar sus propiedades.
+2. Generar las máscaras D–J y L con las semillas de §3; archivar los CSV y el manifiesto con hashes; registrar sus propiedades.
 3. Sortear el orden de las corridas (§4) y registrarlo.
-4. En `banco-control-identificacion` (rama `campana-identificacion-p5`): agregar las corridas VD–VK a `CORRIDAS` de `campana_p5.py` con `comando_V.csv` y su máscara; `VERSION_P5` pasa a la versión de la extensión. Commit antes de la primera corrida.
+4. En `banco-control-identificacion` (rama `campana-identificacion-p5`): agregar las corridas VD–VJ y VL a `CORRIDAS` de `campana_p5.py` con `comando_V.csv` y su máscara; `VERSION_P5` pasa a la versión de la extensión. Commit antes de la primera corrida.
 5. Escribir `campana/evaluar_extension.py`, que reutiliza sin cambios `estimar_modelos.py`, `evaluar_v5.py` y `evaluar_c0_c1.py`. Probarlo **solo con las corridas de validación del Estudio 1** (VB y VC, ya analizadas) y fijar su SHA-256 antes de leer cualquier corrida de la extensión.
 6. Correr la campaña; validez de cada corrida con las mismas compuertas; bitácora.
-7. Correr el script una sola vez sobre las máscaras D–K.
+7. Correr el script una sola vez sobre las máscaras D–J y L.
 
 ## 7. En el artículo
 
@@ -117,4 +117,6 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| **v1.1** | 2026-12-10 | La octava máscara y su corrida pasan de K/VK a **L/VL**: `mascara_K.csv` ya existe (chequeo diario de corriente) y el script de generación se negó a sobrescribirla. Corrección de nombre, sin datos adquiridos y sin cambios de semillas, reglas ni número de máscaras. **P5-X congelada** | Detectado al generar las máscaras |
+| **v1** | 2026-12-10 | Regla principal, E3x y E4x confirmados; fechas fijadas (inicio 14-12-2026, ventana hasta 27-12-2026, desarme desde 11-01-2027). **P5-X congelada** | Decisiones del autor del 2026-12-10 |
 | v0 | 2026-12-10 | Borrador: pregunta, claims H1x, V5x, A1x, E3x y E4x; 8 máscaras nuevas con semillas fijadas; una corrida por máscara; días no consecutivos dentro de 14 días; regla para menos de 8 máscaras; análisis de sensibilidad con B y C | Resultado PAR de H1 en el Estudio 1 y desarme del banco en menos de un mes; decisiones del autor del 2026-12-10 |

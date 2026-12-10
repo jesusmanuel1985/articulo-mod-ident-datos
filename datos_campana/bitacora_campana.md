@@ -769,3 +769,17 @@ RMSE_H en °C.
 - Figuras: legibles en escala de grises; señales en paneles separados y máscaras por colector; F4 vertical; desenlace en el eje y de los paneles de diferencias; diagrama numerado con el propósito de cada paso; cajas del esquema del banco separadas (F-set v1.4b, solo presentación).
 - Pendiente (C, aprobado): reescritura de la novedad e introducción de H1–E2 en la Introducción, parámetros de los modelos en el cuerpo, fusión de §3.1 y §3.2, sección de preregistro y desviaciones con la declaración de IA al final, y revisión del término «error index».
 - Riesgo declarado por el autor: el banco debe desarmarse en menos de un mes, antes de la publicación; un pedido de más corridas por parte de un revisor no podría cumplirse con el mismo banco.
+
+## 2026-12-10
+
+### P5-X congelada: extensión con 8 máscaras nuevas `[AUTOR, 2026-12-10]`
+
+- `P5_Extension_Diseno.md` v1 y, el mismo día, **v1.1**: la octava máscara pasa de K a **L** porque `mascara_K.csv` es la del chequeo diario de corriente (el script de generación se negó a sobrescribirla; ese archivo quedó intacto). Sin datos adquiridos. Hash y versión en `estado.json` (`P5X_congelada`).
+- Regla principal H1x (límite unilateral al 95 % de la media de e_k = d_k − m_k), V5x, A1x, E3x y E4x confirmados por el autor. Inicio el 14-12-2026, ventana hasta el 27-12-2026, desarme del banco desde el 11-01-2027.
+
+### Máscaras D–J y L generadas y orden sorteado
+
+- `campana/generar_mascaras_extension.py` (SHA-256 `309d637f6a6525037b89f3622bbd57a7a6a5eaa9ccba39c466caf1afeaab399d`) reutiliza sin cambios el procedimiento de `generar_senales.py`; antes de generar comprobó que reproduce `mascara_B.csv` y `mascara_C.csv` byte a byte.
+- Manifiesto: `campana/senales/manifiesto_extension.json` (SHA-256 `c9fe0004f090cae92d8a9b82a814785c8a549de2461ad3179ff8347b8e5c21aa`), con los hashes de los 8 CSV, la verificación de cada máscara (8 a 12 transiciones por colector en 6000 s) y sus propiedades.
+- Fracción del tiempo con las cuatro resistencias encendidas: D 5.2 %, E 4.9 %, F 8.0 %, G 4.8 %, H 2.3 %, I 8.4 %, J 0.0 %, L 2.5 % (A 4.1 %, B 12.7 %, C 2.0 %). Ninguna máscara nueva llega a la fracción de B, así que E3x explora un rango de 0 a 8.4 %.
+- **Orden de las corridas** (semilla 20261134): día 1 VG, VD, VF; día 2 VL, VJ, VI; día 3 VE, VH.

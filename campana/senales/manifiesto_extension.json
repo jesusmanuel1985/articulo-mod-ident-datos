@@ -1,0 +1,326 @@
+{
+ "P5X": "v1.1",
+ "semilla_base": 20261104,
+ "semillas": {
+  "D": 20261114,
+  "E": 20261115,
+  "F": 20261116,
+  "G": 20261117,
+  "H": 20261118,
+  "I": 20261119,
+  "J": 20261120,
+  "L": 20261121
+ },
+ "semilla_orden": 20261134,
+ "archivos": {
+  "mascara_D.csv": "30ef915c021492d9569e62e2498bfc5171d1881616c74c88da3633a019d2ba96",
+  "mascara_E.csv": "f381338c86862a1ec01d01ff7d51e2a573bede008d237d153af86e61588a1712",
+  "mascara_F.csv": "9e8b32acf95e80ee25ae92e04c4fc36fd0c93039d33d616c9ac3702c4fda0e7f",
+  "mascara_G.csv": "cd5d3382231feca2d629191debb72289be1c67a68603e15fefc44e847925b820",
+  "mascara_H.csv": "d309620df6941d0c7af15d052ec7d105c9b81b67aa5063979c68c6c1a21c1399",
+  "mascara_I.csv": "7791d6d29d999d4e0e1001927928b11f4ce42a6cab718ec87cece666c24b83f7",
+  "mascara_J.csv": "f45ab27b47f6ee532ed6caf0a8f38ded2c650bb03f903418e9807b0f94caa9c0",
+  "mascara_L.csv": "448d2b21fb6a87eb26f335fd402c3ab53def3bec250873678b09580bdf69692b"
+ },
+ "verificaciones": {
+  "mascara_D": {
+   "estado_inicial": [
+    1,
+    1,
+    1,
+    0
+   ],
+   "transiciones_por_panel": [
+    9,
+    8,
+    10,
+    9
+   ],
+   "transiciones_en_6000_s": [
+    9,
+    8,
+    10,
+    9
+   ]
+  },
+  "mascara_E": {
+   "estado_inicial": [
+    0,
+    0,
+    1,
+    0
+   ],
+   "transiciones_por_panel": [
+    10,
+    8,
+    10,
+    10
+   ],
+   "transiciones_en_6000_s": [
+    10,
+    8,
+    10,
+    10
+   ]
+  },
+  "mascara_F": {
+   "estado_inicial": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "transiciones_por_panel": [
+    9,
+    8,
+    8,
+    10
+   ],
+   "transiciones_en_6000_s": [
+    9,
+    8,
+    8,
+    10
+   ]
+  },
+  "mascara_G": {
+   "estado_inicial": [
+    1,
+    0,
+    1,
+    1
+   ],
+   "transiciones_por_panel": [
+    11,
+    9,
+    8,
+    12
+   ],
+   "transiciones_en_6000_s": [
+    11,
+    9,
+    8,
+    12
+   ]
+  },
+  "mascara_H": {
+   "estado_inicial": [
+    0,
+    1,
+    1,
+    1
+   ],
+   "transiciones_por_panel": [
+    8,
+    11,
+    11,
+    8
+   ],
+   "transiciones_en_6000_s": [
+    8,
+    11,
+    11,
+    8
+   ]
+  },
+  "mascara_I": {
+   "estado_inicial": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "transiciones_por_panel": [
+    12,
+    9,
+    10,
+    9
+   ],
+   "transiciones_en_6000_s": [
+    12,
+    9,
+    10,
+    9
+   ]
+  },
+  "mascara_J": {
+   "estado_inicial": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "transiciones_por_panel": [
+    9,
+    9,
+    10,
+    9
+   ],
+   "transiciones_en_6000_s": [
+    9,
+    9,
+    10,
+    9
+   ]
+  },
+  "mascara_L": {
+   "estado_inicial": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "transiciones_por_panel": [
+    9,
+    9,
+    10,
+    8
+   ],
+   "transiciones_en_6000_s": [
+    9,
+    9,
+    10,
+    8
+   ]
+  }
+ },
+ "propiedades": {
+  "mascara_D": {
+   "fraccion_4_encendidas": 0.0518,
+   "fraccion_0_encendidas": 0.1807,
+   "media_encendidas": 1.8725,
+   "fraccion_encendida_por_colector": [
+    0.4763,
+    0.5035,
+    0.4685,
+    0.4242
+   ]
+  },
+  "mascara_E": {
+   "fraccion_4_encendidas": 0.0493,
+   "fraccion_0_encendidas": 0.0382,
+   "media_encendidas": 1.9305,
+   "fraccion_encendida_por_colector": [
+    0.4623,
+    0.4533,
+    0.5482,
+    0.4667
+   ]
+  },
+  "mascara_F": {
+   "fraccion_4_encendidas": 0.0802,
+   "fraccion_0_encendidas": 0.0397,
+   "media_encendidas": 2.0898,
+   "fraccion_encendida_por_colector": [
+    0.6252,
+    0.4313,
+    0.4947,
+    0.5387
+   ]
+  },
+  "mascara_G": {
+   "fraccion_4_encendidas": 0.0475,
+   "fraccion_0_encendidas": 0.0713,
+   "media_encendidas": 2.0398,
+   "fraccion_encendida_por_colector": [
+    0.5215,
+    0.5237,
+    0.5477,
+    0.447
+   ]
+  },
+  "mascara_H": {
+   "fraccion_4_encendidas": 0.0233,
+   "fraccion_0_encendidas": 0.0525,
+   "media_encendidas": 1.8935,
+   "fraccion_encendida_por_colector": [
+    0.4068,
+    0.5258,
+    0.4697,
+    0.4912
+   ]
+  },
+  "mascara_I": {
+   "fraccion_4_encendidas": 0.0843,
+   "fraccion_0_encendidas": 0.0815,
+   "media_encendidas": 2.0322,
+   "fraccion_encendida_por_colector": [
+    0.4845,
+    0.4858,
+    0.4872,
+    0.5747
+   ]
+  },
+  "mascara_J": {
+   "fraccion_4_encendidas": 0.0,
+   "fraccion_0_encendidas": 0.0293,
+   "media_encendidas": 2.0015,
+   "fraccion_encendida_por_colector": [
+    0.5058,
+    0.5608,
+    0.4552,
+    0.4797
+   ]
+  },
+  "mascara_L": {
+   "fraccion_4_encendidas": 0.0247,
+   "fraccion_0_encendidas": 0.0125,
+   "media_encendidas": 2.0203,
+   "fraccion_encendida_por_colector": [
+    0.4918,
+    0.5142,
+    0.4348,
+    0.5795
+   ]
+  },
+  "mascara_A": {
+   "fraccion_4_encendidas": 0.041,
+   "fraccion_0_encendidas": 0.0168,
+   "media_encendidas": 1.947,
+   "fraccion_encendida_por_colector": [
+    0.4737,
+    0.382,
+    0.494,
+    0.5973
+   ]
+  },
+  "mascara_B": {
+   "fraccion_4_encendidas": 0.1273,
+   "fraccion_0_encendidas": 0.0433,
+   "media_encendidas": 2.151,
+   "fraccion_encendida_por_colector": [
+    0.5107,
+    0.5388,
+    0.4963,
+    0.6052
+   ]
+  },
+  "mascara_C": {
+   "fraccion_4_encendidas": 0.02,
+   "fraccion_0_encendidas": 0.0,
+   "media_encendidas": 1.8967,
+   "fraccion_encendida_por_colector": [
+    0.5392,
+    0.4018,
+    0.478,
+    0.4777
+   ]
+  }
+ },
+ "orden_corridas": {
+  "dia_1": [
+   "VG",
+   "VD",
+   "VF"
+  ],
+  "dia_2": [
+   "VL",
+   "VJ",
+   "VI"
+  ],
+  "dia_3": [
+   "VE",
+   "VH"
+  ]
+ }
+}

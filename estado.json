@@ -372,6 +372,14 @@
       "C3": "E1",
       "C4": "E2",
       "fecha": "2026-12-09"
+    },
+    "P5X_congelada": {
+      "version": "v1.1",
+      "fecha": "2026-12-10",
+      "autor": "Jesús García",
+      "archivo": "P5_Extension_Diseno.md",
+      "sha256": "b9cc428b12da39ad507d9be4ccd2b54bcb34a5cec59036fba62901d02fd93482",
+      "objeto": "Extensión del Estudio 1: 8 máscaras nuevas (D–J y L), una corrida por máscara, H1x sobre la media del exceso e_k"
     }
   },
   "artefactos": {
