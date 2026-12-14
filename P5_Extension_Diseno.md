@@ -3,7 +3,7 @@
 Entrada: P5 v1.11 (`P5_Diseno.md`, congelado el 2026-12-09), modelos congelados del 2026-12-03 (`campana/modelos/estimacion.json`), resultados de P6 del Estudio 1 (`campana/resultados/`), C-set v1.8.
 Metodología: `Metodologia-desarrollo-de-articulo-cientifico.md`, sección P5. **Modo A**: el diseño se congela antes de adquirir.
 
-**Estado: v1.1 CONGELADA — 2026-12-10** (v1.1: la octava máscara se llama L, no K; v1 congelada el mismo día). **Autor responsable: Jesús García.** Congelada antes de generar las máscaras D–J y L y antes de adquirir cualquier dato de la extensión. Cualquier cambio posterior exige una versión nueva fechada antes de la corrida afectada. **Ningún dato de la extensión puede adquirirse bajo una versión posterior a su fecha de aprobación (R10).**
+**Estado: v1.2 CONGELADA — 2026-12-14** (v1.2: VD réplica 1, intento 1, INV que no consume N, desviación 6, y reintento de las lecturas Modbus del lazo, §8; congelada antes del intento 2 de VD. v1.1, congelada el 2026-12-10 y archivada en `P5_Extension_Diseno_v1.1.md`: la octava máscara se llama L, no K). **Autor responsable: Jesús García.** Congelada antes de generar las máscaras D–J y L y antes de adquirir cualquier dato de la extensión. Cualquier cambio posterior exige una versión nueva fechada antes de la corrida afectada. **Ningún dato de la extensión puede adquirirse bajo una versión posterior a su fecha de aprobación (R10).**
 
 ---
 
@@ -107,6 +107,18 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 - Fecha de congelación de este diseño frente a la de la primera corrida de la extensión, en la tabla de cronología del preregistro (Tabla S5).
 - La declaración de que la extensión se diseñó después de ver el resultado de la máscara B.
 
+## 8. Interrupciones y desviaciones durante la campaña
+
+### 8.1 VD réplica 1, intento 1 (2026-12-14): INV; no consume N (desviación 6) `[AUTOR, 2026-12-14]`
+
+Lanzada a las 11:48 con la K réplica 12 vigente, después de VG. Tramo desde las 11:54:28. A las 12:22:18 (t = 1670 s de 6000) falló la lectura de T inlet por Modbus en el LOGO 192.168.0.250 (`ModbusIOException` en `inlet_temperature()`); `main_control_rec.py` no tenía manejo de errores en esa lectura y detuvo la corrida con la rutina de apagado. El servidor de caudal registró un error Modbus a las 12:22:25 y se recuperó solo. Estaban encendidas R2 y R4, con corrientes estables hasta la última muestra.
+
+**El banco no perdió la alimentación** (relato del autor): no se cumple la condición 1 de §7.1 de P5, así que no es un corte externo. La regla escrita lo deja como INV común, que consume N. **Decisión del autor: no consume N** (desviación 6). Motivo: la causa es una falla de comunicación de la adquisición, no del proceso ni de la máscara, y los datos del intento no se analizan (ninguna métrica ni estimación), así que repetirla no permite elegir un resultado. Se informa en el artículo junto con la desviación 5.
+
+**Corrección técnica antes del intento 2** (banco, `main_control_rec.py`): las lecturas Modbus del lazo (T inlet, corrientes y estados de bomba, resistencias y válvula solenoide) pasan por `leer_modbus()`, que ante un fallo registra un aviso, reconecta el cliente y reintenta hasta 3 veces, sin iniciar un reintento pasados 10 s desde el primer fallo; si no se recupera, la corrida se detiene como antes. Los segundos perdidos quedan como hueco en el muestreo y los controla V1. No cambia la matriz, N, las compuertas ni el análisis.
+
+**Estado de VD réplica 1:** intento 1 INV sin consumir N. El intento 2 conserva el reintento (N = 1). Si es INV por un corte externo, se aplica §7.1; si es INV común, consume N y queda un último intento.
+
 ## Decisiones pendientes del autor
 
 1. ~~Fechas~~: inicio el 14-12-2026, ventana hasta el 27-12-2026, desarme desde el 11-01-2027 `[AUTOR, 2026-12-10]`.
@@ -117,6 +129,7 @@ Se informa además cuántas máscaras cumplen e_k ≤ 0 (descriptivo, sin regla)
 
 | Versión | Fecha | Cambio | Motivo |
 | --- | --- | --- | --- |
+| **v1.2** | 2026-12-14 | VD réplica 1, intento 1, INV por falla de comunicación Modbus con el banco energizado: **no consume N** (desviación 6, §8.1); reintento acotado de las lecturas Modbus del lazo en `main_control_rec.py`; `VERSION_P5 = "Xv1.2"`. Datos de la extensión adquiridos antes: K r12, VG r1 (válida) y VD r1 intento 1 (INV, no analizada). **P5-X congelada** | Detención de VD r1 por `ModbusIOException` en la lectura de T inlet; decisión del autor |
 | **v1.1** | 2026-12-10 | La octava máscara y su corrida pasan de K/VK a **L/VL**: `mascara_K.csv` ya existe (chequeo diario de corriente) y el script de generación se negó a sobrescribirla. Corrección de nombre, sin datos adquiridos y sin cambios de semillas, reglas ni número de máscaras. **P5-X congelada** | Detectado al generar las máscaras |
 | **v1** | 2026-12-10 | Regla principal, E3x y E4x confirmados; fechas fijadas (inicio 14-12-2026, ventana hasta 27-12-2026, desarme desde 11-01-2027). **P5-X congelada** | Decisiones del autor del 2026-12-10 |
 | v0 | 2026-12-10 | Borrador: pregunta, claims H1x, V5x, A1x, E3x y E4x; 8 máscaras nuevas con semillas fijadas; una corrida por máscara; días no consecutivos dentro de 14 días; regla para menos de 8 máscaras; análisis de sensibilidad con B y C | Resultado PAR de H1 en el Estudio 1 y desarme del banco en menos de un mes; decisiones del autor del 2026-12-10 |

@@ -374,12 +374,12 @@
       "fecha": "2026-12-09"
     },
     "P5X_congelada": {
-      "version": "v1.1",
-      "fecha": "2026-12-10",
+      "version": "v1.2",
+      "fecha": "2026-12-14",
       "autor": "Jesús García",
       "archivo": "P5_Extension_Diseno.md",
-      "sha256": "b9cc428b12da39ad507d9be4ccd2b54bcb34a5cec59036fba62901d02fd93482",
-      "objeto": "Extensión del Estudio 1: 8 máscaras nuevas (D–J y L), una corrida por máscara, H1x sobre la media del exceso e_k"
+      "sha256": "246dd8dccf6ac4d933fcd2c510da056d1a5935e467a460dcb737dd88be7d5ea2",
+      "objeto": "Extensión del Estudio 1: 8 máscaras nuevas (D–J y L), una corrida por máscara, H1x sobre la media del exceso e_k; v1.2: desviación 6 (VD r1 intento 1 no consume N) y reintento Modbus"
     }
   },
   "artefactos": {
