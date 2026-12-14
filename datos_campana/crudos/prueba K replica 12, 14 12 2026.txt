@@ -1,0 +1,13 @@
+> Se inició la resistencia uno.
+> El sensor de potencia uno indica: 215 voltios, 9.40 amperios, 1.5 kilovatios.
+> Se inició la resistencia dos.
+> El sensor de potencia dos indica: 210 voltios, 8.95 amperios, 1.6 kilovatios.
+> Se encendió la resistencia tres.
+> El sensor de potencia tres indica: 213 voltios, 9.16 amperios, 1.5 kilovatios.
+> Se encendió la resistencia cuatro.
+> El valor indica: 219 voltios, 8.94 amperios, 1.4 kilovatios.
+> Se encendieron todas las resistencias.
+> Valor de resistencia uno: 215 voltios, 9.20 amperios, 1.5 kilovatios.
+> Sensor de potencia dos: 212 voltios, 8.95 amperios, 1.6 kilovatios.
+> Sensor de potencia tres: 211 voltios, 9.03 amperios, 1.4 kilovatios.
+> Sensor de potencia cuatro: 217 voltios, 8.78 amperios, 1.4 kilovatios.

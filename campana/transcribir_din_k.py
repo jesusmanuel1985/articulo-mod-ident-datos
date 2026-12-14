@@ -1,4 +1,4 @@
-"""Pasa a CSV las lecturas de los medidores DIN de las corridas K r3–r11 (transcripciones de voz o escritas).
+"""Pasa a CSV las lecturas de los medidores DIN de las corridas K r3–r12 (transcripciones de voz o escritas).
 
 Uso: python transcribir_din_k.py
 
@@ -28,7 +28,7 @@ def lecturas(texto):
 
 def main():
     filas = []
-    for n in range(3, 12):
+    for n in range(3, 13):
         f = next(CRUDOS.glob(f"prueba K replica {n},*.txt"))
         sha = hashlib.sha256(f.read_bytes()).hexdigest()
         for j, (v, a, w) in enumerate(lecturas(f.read_text(encoding="utf-8"))):

@@ -788,3 +788,25 @@ RMSE_H en °C.
 
 - **Banco** (`banco-control-identificacion`, commit `dc4edd4`, rama `campana-identificacion-p5`): corridas VD–VJ y VL en `campana_p5.py` con `comando_V.csv` y su máscara; las 8 máscaras y `manifiesto_extension.json` copiados a `senales_p5/`, y el script comprueba sus hashes antes de partir; `VERSION_P5 = "Xv1.1"` (archivos `P5Xv1.1_…`); `main_control_rec.py` preparado para K r12. Probado sin hardware: las 10 corridas de validación cargan con su máscara y su hash. **Pendiente: push del autor y traer los archivos al PC del laboratorio.**
 - **Análisis**: `campana/evaluar_extension.py` (SHA-256 `05bf88c379cc57d3dfd1c370523435e5edc0774dbd8eac364ed92a09db3da1e8`), que importa sin cambios `estimar_modelos.py`, `evaluar_v5.py` y `evaluar_c0_c1.py`. Probado solo con las 6 corridas de validación del Estudio 1, cada una tratada como una máscara (`campana/resultados/extension_prueba.json`): reproduce sus d_j, d1_j y FIT_H. Reglas de H1x y A1x probadas con casos límite. No se ha leído ninguna corrida de la extensión. La lista de corridas válidas por máscara (`datos_campana/extension_corridas_validas.json`) se escribe tras la clasificación de validez de cada corrida.
+
+## 2026-12-14
+
+Día 1 de la extensión (P5-X v1.1, orden VG → VD → VF). Cableado de la v1.10 sin cambios.
+
+### K réplica 12 (08:17, P5-X v1.1, commit `dc4edd4`): **cumple** — K del día `[AUTOR, 2026-12-14]`
+
+- Archivos: `P5Xv1.1_K_r12_run_18_Test_taken_at_2026-12-14_08-17-04_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r12.txt` (de `output.txt`, commit `b579d2f` del banco), lecturas DIN en `prueba K replica 12, 14 12 2026.txt` (de `lecturas de sensores corrida K, réplica 12.txt`, grabadas y transcritas), logs en `logs_servidores_K_r12/`.
+- Reposo de 420 s con todo apagado. Tramo de 690 s («Fin de la corrida K: 690 s»), 332 muestras. Caudal medio 286.6 L/h; T inlet 19.37 °C; T amb 21.78 °C. Muestreo de 2.06 s (mediana), máximo 4.0 s, sin huecos. Sin recalibrar (calibración del 27-11).
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.48 / 9.40 | 8.93 / 8.95 | 9.16 / 9.16 | 9.05 / 8.94 |
+| Sola: diferencia | +0.9 % | −0.2 % | 0.0 % | +1.2 % |
+| Las 4: transmisor / DIN (A) | 9.32 / 9.20 | 8.94 / 8.95 | 9.05 / 9.03 | 8.93 / 8.78 |
+| Las 4: diferencia | +1.3 % | −0.1 % | +0.2 % | +1.8 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 1.8 %). Calculado con `corriente_transmisor()` de `campana/tablas_p7.py`, igual que K r3–r11; lecturas DIN en `k_lecturas_din.csv` (`transcribir_din_k.py`, ahora r3–r12).
+- **Tensión de red más baja:** DIN 210–219 V con cada resistencia sola (K r11: 217–223 V). Corriente 3–4 % menor y potencia con las 4 de **5.75 kW** (K r11: 6.12 kW). La razón corriente/tensión de cada resistencia es la de K r11 (R3 −1.8 %, del orden de la resolución de lectura): las perillas no se movieron.
+- **Caudal más bajo con la misma apertura de válvula:** 287 L/h con comando de 300 L/h y registro de la válvula 207 (K r10 y K r11: 300–303 L/h con 209). Explicación probable, no demostrada: la bomba entrega menos con la tensión más baja. No es una compuerta (los modelos usan el caudal medido); se vigila el caudal con comando de 400 L/h en VG frente a los ≈ 375 L/h de VB y VC.
+- Máscara K: 1 muestra distinta, en t = 481.5 s (R4 aún marcada encendida una muestra después de apagarse; mismo retraso de escritura que en K r11). T1–T4 máx. 28.0 °C. Canales sin lecturas en 0 ni en fondo de escala. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
+- Habilita VG, VD y VF.
