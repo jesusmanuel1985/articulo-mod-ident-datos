@@ -810,3 +810,20 @@ Día 1 de la extensión (P5-X v1.1, orden VG → VD → VF). Cableado de la v1.1
 - **Caudal más bajo con la misma apertura de válvula:** 287 L/h con comando de 300 L/h y registro de la válvula 207 (K r10 y K r11: 300–303 L/h con 209). Explicación probable, no demostrada: la bomba entrega menos con la tensión más baja. No es una compuerta (los modelos usan el caudal medido); se vigila el caudal con comando de 400 L/h en VG frente a los ≈ 375 L/h de VB y VC.
 - Máscara K: 1 muestra distinta, en t = 481.5 s (R4 aún marcada encendida una muestra después de apagarse; mismo retraso de escritura que en K r11). T1–T4 máx. 28.0 °C. Canales sin lecturas en 0 ni en fondo de escala. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
 - Habilita VG, VD y VF.
+
+### VG réplica 1 (09:49, P5-X v1.1, commit `b579d2f`): **completa, válida** `[AUTOR, 2026-12-14]`
+
+- Archivos: `P5Xv1.1_VG_r1_run_18_Test_taken_at_2026-12-14_09-49-21_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VG_r1.txt` (de `output.txt`, commit `bb51c18` del banco), logs en `logs_servidores_VG_r1/`. K del día: réplica 12 (cumple). Máscara G con `comando_V.csv`; primera del día 1 de la extensión. SHA-256 de `comando_V.csv` y `mascara_G.csv` del banco iguales a los de `campana/senales/`.
+- Reposo de 431 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras; pendiente de T4 en los 300 s previos **+0.048 °C/min** (V2, límite 0.05; la más cercana al límite hasta ahora, VB r3 y VC r3: −0.044 y −0.047). Inicio del tramo a las 09:56:47; termina a las 11:36:45 con «Fin de la corrida VG: 6000 s».
+- T0 al inicio 19.80 °C; T amb al inicio 21.84 °C; **T amb media del tramo 22.29 °C** (tras los 900 s, 22.34 °C; rango 21.78–22.57 °C).
+- Validez:
+  - Muestreo de 2.10 s (mediana), sin valores faltantes. Un hueco de 5.72 s en t = 4371 s (11:09:38), precedido de uno de 3.5 s: ≈ 2 muestras perdidas de 2846 (≈ 0.1 %, V1 ≤ 2 %).
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara G: 2 muestras distintas, en t = 0 (escalón desde el reposo apagado) y en t = 3314.9 s (R4 aún marcada encendida 1.9 s después de su apagado programado en t = 3313 s; retraso de muestreo, como en K r11 y K r12). Estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 22.29 °C frente a 23.94 °C, la media de IS e IP; diferencia 1.66 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2409. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2409.**
+  - T1–T4 máx. 33.41 °C. Potencia total máx. 5.89 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- **Caudal con comando de 400 L/h: 375.9 L/h** (Flow1, tras los 900 s), igual que los ≈ 375 L/h de VB y VC: la tensión más baja del día no redujo el rango de caudal. Con comando de 200 L/h: 211.9 L/h.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.19 A, R2 8.91 A, R3 9.05 A, R4 8.77 A, 1–2 % bajo VB r3, coherente con la tensión de K r12. Las lecturas bajo 8 A con la resistencia encendida son la subida del transmisor (≈ 8 s) tras cada encendido, igual que en VB r3.
+- Fracción del tramo útil con las cuatro encendidas: 5.8 %. No se calculó ninguna métrica de predicción; `evaluar_extension.py` se corre una sola vez al final.
+- Registrada en `datos_campana/extension_corridas_validas.json` (G). Habilita VD.
