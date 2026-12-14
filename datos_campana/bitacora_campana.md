@@ -837,3 +837,21 @@ Día 1 de la extensión (P5-X v1.1, orden VG → VD → VF). Cableado de la v1.1
 - **El banco no perdió la alimentación** (relato del autor; causa probable: falla de comunicación con el LOGO, sin explicación conocida). No se cumple la condición 1 de §7.1: por la regla escrita era INV común. **Decisión del autor: no consume N** (desviación 6, P5-X v1.2 §8.1). Datos no analizados: no se calculó ninguna métrica ni estimación.
 - Corrección antes del intento 2: reintento acotado de las lecturas Modbus del lazo (T inlet, corrientes, estados de bomba, resistencias y solenoide; hasta 3 reintentos con reconexión, sin iniciar uno pasados 10 s), commit `c6b0af0` del banco, probado sin hardware con un cliente simulado. `VERSION_P5 = "Xv1.2"`: los archivos del intento 2 se llamarán `P5Xv1.2_VD_r1_…`. **Pendiente: push del autor y traer el commit al PC del laboratorio antes del intento 2.**
 - P5-X v1.2 congelada el 2026-12-14 (SHA-256 `246dd8dc…d7d5ea2`); v1.1 archivada en `P5_Extension_Diseno_v1.1.md`.
+
+### VD réplica 1, intento 2 (12:49, P5-X v1.2, commit `c6b0af0`): **completa, válida** `[AUTOR, 2026-12-14]`
+
+- Archivos: `P5Xv1.2_VD_r1_run_18_Test_taken_at_2026-12-14_12-49-46_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VD_r1.txt` (de `output.txt`, commit `999148a` del banco), logs en `logs_servidores_VD_r1/`. K del día: réplica 12 (cumple). Máscara D con `comando_V.csv`; segunda del día 1. SHA-256 de `mascara_D.csv` del banco igual al de `campana/senales/`.
+- Primera corrida con el reintento de las lecturas Modbus (P5-X v1.2): **ningún aviso Modbus** en la terminal; el reintento no actuó.
+- Reposo de 339 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras; pendiente de T4 en los 300 s previos −0.046 °C/min (V2). Inicio del tramo a las 12:55:40; termina a las 14:35:40 con «Fin de la corrida VD: 6000 s» y «Client stopped by user».
+- T0 al inicio 18.68 °C; T amb al inicio 22.69 °C; **T amb media del tramo 22.77 °C** (tras los 900 s, 22.78 °C; rango 22.52–22.97 °C).
+- Validez:
+  - Muestreo de 2.16 s (mediana), máximo 2.80 s, sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara D: 4 muestras distintas, en t = 0 (escalón desde el reposo apagado) y en t = 1188.2, 4585.3 y 5627.1 s, entre 0.15 y 2.25 s después de una transición programada (retraso de muestreo). Estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 22.77 °C frente a 23.94 °C, la media de IS e IP; diferencia 1.17 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2343. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2343.**
+  - T1–T4 máx. 32.91 °C. Potencia total máx. 5.86 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Caudal con comando de 400 L/h: 375.6 L/h; con 200 L/h: 211.3 L/h (como VG).
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.24 A, R2 8.92 A, R3 9.07 A, R4 8.84 A, coherentes con VG y K r12. Lecturas bajo 8 A: subida del transmisor tras cada encendido.
+- Fracción del tramo útil con las cuatro encendidas: 6.1 %. No se calculó ninguna métrica de predicción.
+- Registrada en `datos_campana/extension_corridas_validas.json` (D). VD réplica 1 cerrada: intento 1 INV sin consumir N (desviación 6), intento 2 válido. Habilita VF.
