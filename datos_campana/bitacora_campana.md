@@ -883,3 +883,24 @@ Día 1 de la extensión (P5-X v1.1, orden VG → VD → VF). Cableado de la v1.1
 
 - Desviación 6: VD r1, intento 1, INV por falla de comunicación Modbus, no consumió N (P5-X v1.2 §8.1).
 - Máscaras válidas: 3 de 8 (D, F, G). Siguiente: día 2, con K r13 y luego VL, VJ, VI.
+
+## 2026-12-15
+
+Día 2 de la extensión (P5-X v1.2, orden VL → VJ → VI). Cableado de la v1.10 sin cambios.
+
+### K réplica 13 (07:37, P5-X v1.2, commit `a8c76b3`): **cumple** — K del día `[AUTOR, 2026-12-15]`
+
+- Archivos: `P5Xv1.2_K_r13_run_18_Test_taken_at_2026-12-15_07-37-48_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_K_r13.txt` (de `output.txt`, commit `ce5a613` del banco), lecturas DIN en `prueba K replica 13, 15 12 2026.txt` (de `lecturas de sensores corrida K, réplica 13.txt`), logs en `logs_servidores_K_r13/`.
+- Reposo de 301 s con todo apagado. Tramo de 690 s («Fin de la corrida K: 690 s»), 317 muestras. Caudal medio 294.8 L/h; T inlet 19.78 °C; T amb 21.31 °C. Muestreo de 2.17 s (mediana), máximo 3.0 s. Sin recalibrar (calibración del 27-11). Ningún aviso Modbus.
+
+| | R1 | R2 | R3 | R4 |
+|---|---|---|---|---|
+| Sola: transmisor / DIN (A) | 9.86 / 9.70 | 9.24 / 9.24 | 9.51 / 9.48 | 9.34 / 9.08 |
+| Sola: diferencia | +1.7 % | 0.0 % | +0.3 % | +2.9 % |
+| Las 4: transmisor / DIN (A) | 9.74 / 9.54 | 9.23 / 9.23 | 9.43 / 9.33 | 9.31 / 9.13 |
+| Las 4: diferencia | +2.1 % | 0.0 % | +1.1 % | +1.9 % |
+
+- **Criterio cumplido** (8 de 8 dentro del 5 %; máximo 2.9 %, R4 sola). Calculado con `corriente_transmisor()` de `campana/tablas_p7.py`; lecturas DIN en `k_lecturas_din.csv` (`transcribir_din_k.py`, ahora r3–r13).
+- Tensión de red más alta que en K r12: DIN 214–222 V con cada resistencia sola (K r12: 210–219 V); potencia con las 4 de 6.3 kW (K r12: 5.75 kW). Razón corriente/tensión igual a la de K r12 dentro de 1.3 %: las perillas no se movieron. Caudal con comando de 300 L/h: 294.8 L/h (K r12: 286.6 L/h), coherente con la tensión.
+- Máscara K sin discrepancias. T1–T4 máx. 28.0 °C. Canales sin lecturas en 0 ni en fondo de escala. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
+- Habilita VL, VJ y VI.

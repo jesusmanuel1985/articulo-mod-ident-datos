@@ -79,3 +79,11 @@ replica,etapa,resistencia,V,A,kW,archivo,sha256_archivo
 12,las4,2,212,8.95,1.6,"prueba K replica 12, 14 12 2026.txt",b80ba4be414114158e73b7b24fd826e3777c28a1f1c1d9aba8fb5d6fd7a12fdb
 12,las4,3,211,9.03,1.4,"prueba K replica 12, 14 12 2026.txt",b80ba4be414114158e73b7b24fd826e3777c28a1f1c1d9aba8fb5d6fd7a12fdb
 12,las4,4,217,8.78,1.4,"prueba K replica 12, 14 12 2026.txt",b80ba4be414114158e73b7b24fd826e3777c28a1f1c1d9aba8fb5d6fd7a12fdb
+13,sola,1,222,9.7,1.6,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,sola,2,214,9.24,1.7,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,sola,3,218,9.48,1.6,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,sola,4,222,9.08,1.5,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,las4,1,220,9.54,1.6,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,las4,2,216,9.23,1.7,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,las4,3,216,9.33,1.5,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871
+13,las4,4,223,9.13,1.5,"prueba K replica 13, 15 12 2026.txt",bd99a2dc1d4c7be61d22d292faed25ae8127bcf10f62141ef5eeb2a727b24871

@@ -1,0 +1,11 @@
+{
+  "version_P5": "Xv1.2",
+  "corrida": "K",
+  "replica": "13",
+  "commit": "a8c76b3ecb8bab59e129397fb40ec9a53d4e9293",
+  "senales": [
+    "comando_K.csv",
+    "mascara_K.csv"
+  ],
+  "duracion_s": 690
+}
