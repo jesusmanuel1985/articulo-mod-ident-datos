@@ -938,3 +938,30 @@ Día 2 de la extensión (P5-X v1.2, orden VL → VJ → VI). Cableado de la v1.1
 - Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.52 A, R2 9.10 A, R3 9.33 A, R4 9.02 A, coherentes con VL. Lecturas bajo 8 A: subida del transmisor tras cada encendido.
 - Fracción del tramo útil con las cuatro encendidas: 0.0 %, como prevé la máscara J. No se calculó ninguna métrica de predicción.
 - Registrada en `datos_campana/extension_corridas_validas.json` (J). Habilita VI.
+
+### VI réplica 1 (11:46, P5-X v1.2, commit `2a18df4`): **completa, válida** `[AUTOR, 2026-12-15]`
+
+- Archivos: `P5Xv1.2_VI_r1_run_18_Test_taken_at_2026-12-15_11-46-50_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VI_r1.txt` (de `output.txt`, commit `204a761` del banco), logs en `logs_servidores_VI_r1/`. K del día: réplica 13 (cumple). Máscara I con `comando_V.csv`; tercera del día 2. SHA-256 de `mascara_I.csv` del banco igual al de `campana/senales/`. Ningún aviso Modbus.
+- Reposo de 390 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras; pendiente de T4 en los 300 s previos −0.045 °C/min (V2). Inicio del tramo a las 11:53:35; termina a las 13:33:33 con «Fin de la corrida VI: 6000 s» y «Client stopped by user».
+- T0 al inicio 19.16 °C; T amb al inicio 22.54 °C; **T amb media del tramo 22.68 °C** (tras los 900 s, 22.72 °C; rango 22.30–23.02 °C).
+- Validez:
+  - Muestreo de 2.20 s (mediana), sin valores faltantes. **Un hueco de 12.1 s** en t = 1765–1777 s (12:22:59): ≈ 4–5 muestras perdidas de 2725 (≈ 0.2 %, V1 ≤ 2 %). La terminal no registra error, aviso Modbus ni excepción en ese intervalo: el lazo tardó 12 s en una vuelta y siguió. Causa no identificada (probablemente una lectura lenta resuelta por los reintentos internos de pymodbus, o una pausa del PC). Sin transiciones de la máscara entre t = 1750 y 1790 s; el comando de caudal varió solo entre 213 y 218 L/h en el hueco.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara I: 2 muestras distintas, en t = 0 (escalón desde el reposo apagado) y en t = 2.1 s (R4 aún sin marcar encendida; retraso de muestreo), ambas dentro del transitorio descartado. Estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 22.68 °C frente a 23.94 °C, la media de IS e IP; diferencia 1.26 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2305. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2305.**
+  - T1–T4 máx. 31.26 °C. Potencia total máx. 6.44 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Caudal con comando de 400 L/h: 375.6 L/h; con 200 L/h: 209.2 L/h.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.55 A, R2 9.23 A, R3 9.39 A, R4 9.23 A. Lecturas bajo 8 A: subida del transmisor tras cada encendido.
+- Fracción del tramo útil con las cuatro encendidas: 10.0 %. No se calculó ninguna métrica de predicción.
+- Registrada en `datos_campana/extension_corridas_validas.json` (I).
+
+### Cierre del día 2 de la extensión
+
+| Máscara | Corrida | Versión | K | Muestras útiles | T amb media (°C) |
+|---|---|---|---|---|---|
+| L | VL r1 | Xv1.2 | r13 | 2340 | 21.99 |
+| J | VJ r1 | Xv1.2 | r13 | 2337 | 22.21 |
+| I | VI r1 | Xv1.2 | r13 | 2305 | 22.68 |
+
+- Sin interrupciones. Máscaras válidas: 6 de 8 (D, F, G, I, J, L). Siguiente: día 3, con K r14 y luego VE, VH.
