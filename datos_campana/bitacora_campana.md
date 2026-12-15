@@ -904,3 +904,20 @@ Día 2 de la extensión (P5-X v1.2, orden VL → VJ → VI). Cableado de la v1.1
 - Tensión de red más alta que en K r12: DIN 214–222 V con cada resistencia sola (K r12: 210–219 V); potencia con las 4 de 6.3 kW (K r12: 5.75 kW). Razón corriente/tensión igual a la de K r12 dentro de 1.3 %: las perillas no se movieron. Caudal con comando de 300 L/h: 294.8 L/h (K r12: 286.6 L/h), coherente con la tensión.
 - Máscara K sin discrepancias. T1–T4 máx. 28.0 °C. Canales sin lecturas en 0 ni en fondo de escala. Logs: sin errores en caudal y PWM; válvulas termina con el `TypeError` de apagado ya conocido.
 - Habilita VL, VJ y VI.
+
+### VL réplica 1 (07:59, P5-X v1.2, commit `ce5a613`): **completa, válida** `[AUTOR, 2026-12-15]`
+
+- Archivos: `P5Xv1.2_VL_r1_run_18_Test_taken_at_2026-12-15_07-59-00_part_1.csv` (+ `.meta.json`, `part_2.csv`), terminal en `output_VL_r1.txt` (de `output.txt`, commit `00dff63` del banco), logs en `logs_servidores_VL_r1/`. K del día: réplica 13 (cumple). Máscara L con `comando_V.csv`; primera del día 2. SHA-256 de `mascara_L.csv` del banco igual al de `campana/senales/`. Ningún aviso Modbus.
+- Reposo de 389 s a 300 L/h, con las 4 resistencias apagadas en todas las muestras; pendiente de T4 en los 300 s previos −0.044 °C/min (V2). Inicio del tramo a las 08:05:44; termina a las 09:45:42 con «Fin de la corrida VL: 6000 s» y «Client stopped by user».
+- T0 al inicio 19.72 °C; T amb al inicio 21.55 °C; **T amb media del tramo 21.99 °C** (tras los 900 s, 22.04 °C; rango 21.55–22.29 °C).
+- Validez:
+  - Muestreo de 2.18 s (mediana), máximo 3.17 s (en t = 47 s, dentro del transitorio descartado), sin huecos ni valores faltantes.
+  - Consigna de caudal igual a `comando_V.csv` en todas las muestras, admitiendo el desfase de muestreo (≤ 4 s); solo la muestra de t = 0 conserva los 300 L/h del reposo.
+  - Máscara L: 3 muestras distintas, en t = 0 (escalón desde el reposo apagado) y en t = 789.0 y 2026.8 s, 0.03 y 1.8 s después de una transición programada (retraso de muestreo). Estado y comando coinciden en todas las demás (V1).
+  - V3: T amb media 21.99 °C frente a 23.94 °C, la media de IS e IP; diferencia 1.95 °C (± 5 °C).
+  - Exclusiones de §3 tras los 900 s: 0 de 2340. Ninguna lectura de Flow1 sobre 420 L/h. **Muestras útiles: 2340.**
+  - T1–T4 máx. 35.57 °C. Potencia total máx. 6.26 kW. Sin errores en los servidores de caudal y PWM; el de válvulas termina con el `TypeError` de apagado ya conocido.
+- Caudal con comando de 400 L/h: 380.3 L/h (día 1: ≈ 375 L/h); con 200 L/h: 201.0 L/h. Coherente con la tensión de red más alta de K r13.
+- Canales de corriente sin lecturas en 0 ni en fondo de escala. Medias con la resistencia encendida tras los 900 s: R1 9.59 A, R2 9.10 A, R3 9.43 A, R4 9.06 A, más altas que el día 1 por la tensión. Lecturas bajo 8 A: subida del transmisor tras cada encendido.
+- Fracción del tramo útil con las cuatro encendidas: 2.9 %. No se calculó ninguna métrica de predicción.
+- Registrada en `datos_campana/extension_corridas_validas.json` (L). Habilita VJ.
