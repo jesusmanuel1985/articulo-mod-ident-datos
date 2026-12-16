@@ -547,7 +547,7 @@ The mean error of the smooth-branch model was $-0.57$~\si{\celsius} for mask B a
 
 Figure~\ref{fig:series} shows the predictions of the three models against the measured $T_4$ for one replicate per mask. The PRBS-branch model follows the measurement, with an RMSE$_H$ of 0.58 and 0.57~\si{\celsius} in these two replicates. The FOPDT model shows larger excursions than the measurement after several changes of flow and heater state. The smooth-branch model lies below the measurement in several intervals of both replicates, in line with its negative mean error.
 
-E2, also exploratory, compares the error of the smooth-branch model between flow ranges. In the six validation runs, no prediction instant had a mean measured flow between 200 and 267~L/h over its horizon. All 1864 instants of each run fell between 267 and 400~L/h. E2 cannot be evaluated with these data.
+E2, also exploratory, compares the error of the smooth-branch model between flow ranges. In the six validation runs, no prediction instant had a mean measured flow between 200 and 267~L/h over its horizon. All 1864 instants of each run fell between 267 and 400~L/h. E2 cannot be evaluated with these data. The extension runs replayed the same command, and their prediction instants also stayed above 267~L/h.
 
 \begin{figure}[htbp]
 \centering
@@ -567,7 +567,7 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 
 \begin{table}[htbp]
 \centering
-\caption{Prediction error 1000~s ahead per validation replicate of masks B and C and per run of the extension masks D to L. RMSE$_H$, $s(T_4)$ and mean errors are in \si{\celsius}, and FIT$_H$ of the bilinear-PRBS model is in \%. The mean error is prediction minus measurement.}
+\caption{Prediction error 1000~s ahead per validation replicate of masks B and C and per run of the extension masks D to L. RMSE$_H$, $s(T_4)$ and mean errors are in \si{\celsius}, and FIT$_H$ of the PRBS-branch model is in \%. The mean error is prediction minus measurement.}
 \label{tab:rmse}
 \footnotesize
 \begin{tabular}{llcccccccc}
@@ -604,7 +604,7 @@ L & -- & 0.95 & 0.53 & 1.07 & 4.39 & 3.49 & 84.8 & $-$0.71 & $-$0.09 \\
 \subsection{Non-inferiority over eight additional cloud masks (H1x, A1x, E3x, E4x)}
 \label{sec:extension_results}
 % [P8: borrador de Claude desde campana/resultados/extension.json (evaluación única del 2026-12-16) y la bitácora; solo hechos (R2). Ancla principal: Fig. F7 (H1x, A1x); E3x en F8 (el autor puede pasarla al suplementario); valores por máscara en la Tabla 6.]
-All eight new masks gave a valid run, so H1x was evaluated with eight masks. Over these masks the PRBS-branch model had a mean RMSE$_H$ of 0.57~\si{\celsius}, against 4.37~\si{\celsius} for persistence, and a mean FIT$_H$ of 82.4\%, as Table~\ref{tab:rmse} lists. No mask fell below 74\%. Gate V5x is met, so H1x and A1x can be evaluated.
+All eight new masks gave a valid run, so the extension has eight masks. Over these masks the PRBS-branch model had a mean RMSE$_H$ of 0.57~\si{\celsius}, against 4.37~\si{\celsius} for persistence, and a mean FIT$_H$ of 82.4\%, as Table~\ref{tab:rmse} lists. No mask fell below 74\%. Gate V5x is met, so H1x and A1x can be evaluated.
 
 The FOPDT model had a mean RMSE$_H$ of 1.11~\si{\celsius} over the new masks. The difference $d_{1,k}$ was negative in all eight masks, from $-0.82$~\si{\celsius} for mask G to $-0.30$~\si{\celsius} for mask I, as Fig.~\ref{fig:ext}b shows. Its mean was $-0.54$~\si{\celsius}, with one-sided 95\% bounds of $-0.65$ and $-0.43$~\si{\celsius}. The upper bound is below zero, so A1x is supported.
 
