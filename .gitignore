@@ -13,3 +13,7 @@ paquete_datos/
 # PDF de artículos con derechos de autor (no publicar)
 Articulos nuevos/
 TReQ Tools*.pdf
+
+# Copia de lectura en español (no versionada)
+manuscrito/Paper_Loreto_Baima_es.tex
+manuscrito/Paper_Loreto_Baima_es.pdf
