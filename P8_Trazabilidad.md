@@ -1,82 +1,96 @@
-# P8 — Tabla de trazabilidad por párrafo (Estudio 1)
+# P8 — Tabla de trazabilidad por párrafo (Estudio 1 y extensión)
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: parcial — 2026-12-09; pendiente de regenerar tras la reestructuración del 2026-12-10 y los resultados de la extensión** (secciones, tablas y figuras renumeradas: ver P7 v1.5). (figuras renumeradas tras agregar el esquema del banco como Fig. 2). Cubre Introducción, Métodos, Resultados y Discusión. Faltan Resumen, highlights, Conclusiones y la declaración de transparencia, que redacta el autor. Elaborada por Claude a partir del texto compilado. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). El manuscrito **aún no** incorpora esos resultados: §3.5 está vacía y varios párrafos de Métodos y Discusión deben actualizarse, como se marca abajo con **[actualizar]**. Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
+
+Correspondencia de etiquetas (texto ↔ P2/P3): H1 = C0; A1 = C1; A2 = C2; A3 = C7; E1 = C3; E2 = C4; V5 = E4 de P3. Extensión (P5-X): H1x, A1x, V5x, E3x (prueba I5), E4x (prueba I4).
+
+Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H. Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación.
 
 ## 1. Introducción
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §1 ¶1 | X2 | Roca 2008, Ampuño 2018, Ampuño 2019; Medinelli 2007 | ctx | Estructura bilineal establecida; Medinelli respalda su propia frase |
-| §1 ¶2 | — | Brus 2010, Chook 2007, Núñez-Reyes 2005, Leconte 2012 | ctx | Motivación de P1, una cita por motivo |
-| §1 ¶3 | X1, X4 | Braun 2002, Rivera 2009; Bagle 2026, Larsson 2015; Roca 2008, Ampuño 2019 | ctx | **Enunciado de novedad** con los mismos R# que P1 (R3 de P8) |
-| §1 ¶4 | H0 (C0), C7, C1 | — | met. | Pregunta, expectativa y diseño; anticipa los apoyos sin dar resultados |
+| §1 ¶1 | X2 | Roca 2008, Ampuño 2018, Ampuño 2019, Brus 2010; Medinelli 2007, Chook 2007 | ctx | Estructura bilineal establecida y dependencia con el caudal |
+| §1 ¶2 | — | Rivera 2003, Camacho 2024, Núñez-Reyes 2005, Leconte 2012 | ctx | Costo de identificar en planta; motivación del banco |
+| §1 ¶3 | X1, X4 | Braun 2002, Rivera 2009; Bagle 2026, Larsson 2015; Kiss 2024, Heinz 2017 | ctx | **Enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8) |
+| §1 ¶4 | H1 | Grote-Ramm 2024, Soto 2026 | ctx | Prueba con reglas fijadas antes; qué implicaría cada desenlace |
+| §1 ¶5 | — | — | met. | Estructura del documento; anuncia la extensión |
 
 ## 2. Métodos
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §2 intro | todos | **Fig. 1** (diagrama de la metodología) | met. | Procedimiento y fechas; referencia a la Tabla 1 |
-| §2.1 ¶1–3 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Banco, circuito y adquisición; parafraseado del artículo anterior del autor (no publicado, sin cita) |
-| §2.1 ¶2 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Potencia medida y K diaria; L5 mencionado donde aparece (regla 11 del autor) |
-| §2.1 ¶3 | — | Tabla 2 | met. | Recableado de la v1.10 |
-| §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019; Tabla S4 | met. + ctx | Modelo bilineal y desfases b_i |
-| §2.2 ¶2 | — | — | met. | Estimación (contrastada con `estimar_modelos.py`) |
-| §2.2 ¶3 | C3 | Künsch 1989 | met. | Bootstrap por bloques |
-| §2.2 ¶4 | C1 | Ljung 1999 | met. | FOPDT |
-| §2.2 ¶5 | — | Tablas S2–S3 | met. | Congelación del 3‑12 |
-| §2.3 ¶1 | C2 | Fig. 3a; Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) |
-| §2.3 ¶2 | — | Fig. 3c | met. | Máscaras y por qué dos |
-| §2.4 ¶1 | C7 | — | met. | Matriz de corridas y orden alternado |
-| §2.4 ¶2 | E2 | — | met. | Justificación de n_rep = 3 (piloto 0.12 °C) |
-| §2.4 ¶3 | — | lista V1–V4 | met. | Reposo, transitorio y compuertas |
-| §2.5 ¶0 | C0–C4, C7 | **Tabla 1** (claims) | met. | Define H1, A1–A3, E1–E2 con estatus y regla |
-| §2.5 ¶1 | E1, E3 | — | met. | Métrica RMSE_H (contrastada con `evaluar_c0_c1.py`) |
-| §2.5 ¶2 | V5 / E4 | — | met. | Compuerta V5 |
-| §2.5 ¶3 | C0 | Eq. (3); GUM 2008 | met. | u_comb, margen justificado, regla y combinación |
-| §2.5 ¶4 | C1, C7, C3 | — | met. | Reglas de los demás claims |
-| §2.5 ¶5 | C0, C1, V5 | Tabla S3 | met. | Diseño congelado; scripts fijados antes de leer la validación |
-| §2.6 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8) |
-| §2.6 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias (por confirmar con el autor) |
-| §2.7 | — | — | **pendiente** | Declaración de transparencia: la redacta el autor (R13) |
+| §2.1 | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión. **[actualizar]** fechas de (8) «14–27 Dec» → 14–16 Dec y (9) «Dec» → 16 Dec |
+| §2.2 ¶1–3 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Banco, circuito y adquisición; parafraseado del artículo anterior del autor (no publicado, sin cita) |
+| §2.2 ¶4 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Potencia medida y K diaria; Tabla S1 ya incluye K r12–r14 (16-12) |
+| §2.2 ¶5 | — | Tabla 2 | met. | Recableado de la v1.10 |
+| §2.3 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024; Tabla S2 | met. + ctx | Modelo bilineal y offsets b_i |
+| §2.3 ¶2 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
+| §2.3 ¶3 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
+| §2.3 ¶4 | A1 | Ljung 1999 | met. | FOPDT |
+| §2.3 ¶5 | — | §3.2 | met. | Congelación del 3-12 |
+| §2.4 ¶1 | A2 | Fig. 3; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
+| §2.4 ¶2 | — | Fig. 3d–f | met. | Máscaras y por qué dos |
+| §2.5 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
+| §2.5 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
+| §2.5 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
+| §2.5 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca. **[actualizar]** si se quiere cubrir la extensión: VG y VI perdieron ≈ 0.1 y 0.2 % de muestras (hoy dice «No valid run lost any sample») |
+| §2.5 ¶5 | — | — | met. | N = 1 y corte externo |
+| §2.6 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
+| §2.6 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
+| §2.6 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
+| §2.6 ¶4 | H1 | Eq. (3); GUM 2008 | met. | u_comb |
+| §2.6 ¶5 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
+| §2.6 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
+| §2.6 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
+| §2.7 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
+| §2.7 ¶2 | — | — | met. | Máscaras D–J y L, una corrida cada una. **[actualizar]** hechos de la campaña: 14–16-12, 8 de 8 válidas, desviación 6 |
+| §2.7 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
+| §2.8 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8). **[actualizar]** «Eight runs or attempts», «Five deviations» → agregar VD r1 intento 1 y la desviación 6; Tabla 2 sin filas de la extensión |
+| §2.8 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
+| §2.9 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
 
 ## 3. Resultados
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §3.1 | C7 | **Fig. 4** (ancla principal) | conf., sostenido | K, cociente e intervalo frente a 1.5 |
-| §3.2 | C2 | **Fig. 3a** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando |
-| §3.3 ¶1 | V5 / E4 | **Fig. 5a** (ancla principal); Tabla 4 | conf., cumple | R_p frente a persistencia y FIT_H |
-| §3.3 ¶2 | C1 | **Fig. 5b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
-| §3.4 ¶1 | C0 | Fig. 6a; Tabla 4 | desc. | RMSE_H por rama, margen M y σ_d |
-| §3.4 ¶2 | C0, L3 | **Fig. 6b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
-| §3.4 ¶3 | C0 | Tabla 4 | desc. | Errores medios, sin explicarlos (R2) |
-| §3.4 ¶4 | C0, C1, E4 | Fig. 7 (series; ancla secundaria, RED v1.2) | desc. | Hechos de la figura; con RMSE_H de las réplicas mostradas |
-| §3.5 ¶1 | C3 | **Fig. 8** (ancla principal); Tabla S2 | expl., sostenido | Solapamiento y ancho de los intervalos |
-| §3.5 ¶2 | C4 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | — |
+| §3.1 ¶1 | A3 | **Fig. 4** (ancla principal) | conf., sostenido | G, cociente e intervalo frente a 1.5 |
+| §3.1 ¶2 | A2 | **Fig. 3b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando |
+| §3.2 ¶1 | — | Tablas 4–5 | desc. | Parámetros de los tres modelos congelados |
+| §3.2 ¶2 | E1 | **Fig. 5** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos |
+| §3.3 ¶1 | V5 | **Fig. 6a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H |
+| §3.3 ¶2 | A1 | **Fig. 6b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
+| §3.4 ¶1 | H1 | Fig. 7a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
+| §3.4 ¶2 | H1, L3 | **Fig. 7b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
+| §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2) |
+| §3.4 ¶4 | H1, A1 | Fig. 8 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas |
+| §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | — |
+| §3.5 | H1x, A1x, V5x, E3x, E4x, sensibilidad | `campana/resultados/extension.json` | **pendiente de redactar** | Desenlaces ya obtenidos: V5x cumple; H1x no concluyente (ē −0.128 °C, límite superior +0.057 °C); A1x sostenido; E3x ρ +0.50 [−0.46, 0.98]; E4x −0.596 °C [−0.933, −0.259]; sensibilidad no concluyente. Falta decidir anclas (figura o tabla nueva, P6/P7) y el encuadre, que decide el autor |
 
-Verificación de R2: ningún párrafo de Resultados usa lenguaje causal ni de mecanismo (escaneo del 2026-12-09).
+Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 usa lenguaje causal ni de mecanismo; las apariciones de «therefore» y «since» aplican una regla de decisión.
 
 ## 4. Discusión
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §4 ¶1 (I1) | C7, C1 | Figs. 4 y 5; Roca 2008, Ampuño 2018/2019 | conf. + ctx | Estructura bilineal respaldada |
-| §4 ¶2 (I2) | C0; X1 | Bagle 2026, Larsson 2015 | ctx | Acota los trabajos previos a una máscara; no generaliza |
-| §4 ¶3 (I3) | C3 | Fig. 8 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
-| §4 ¶4 (I4, I5) | — | Tabla 4; diseño de las máscaras | **hip.** | Declaradas como no probadas; no deben ir al Resumen ni a Conclusiones (R12) |
-| §4 ¶5 (I6, I7) | — | L1 | **hip.** | Implicación práctica y déficit de energía |
+| §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada. **[revisar]** A1x sostenido refuerza el mismo hecho con 8 máscaras más |
+| §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | Acota los trabajos previos a una máscara. **[actualizar]** con H1x no concluyente (pendiente en `extension_estado.md`) |
+| §4 ¶3 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
+| §4 ¶4 (I4, I5) | — | Tabla 6; diseño de las máscaras; §2.7 | **hip.** | Declaradas no probadas con B y C. **[actualizar]** E3x y E4x ya tienen resultado; su estatus en el texto lo decide el autor |
+| §4 ¶5 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; pide más realizaciones de nubes, que la extensión aportó |
+| §4 ¶6 (I7) | — | Tabla S2 | **hip.** | Déficit de energía |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | — |
-| §4.1 L2 | L2 | — | lím. (declarado) | Una campaña, una identificación por rama |
-| §4.1 L3 | L3 | Fig. 6b | lím. (**medido**) | Alcance del PAR |
-| §4.1 L4 | L4 | Roca 2008, Ampuño 2019 | lím. (declarado) | — |
+| §4.1 L2 | L2 | — | lím. (declarado) | «One campaign and two cloud masks». **[actualizar]** tras la extensión (pendiente en `extension_estado.md`) |
+| §4.1 L3 | L3 | Fig. 7b | lím. (**medido**) | Alcance del PAR |
+| §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
 | §4.1 L5 | L5 | — | lím. (declarado) | — |
 | §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
-| §4.1 otros | — | Tabla S4 | lím. | T_amb, h_i, déficit de energía, b_i, C4, rango |
+| §4.1 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango |
 
 Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S5.
 
@@ -84,7 +98,9 @@ Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S
 
 | Parte | Responsable | Restricción principal |
 | --- | --- | --- |
-| Título, highlights, Resumen | Autor | C0 = PAR sin suavizar (R6); sin I4–I7 (R12) |
-| Conclusiones | Autor | Solo H0 mediante C0 y sus apoyos (R7) |
-| Declaración de transparencia (§2.7) | Autor | R13 |
+| Encuadre de H1x (no concluyente) y estatus de E3x, E4x | Autor | P8 R13; H1x no concluyente sin suavizar (R6) |
+| §3.5 y actualizaciones marcadas **[actualizar]** | Claude, tras el encuadre del autor | Solo hechos de `extension.json` y la bitácora |
+| Título, highlights, Resumen | Autor | H1 = PAR y H1x no concluyente sin suavizar (R6); sin I4–I7 como hallazgos (R12) |
+| Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
+| §2.9 Pre-especificación y desviaciones | Autor | R13; decisión abierta |
 | Filas de esas partes en esta tabla | Claude, al recibir el texto | — |

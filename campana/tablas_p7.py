@@ -61,15 +61,15 @@ def corriente_transmisor(ruta):
 
 
 def k_diarias():
-    """S-T1: diferencia transmisor − DIN (%) de K r3–r11, desde los CSV crudos y datos_campana/k_lecturas_din.csv."""
+    """S-T1: diferencia transmisor − DIN (%) de K r3–r14 (r12–r14: extensión P5-X), desde los CSV crudos y datos_campana/k_lecturas_din.csv."""
     import csv as _csv
     din = {}
     for r in _csv.DictReader(open(RAIZ / "datos_campana" / "k_lecturas_din.csv", encoding="utf-8")):
         din[(int(r["replica"]), r["etapa"], int(r["resistencia"]))] = float(r["A"])
     crudos = RAIZ / "datos_campana" / "crudos"
     filas = []
-    for n in range(3, 12):
-        ruta = next(crudos.glob(f"P5v*_K_r{n}_run_18_*_part_1.csv"))
+    for n in range(3, 15):
+        ruta = next(crudos.glob(f"P5*_K_r{n}_run_18_*_part_1.csv"))
         version = ruta.name.split("_")[0][2:]
         tr = corriente_transmisor(ruta)
         dif = [100 * (tr[e][k] / din[(n, e, k + 1)] - 1) for e in ("sola", "las4") for k in range(4)]
