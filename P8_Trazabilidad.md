@@ -8,7 +8,7 @@ Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto
 
 Correspondencia de etiquetas (texto ↔ P2/P3): H1 = C0; A1 = C1; A2 = C2; A3 = C7; E1 = C3; E2 = C4; V5 = E4 de P3. Extensión (P5-X): H1x, A1x, V5x, E3x (prueba I5), E4x (prueba I4).
 
-Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series, Fig. 9 extensión (H1x, A1x), Fig. 10 E3x. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H (con bloque de la extensión). Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación.
+Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series, Fig. 9 extensión (H1x, A1x), Fig. 10 E3x. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H (con bloque de la extensión). Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación; Fig. S1 máscaras D–L.
 
 ## 1. Introducción
 
@@ -49,7 +49,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.6 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
 | §2.6 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
 | §2.7 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
-| §2.7 ¶2 | — | — | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
+| §2.7 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.7 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
 | §2.8 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
 | §2.8 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |

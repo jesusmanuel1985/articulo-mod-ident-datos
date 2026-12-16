@@ -1,7 +1,7 @@
 """Figuras F1–F6 del F-set de P7 (Estudio 1), a ancho de una columna (8.5 cm) cuando es posible.
 
 Uso: python figuras_p7.py               # F1–F6 (Estudio 1)
-     python figuras_p7.py --extension   # F7–F8 (extensión P5-X, desde campana/resultados/extension.json)
+     python figuras_p7.py --extension   # F7–F8 (extensión P5-X, desde campana/resultados/extension.json) y FS1 (máscaras D–L)
 
 Lee solo resultados de P6 y archivos de señales (con hash registrado): campana/senales/, campana/resultados/
 (v5.json, c0_c1.json, c3.json) y los CSV de NL en datos_campana/crudos/ (K_b con analisis_bloque_nl.py, sin
@@ -371,9 +371,36 @@ def f8():
     guardar(fig, "F8_E3x")
 
 
+def fs1():
+    """Figura suplementaria S1: las 8 máscaras de la extensión, con los tramos en que las cuatro están encendidas."""
+    letras = "DEFGHIJL"
+    fig, axes = plt.subplots(len(letras), 1, figsize=(W1, 17 * CM), sharex=True)
+    tt = np.arange(0, 6000, 1.0)
+    for ax, k in zip(axes, letras):
+        m = leer(SEN / f"mascara_{k}.csv")
+        n = np.array([m[np.searchsorted(m[:, 0], x, side="right") - 1, 1:5].sum() for x in tt])
+        ax.broken_barh(tramos_on(tt, (n == 4).astype(int)), (0, 4), facecolors="0.85", linewidth=0)
+        for p in range(1, 5):
+            ax.broken_barh(tramos_on(m[:, 0], m[:, p]), (4 - p + 0.32, 0.36), facecolors="k", linewidth=0)
+        ax.set_yticks([3.5, 2.5, 1.5, 0.5])
+        ax.set_yticklabels(["Coll. 1", "Coll. 2", "Coll. 3", "Coll. 4"], fontsize=6)
+        ax.tick_params(axis="y", length=0)
+        ax.set_ylim(0, 4)
+        ax.set_ylabel(f"Mask {k}", fontsize=8)
+        ax.text(1.0, 1.02, f"four heaters on {100 * np.mean(n == 4):.1f} % of the run", transform=ax.transAxes,
+                ha="right", va="bottom", fontsize=6.5)
+        print(f"FS1: máscara {k}: fracción con las 4 encendidas {100 * np.mean(n == 4):.1f} %")
+    axes[-1].set_xlim(0, 6000)
+    axes[-1].set_xlabel("time (s)")
+    fig.align_ylabels(axes)
+    fig.tight_layout(h_pad=0.35)
+    guardar(fig, "FS1_mascaras_extension")
+
+
 if __name__ == "__main__" and "--extension" in sys.argv:
     f7()
     f8()
+    fs1()
 elif __name__ == "__main__":
     f1()
     f2()
