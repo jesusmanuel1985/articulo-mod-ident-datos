@@ -2,7 +2,7 @@
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos (16-12); varios párrafos de Métodos y Discusión deben actualizarse, como se marca abajo con **[actualizar]**. Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos, y la Introducción, Métodos, Resultados y Discusión se revisaron completas el 16-12 con los hechos de la extensión. I7 se eliminó de la Discusión (decisión del autor) y queda solo en «Other limits». Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
 
@@ -85,11 +85,11 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | --- | --- | --- | --- | --- |
 | §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
 | §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
-| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple el tercer caso de §1 ¶4 |
+| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple el tercer caso de §1 ¶5; agrega la ganancia operacional de §2.4 (1.8 frente a ≈ 38 L/h por s) |
 | §4 ¶4 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
-| §4 ¶5 (I4, I5) | E4x, E3x | Tabla 6; Fig. 10; §2.7 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); I5 abierta (E3x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
-| §4 ¶6 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
-| §4 ¶7 (I7) | — | Tabla S2 | **hip.** | Déficit de energía |
+| §4 ¶5 (I4) | E4x | Tabla 6; §2.7 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
+| §4 ¶6 (I5) | E3x | Fig. 10 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
+| §4 ¶7 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; cierre reordenado (16-12); el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
 | §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
@@ -105,8 +105,6 @@ Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S
 
 | Parte | Responsable | Restricción principal |
 | --- | --- | --- |
-| Encuadre de H1x (no concluyente) y estatus de E3x, E4x | Autor | P8 R13; H1x no concluyente sin suavizar (R6) |
-| Actualizaciones marcadas **[actualizar]** | Claude, tras el encuadre del autor | Solo hechos de `extension.json` y la bitácora |
 | Título, highlights, Resumen | Autor | H1 = PAR y H1x no concluyente sin suavizar (R6); sin I4–I7 como hallazgos (R12) |
 | Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
 | §2.9 Pre-especificación y desviaciones | Autor | R13; decisión abierta |
