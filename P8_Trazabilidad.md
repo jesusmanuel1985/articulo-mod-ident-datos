@@ -92,7 +92,7 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
 | §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
-| §4.1 L3 | L3 | Fig. 7b | lím. (**medido**) | Alcance del PAR |
+| §4.1 L3 | L3, H1x | Figs. 7b y 9a | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
 | §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
 | §4.1 L5 | L5 | — | lím. (declarado) | — |
 | §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
