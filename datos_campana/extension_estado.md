@@ -47,11 +47,13 @@ P="../tesis-magister-joaquin-tobar/.venv/bin/python"   # desde la raíz de Artic
 4. `$P campana/validez_k.py 14`. Criterio: 8 de 8 dentro del 5 %. Comparar tensión, potencia y razón corriente/tensión con la K anterior.
 5. Proponer, confirmar, registrar en la bitácora (nueva sección `## <fecha>` con el día de la extensión) y commit.
 
-## Después de la última corrida
+## Después de la última corrida (estado al 2026-12-16: todo lo delegable está hecho)
 
-1. ~~`$P campana/evaluar_extension.py` **una sola vez**~~ **Hecho el 16-12** (commit «Evaluación única de la extensión…»): V5x cumple, H1x no concluyente, A1x sostenido; no volver a correrlo. Detalle en la bitácora. (modo normal; SHA-256 del script fijado en la bitácora: `05bf88c3…`). Resultado en `campana/resultados/extension.json`; registrar en la bitácora como las evaluaciones únicas del Estudio 1.
-2. Manuscrito (`manuscrito/Paper_Loreto_Baima.tex`): escribir §3.5 (hoy marcador); actualizar §2.7 (fechas y hechos de la extensión), Fig. 1 pasos (8) y (9), Tabla S3 (filas de la extensión), Tabla 2 (desviación 6), Discusión (párrafo 2 y la limitación «One campaign and two cloud masks»).
-3. `campana/tablas_p7.py`, `k_diarias()`: ampliar a r3–r14 con el patrón `P5*_K_r{n}_…` (hoy solo r3–r11 con `P5v*`) para la Tabla S1.
-4. Regenerar la trazabilidad.
-5. Recordar al autor la decisión sobre §2.9 (escribirla, omitirla o 2–3 oraciones). No es delegable (metodología P8, R13), igual que el resumen, las conclusiones y el estatus epistémico de las interpretaciones.
-6. Estilo del manuscrito: inglés de EE. UU., sin referencias entre paréntesis a figuras o secciones, oraciones ≤ 40 palabras, sin punto y coma ni dos puntos en la prosa, cada umbral explicado donde aparece, «pre-specified» y nunca «pre-registered».
+1. **Hecho.** Evaluación única con `campana/evaluar_extension.py` (SHA-256 `05bf88c3…`), resultado en `campana/resultados/extension.json`: V5x cumple, **H1x no concluyente** (ē −0.128 °C, límite superior +0.057 °C), **A1x sostenido**, E3x ρ +0.50 [−0.46, 0.98], E4x −0.596 °C [−0.933, −0.259]; sensibilidad con B y C no concluyente. **No volver a correrlo.** Detalle en la bitácora.
+2. **Hecho.** Manuscrito: §3.5 redactada (Tabla 6 ampliada, Fig. 9 `figuras/F7_extension`, Fig. 10 `figuras/F8_E3x`, ambas con `campana/figuras_p7.py --extension`); §2.7, Fig. 1, Tabla 2 (desviación 6), §2.5 ¶4, §2.8, Tabla 3, Tabla S3; Discusión con el costo en grados, I4 e I5 exploratorias (decisión del autor del 16-12), puente al control con el signo del sesgo, L1, L2, L3 y rango de T amb; tercer caso en §1 ¶4.
+3. **Hecho.** Tabla S1 con K r3–r14 (`tablas_p7.k_diarias()`).
+4. **Hecho.** Trazabilidad regenerada (`P8_Trazabilidad.md`).
+5. **Análisis descriptivos posteriores a los datos** (registrados en la bitácora del 16-12, sin umbral ni desenlace): aritmética del sesgo (0.94 → ≈ 0.64 °C) ya usada en la Discusión; métricas operacionales de los comandos y la válvula (`campana/metricas_comando.py`, `metricas_comando.json`), **aún no usadas en el artículo: decide el autor**. Descartados por el autor: ANOVA y descomposición de varianza.
+6. **Pendiente del autor** (no delegable, P8 R13): §2.9 (escribirla, omitirla o 2–3 oraciones; si se escribe, incluir la desviación 6), título, resumen, highlights, conclusiones, declaración de uso de IA, CRediT, financiamiento, conflicto de interés, tabla de nomenclatura. Con el resultado nuevo, el resumen y las conclusiones deben informar H1 = PAR y H1x no concluyente sin suavizar (R6).
+7. Python: `../tesis-magister-joaquin-tobar/.venv/bin/python` para numpy y scipy; `/usr/bin/python3` para matplotlib (figuras). Compilación: `latexmk -pdf -outdir=build` en `manuscrito/`, y copiar `build/Paper_Loreto_Baima.pdf` a `manuscrito/` cuando el autor lo pida.
+8. Estilo del manuscrito: inglés de EE. UU., sin referencias entre paréntesis a figuras o secciones, oraciones ≤ 40 palabras, sin punto y coma ni dos puntos en la prosa, cada umbral explicado donde aparece, «pre-specified» y nunca «pre-registered».
