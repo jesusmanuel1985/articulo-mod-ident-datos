@@ -16,9 +16,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | --- | --- | --- | --- | --- |
 | §1 ¶1 | X2 | Roca 2008, Ampuño 2018, Ampuño 2019, Brus 2010; Medinelli 2007, Chook 2007 | ctx | Estructura bilineal establecida y dependencia con el caudal |
 | §1 ¶2 | — | Rivera 2003, Camacho 2024, Núñez-Reyes 2005, Leconte 2012 | ctx | Costo de identificar en planta; motivación del banco |
-| §1 ¶3 | X1, X4 | Braun 2002, Rivera 2009; Bagle 2026, Larsson 2015; Kiss 2024, Heinz 2017 | ctx | **Enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8) |
-| §1 ¶4 | H1 | Grote-Ramm 2024, Soto 2026 | ctx | Prueba con reglas fijadas antes; qué implicaría cada desenlace, incluido el intermedio (tercer caso, 16-12). Compromete a la Discusión a nombrar el costo en error de predicción |
-| §1 ¶5 | — | — | met. | Estructura del documento; anuncia la extensión |
+| §1 ¶3 | X1 | Braun 2002, Rivera 2009; Bagle 2026, Larsson 2015 | ctx | Diseño amigable con la planta y evidencia previa, lineal en la entrada |
+| §1 ¶4 | X1, X4 | Kiss 2024, Heinz 2017 | ctx | Tensión (menos transiciones de caudal, y más lentas; corregido el 16-12) y **enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8) |
+| §1 ¶5 | H1 | Grote-Ramm 2024, Soto 2026 | ctx | Prueba con reglas fijadas antes; qué implicaría cada desenlace, incluido el intermedio (tercer caso, 16-12). Compromete a la Discusión a nombrar el costo en error de predicción |
+| §1 ¶6 | — | — | met. | Estructura del documento; anuncia la extensión |
 
 ## 2. Métodos
 
