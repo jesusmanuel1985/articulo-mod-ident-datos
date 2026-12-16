@@ -791,11 +791,17 @@ Date & Version & Main change & Campaign data existing \\
 6--8 Dec & -- & Validation runs (VB r1--r3, VC r1--r3) & -- \\
 9 Dec & v1.11 (b47e54d9) & Aggregation of gate V5 clarified & Validation complete, no metric computed \\
 9 Dec & Scripts fixed (09e6d222, 69b82e90) & V5 and H1/A1 evaluation scripts, tested on identification data only & Validation read once afterwards \\
+\midrule
+10 Dec & Extension v1, v1.1 (b9cc428b) & Eight new masks D to L, H1x on the mean excess, A1x, V5x, E3x and E4x. Masks generated and run order drawn & Validation complete and evaluated \\
+10 Dec & Extension script fixed (05bf88c3) & Evaluation of V5x, H1x, A1x, E3x and E4x, tested on the validation runs of masks B and C only & No extension run \\
+14 Dec & Extension v1.2 (246dd8dc) & Deviation 6 and bounded retry of the acquisition readings & + K r12, VG, VD attempt 1 (INV, not analyzed) \\
+14--16 Dec & -- & Extension runs (VD to VL) & -- \\
+16 Dec & Evaluation of the extension & Script read the extension runs once & All eight masks valid, no metric computed before \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; r, replicate. Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
-% Fuente: P5_Diseno.md (historial), estado.json (versiones_previas, SHA-256) y bitácora.
+\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; VD to VL, extension runs with masks D to L; r, replicate. Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
+% Fuente: P5_Diseno.md y P5_Extension_Diseno.md (historial), estado.json (versiones_previas, P5X_congelada, SHA-256) y bitácora (10-12 a 16-12).
 \end{table}
 
 
