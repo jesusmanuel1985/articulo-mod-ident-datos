@@ -1055,3 +1055,27 @@ RMSE_H, d, e, d1 y error medio en °C. En las 8 máscaras M = R_p + 0.5, así qu
 - **E4x (exploratorio):** media del error medio del modelo suave −0.596 °C, IC 95 % [−0.933, −0.259] °C.
 - **Sensibilidad con B y C (n = 10): no concluyente.** ē = −0.125 °C, u_comb = 0.086, t = 1.833; intervalo [−0.283, +0.032] °C. Mismo desenlace que el análisis principal.
 - Desenlaces obtenidos aplicando de forma mecánica las reglas de P5-X §5. La interpretación y el estatus epistémico quedan para el autor.
+
+### Análisis descriptivos posteriores a los datos: costo de predicción y lado operacional `[AUTOR, 2026-12-16]`
+
+Hechos después de conocer la evaluación única de la extensión, a pedido del autor. El objetivo es dar una visión del balance entre la ganancia operacional de identificar con un comando suave y su costo para la predicción, que es la motivación de fondo del estudio. Ninguno es un claim, ninguno tiene umbral de decisión y ninguno cambia un desenlace (H1 = PAR, H1x no concluyente, A1 y A1x sostenidos). Si se usan en el artículo, se declaran como descriptivos y posteriores a los datos.
+
+- **Costo de predicción sin el sesgo** (aritmética sobre `extension.json`, la misma cuenta que la Discusión ya usa para B y C): sin su error medio, el RMSE_H del modelo suave bajaría en promedio sobre D–L de 0.94 a ≈ 0.64 °C, frente a 0.57 °C del PRBS (≈ 4/5 de la brecha). En B y C, ≈ 1/3 de la brecha. El error medio del modelo suave fue negativo en B, C y 7 de 8 máscaras nuevas.
+- **Lado operacional**: `campana/metricas_comando.py`, resultado en `campana/resultados/metricas_comando.json`. Usa solo los comandos de diseño `comando_IS.csv` y `comando_IP.csv` y el registro del servidor de la válvula (part_2) de IS r1 e IP r1. Según `server_reg_valve_1.py`, «Control Valve Signal 1» es el error de caudal en cada instante de control (cada 5 s), y el motor gira |error|·0.002 s en el sentido de su signo.
+
+| Métrica (0–6000 s) | Suave | PRBS | PRBS/suave |
+|---|---|---|---|
+| Recorrido total del comando (L/h) | 1045 | 6600 | 6.3 |
+| Cambios de sentido del comando | 7 | 32 | 4.6 |
+| Tasa máxima realizada (L/h por s) | 1.8 | ≈ 38 | ≈ 20 |
+| Varianza del comando sobre 1/(2π·233 s) | 30 % | 86 % | 2.9 |
+| Tiempo de motor total (s) | 30.1 | 62.5 | 2.1 |
+| Correcciones > 1 cuenta del caudalímetro (23.47 L/h) | 224 | 504 | 2.2 |
+| Tiempo de motor en esas correcciones (s) | 14.4 | 52.4 | 3.6 |
+| Cambios de sentido en esas correcciones | 8 | 33 | 4.1 |
+| Cambios de sentido del motor, todos | 204 | 123 | 0.6 |
+| Error de caudal medio / máximo (L/h) | 14.2 / 77 | 29.4 / 212 | 2.1 / 2.8 |
+
+- La cuenta bruta de cambios de sentido del motor favorece al PRBS. Casi todos son el vaivén de una cuenta del medidor alrededor de la consigna. El umbral de una cuenta se justifica por la resolución del caudalímetro, y si se usa deben informarse ambas cifras.
+- Cautelas: hay una sola corrida por rama (mismo día, máscara A). El tiempo de motor y las maniobras son indicadores indirectos del desgaste. El resultado depende del actuador y del lazo de caudal del banco.
+- Se evaluó y se descartó (decisión del autor): una ANOVA como prueba, porque equivale a la prueba pareada y responde superioridad, no no inferioridad. También una descomposición de varianza entre réplicas y máscaras.
