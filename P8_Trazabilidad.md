@@ -24,7 +24,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §2.1 | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión. **[actualizar]** fechas de (8) «14–27 Dec» → 14–16 Dec y (9) «Dec» → 16 Dec |
+| §2.1 | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12) |
 | §2.2 ¶1–3 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Banco, circuito y adquisición; parafraseado del artículo anterior del autor (no publicado, sin cita) |
 | §2.2 ¶4 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Potencia medida y K diaria; Tabla S1 ya incluye K r12–r14 (16-12) |
 | §2.2 ¶5 | — | Tabla 2 | met. | Recableado de la v1.10 |
@@ -38,7 +38,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.5 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
 | §2.5 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
 | §2.5 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
-| §2.5 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca. **[actualizar]** si se quiere cubrir la extensión: VG y VI perdieron ≈ 0.1 y 0.2 % de muestras (hoy dice «No valid run lost any sample») |
+| §2.5 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
 | §2.5 ¶5 | — | — | met. | N = 1 y corte externo |
 | §2.6 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
 | §2.6 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
@@ -48,9 +48,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.6 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
 | §2.6 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
 | §2.7 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
-| §2.7 ¶2 | — | — | met. | Máscaras D–J y L, una corrida cada una. **[actualizar]** hechos de la campaña: 14–16-12, 8 de 8 válidas, desviación 6 |
+| §2.7 ¶2 | — | — | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.7 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
-| §2.8 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8). **[actualizar]** «Eight runs or attempts», «Five deviations» → agregar VD r1 intento 1 y la desviación 6; Tabla 2 sin filas de la extensión |
+| §2.8 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
 | §2.8 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
 | §2.9 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
 
