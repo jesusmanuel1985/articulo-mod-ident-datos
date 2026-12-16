@@ -14,12 +14,13 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §1 ¶1 | X2 | Roca 2008, Ampuño 2018, Ampuño 2019, Brus 2010; Medinelli 2007, Chook 2007 | ctx | Estructura bilineal establecida y dependencia con el caudal |
-| §1 ¶2 | — | Rivera 2003, Camacho 2024, Núñez-Reyes 2005, Leconte 2012 | ctx | Costo de identificar en planta; motivación del banco |
-| §1 ¶3 | X1 | Braun 2002, Rivera 2009; Bagle 2026, Larsson 2015 | ctx | Diseño amigable con la planta y evidencia previa, lineal en la entrada |
-| §1 ¶4 | X1, X4 | Kiss 2024, Heinz 2017 | ctx | Tensión (menos transiciones de caudal, y más lentas; corregido el 16-12) y **enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8) |
-| §1 ¶5 | H1 | Grote-Ramm 2024, Soto 2026 | ctx | Prueba con reglas fijadas antes; qué implicaría cada desenlace, incluido el intermedio (tercer caso, 16-12). Compromete a la Discusión a nombrar el costo en error de predicción |
-| §1 ¶6 | — | — | met. | Estructura del documento; anuncia la extensión |
+| §1 ¶1 | — | Camacho 2024 | ctx | Problema: nubes, temperatura de salida, el caudal como palanca, MPC y su dependencia del modelo (reescrita 16-12) |
+| §1 ¶2 | X2 | Roca 2008, Ampuño 2018/2019, Brus 2010; Medinelli 2007, Chook 2007 | ctx | Por qué el modelo es bilineal, explicado en términos físicos |
+| §1 ¶3 | — | Ljung 1999; Rivera 2003, Camacho 2024, Núñez-Reyes 2005; Grote-Ramm 2024, Soto 2026 | ctx | Qué es identificar, la PRBS y su costo, concentrado en un solo lugar. **[REVISAR: posible exageración]** marcada en el .tex |
+| §1 ¶4 | X1 | Rivera 2003, Braun 2002, Rivera 2009; Leconte 2012; Bagle 2026, Larsson 2015 | ctx | Diseño amigable con la planta y evidencia previa, lineal en la entrada |
+| §1 ¶5 | X1, X4 | Kiss 2024, Heinz 2017 | ctx | Tensión explícita y **enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8). **[REVISAR]** marcada |
+| §1 ¶6 | H1, H1x | — | ctx | Aporte (comparación pre-especificada, extensión con ocho nubes, costo en grados) y qué está en juego. **[REVISAR]** marcada; compromete a la Discusión a nombrar el costo (§4 ¶3 lo hace) |
+| §1 ¶7 | — | — | met. | Estructura del documento |
 
 ## 2. Métodos
 
@@ -85,7 +86,7 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | --- | --- | --- | --- | --- |
 | §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
 | §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
-| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple el tercer caso de §1 ¶5; agrega la ganancia operacional de §2.4 (1.8 frente a ≈ 38 L/h por s) |
+| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.4 (1.8 frente a ≈ 38 L/h por s) |
 | §4 ¶4 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
 | §4 ¶5 (I4) | E4x | Tabla 6; §2.7 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
 | §4 ¶6 (I5) | E3x | Fig. 10 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
