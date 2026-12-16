@@ -82,20 +82,20 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada. **[revisar]** A1x sostenido refuerza el mismo hecho con 8 máscaras más |
+| §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
 | §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | Acota los trabajos previos a una máscara. **[actualizar]** con H1x no concluyente (pendiente en `extension_estado.md`) |
 | §4 ¶3 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
 | §4 ¶4 (I4, I5) | — | Tabla 6; diseño de las máscaras; §2.7 | **hip.** | Declaradas no probadas con B y C. **[actualizar]** E3x y E4x ya tienen resultado; su estatus en el texto lo decide el autor |
-| §4 ¶5 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; pide más realizaciones de nubes, que la extensión aportó |
+| §4 ¶5 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; desenlaces de H1 y H1x; queda la prueba en lazo cerrado (16-12) |
 | §4 ¶6 (I7) | — | Tabla S2 | **hip.** | Déficit de energía |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
-| §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | — |
-| §4.1 L2 | L2 | — | lím. (declarado) | «One campaign and two cloud masks». **[actualizar]** tras la extensión (pendiente en `extension_estado.md`) |
+| §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
+| §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
 | §4.1 L3 | L3 | Fig. 7b | lím. (**medido**) | Alcance del PAR |
 | §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
 | §4.1 L5 | L5 | — | lím. (declarado) | — |
 | §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
-| §4.1 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango |
+| §4.1 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango. T_amb dentro de cada corrida 0.5–1.5 °C, de los crudos tras 900 s (antes «about 0.5 °C»; corregido el 16-12) |
 
 Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S5.
 
