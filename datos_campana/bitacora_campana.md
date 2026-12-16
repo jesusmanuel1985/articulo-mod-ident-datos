@@ -1030,3 +1030,28 @@ Día 3 de la extensión (P5-X v1.2, orden VE → VH). Cableado de la v1.10 sin c
 
 - Sin interrupciones. **Máscaras válidas: 8 de 8 (D, E, F, G, H, I, J, L)**, una corrida cada una, en tres días (14 al 16-12), con K r12, r13 y r14 cumpliendo. Única desviación: la 6 (VD r1 intento 1, sin consumir N).
 - Ninguna métrica de predicción calculada sobre la extensión hasta aquí. Siguiente: la evaluación única con `campana/evaluar_extension.py`.
+
+### Evaluación única de la extensión: V5x cumple, **H1x no concluyente**, **A1x sostenido** `[AUTOR, 2026-12-16]`
+
+- Corrida única de `campana/evaluar_extension.py` en modo normal, sobre las 8 corridas de `extension_corridas_validas.json`, después del cierre de la campaña (commit `b913686`). SHA-256 del script `05bf88c3…3da1e8`, igual al fijado el 10-12. Dependencias sin cambios: `estimar_modelos` `7e2e8dad…`, `evaluar_c0_c1` `69b82e90…`, `evaluar_v5` `09e6d222…`; modelos `d0299c04…`. Resultado en `campana/resultados/extension.json` (SHA-256 `cbb1acd238a602f00e64a9623bd67e0ceafaa87aee889803e906a4b6219326f8`). H = 1001 s; 1864 instantes t por máscara. El JSON registra `P5X: v1.1`, la etiqueta escrita en el script al fijarlo; la v1.2 solo agregó §8 (desviaciones) y no cambió el análisis.
+
+| Máscara | Bilineal-suave | Bilineal-PRBS | FOPDT-PRBS | Persistencia | FIT_H PRBS | d | e = d − m | d1 | Error medio suave | Fracción 4 encendidas |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D | 0.751 | 0.387 | 1.013 | 4.592 | 90.0 % | +0.363 | −0.137 | −0.626 | −0.573 | 5.2 % |
+| E | 0.969 | 0.530 | 1.142 | 4.323 | 85.6 % | +0.439 | −0.061 | −0.612 | −0.595 | 4.9 % |
+| F | 1.171 | 0.565 | 1.015 | 5.286 | 81.4 % | +0.606 | +0.106 | −0.450 | −1.033 | 8.0 % |
+| G | 0.733 | 0.527 | 1.350 | 4.879 | 85.3 % | +0.205 | −0.295 | −0.823 | −0.286 | 4.8 % |
+| H | 0.694 | 0.796 | 1.183 | 4.386 | 74.7 % | −0.102 | −0.602 | −0.386 | +0.144 | 2.3 % |
+| I | 1.277 | 0.686 | 0.988 | 3.176 | 75.5 % | +0.591 | +0.091 | −0.302 | −1.135 | 8.4 % |
+| J | 0.949 | 0.505 | 1.075 | 3.897 | 82.0 % | +0.445 | −0.055 | −0.571 | −0.578 | 0.0 % |
+| L | 0.954 | 0.529 | 1.074 | 4.386 | 84.8 % | +0.425 | −0.075 | −0.545 | −0.710 | 2.5 % |
+
+RMSE_H, d, e, d1 y error medio en °C. En las 8 máscaras M = R_p + 0.5, así que m = 0.500 °C.
+
+- **V5x: cumple.** Media de R_p 0.566 °C frente a 4.366 °C de la persistencia; media de FIT_H 82.4 % (≥ 50 %).
+- **H1x (n = 8): no concluyente.** ē = −0.128 °C, s = 0.229, u_A = 0.081, u_B = 0.055, u_comb = 0.098, t_{0.95, 7} = 1.895. Límite superior ē + t·u_comb = +0.057 °C (> 0, no sostenido); límite inferior −0.314 °C (≤ 0, no refutado). Máscaras con e ≤ 0: 6 de 8 (F e I por encima).
+- **A1x: sostenido.** d̄1 = −0.539 °C, u_comb = 0.057 (u_A 0.057, u_B 0.006); intervalo [−0.648, −0.431] °C, límite superior < 0.
+- **E3x (exploratorio):** Spearman entre e_k y la fracción con las cuatro encendidas +0.50, IC 95 % por bootstrap [−0.46, 0.98] (2000 remuestreos válidos).
+- **E4x (exploratorio):** media del error medio del modelo suave −0.596 °C, IC 95 % [−0.933, −0.259] °C.
+- **Sensibilidad con B y C (n = 10): no concluyente.** ē = −0.125 °C, u_comb = 0.086, t = 1.833; intervalo [−0.283, +0.032] °C. Mismo desenlace que el análisis principal.
+- Desenlaces obtenidos aplicando de forma mecánica las reglas de P5-X §5. La interpretación y el estatus epistémico quedan para el autor.

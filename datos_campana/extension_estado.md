@@ -49,7 +49,7 @@ P="../tesis-magister-joaquin-tobar/.venv/bin/python"   # desde la raíz de Artic
 
 ## Después de la última corrida
 
-1. `$P campana/evaluar_extension.py` **una sola vez** (modo normal; SHA-256 del script fijado en la bitácora: `05bf88c3…`). Resultado en `campana/resultados/extension.json`; registrar en la bitácora como las evaluaciones únicas del Estudio 1.
+1. ~~`$P campana/evaluar_extension.py` **una sola vez**~~ **Hecho el 16-12** (commit «Evaluación única de la extensión…»): V5x cumple, H1x no concluyente, A1x sostenido; no volver a correrlo. Detalle en la bitácora. (modo normal; SHA-256 del script fijado en la bitácora: `05bf88c3…`). Resultado en `campana/resultados/extension.json`; registrar en la bitácora como las evaluaciones únicas del Estudio 1.
 2. Manuscrito (`manuscrito/Paper_Loreto_Baima.tex`): escribir §3.5 (hoy marcador); actualizar §2.7 (fechas y hechos de la extensión), Fig. 1 pasos (8) y (9), Tabla S3 (filas de la extensión), Tabla 2 (desviación 6), Discusión (párrafo 2 y la limitación «One campaign and two cloud masks»).
 3. `campana/tablas_p7.py`, `k_diarias()`: ampliar a r3–r14 con el patrón `P5*_K_r{n}_…` (hoy solo r3–r11 con `P5v*`) para la Tabla S1.
 4. Regenerar la trazabilidad.
