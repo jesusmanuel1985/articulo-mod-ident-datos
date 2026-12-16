@@ -2,15 +2,15 @@
 
 Nota de traspaso para retomar la campaña de la extensión (o el trabajo posterior) sin depender de una conversación anterior. El registro detallado de cada corrida está en `bitacora_campana.md`; el diseño, en `P5_Extension_Diseno.md` (v1.2). Si esta nota y la bitácora difieren, manda la bitácora.
 
-## Estado al 2026-12-15 (fin del día 2)
+## Estado al 2026-12-16 (campaña terminada)
 
 | Día | K | Corridas | Resultado |
 |---|---|---|---|
 | 1 (14-12) | r12 cumple | VG, VD, VF | 3 válidas; VD intento 1 INV sin consumir N (desviación 6) |
 | 2 (15-12) | r13 cumple | VL, VJ, VI | 3 válidas |
-| 3 | r14 | VE, VH | **pendiente** |
+| 3 (16-12) | r14 cumple | VE, VH | 2 válidas |
 
-- Máscaras válidas: D, F, G, I, J, L (6 de 8), en `extension_corridas_validas.json`. H1x es evaluable con n ≥ 5.
+- **Campaña completa: 8 de 8 máscaras válidas** (D, E, F, G, H, I, J, L), en `extension_corridas_validas.json`. H1x es evaluable (n ≥ 5). Lo que sigue es la sección «Después de la última corrida»; los procedimientos por corrida quedan como referencia.
 - Versión vigente: **P5-X v1.2** (congelada el 14-12; SHA-256 en `estado.json`, `meta.P5X_congelada`). Archivos de corridas `P5Xv1.2_…`; K r12 y VG r1 con `Xv1.1`.
 - Ventana de la campaña: hasta el 27-12-2026. Banco se desarma desde el 11-01-2027. Ventana horaria 07:30–18:00.
 - Reintentos: N = 1 por corrida; un corte externo (P5 §7.1: banco sin energía y causa ajena identificada) no consume N, máx. 3.
