@@ -565,7 +565,7 @@ E2, also exploratory, compares the error of the smooth-branch model between flow
 
 \begin{table}[htbp]
 \centering
-\caption{Prediction error 1000~s ahead per validation replicate. RMSE$_H$, $s(T_4)$ and mean errors are in \si{\celsius}, and FIT$_H$ of the bilinear-PRBS model is in \%. The mean error is prediction minus measurement.}
+\caption{Prediction error 1000~s ahead per validation replicate of masks B and C and per run of the extension masks D to L. RMSE$_H$, $s(T_4)$ and mean errors are in \si{\celsius}, and FIT$_H$ of the bilinear-PRBS model is in \%. The mean error is prediction minus measurement.}
 \label{tab:rmse}
 \footnotesize
 \begin{tabular}{llcccccccc}
@@ -584,13 +584,51 @@ C & 1 & 0.86 & 0.57 & 1.29 & 3.46 & 2.14 & 73.4 & $-$0.34 & 0.25 \\
 C & 2 & 1.00 & 0.53 & 1.26 & 3.28 & 1.98 & 73.3 & $-$0.70 & $-$0.14 \\
 C & 3 & 0.75 & 0.62 & 1.26 & 3.33 & 2.03 & 69.3 & $-$0.17 & 0.39 \\
 \multicolumn{2}{l}{Mean C} & 0.87 & 0.57 & 1.27 & 3.36 & -- & 72.0 & $-$0.40 & 0.16 \\
+\midrule
+\multicolumn{10}{l}{\textit{Extension, one run per mask}} \\
+D & -- & 0.75 & 0.39 & 1.01 & 4.59 & 3.87 & 90.0 & $-$0.57 & $-$0.08 \\
+E & -- & 0.97 & 0.53 & 1.14 & 4.32 & 3.69 & 85.6 & $-$0.60 & 0.06 \\
+F & -- & 1.17 & 0.57 & 1.02 & 5.29 & 3.03 & 81.4 & $-$1.03 & $-$0.39 \\
+G & -- & 0.73 & 0.53 & 1.35 & 4.88 & 3.58 & 85.3 & $-$0.29 & 0.32 \\
+H & -- & 0.69 & 0.80 & 1.18 & 4.39 & 3.15 & 74.7 & 0.14 & 0.61 \\
+I & -- & 1.28 & 0.69 & 0.99 & 3.18 & 2.80 & 75.5 & $-$1.14 & $-$0.52 \\
+J & -- & 0.95 & 0.50 & 1.08 & 3.90 & 2.80 & 82.0 & $-$0.58 & 0.06 \\
+L & -- & 0.95 & 0.53 & 1.07 & 4.39 & 3.49 & 84.8 & $-$0.71 & $-$0.09 \\
+\multicolumn{2}{l}{Mean D--L} & 0.94 & 0.57 & 1.11 & 4.37 & -- & 82.4 & $-$0.60 & 0.00 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Non-inferiority over eight additional cloud masks (H1x, A1x, E3x, E4x)}
 \label{sec:extension_results}
-% [PENDIENTE: resultados de la campaña de la extensión (14–27 dic 2026), evaluados una sola vez con campana/evaluar_extension.py]
+% [P8: borrador de Claude desde campana/resultados/extension.json (evaluación única del 2026-12-16) y la bitácora; solo hechos (R2). Ancla principal: Fig. F7 (H1x, A1x); E3x en F8 (el autor puede pasarla al suplementario); valores por máscara en la Tabla 6.]
+All eight new masks gave a valid run, so H1x was evaluated with eight masks. Over these masks the PRBS-branch model had a mean RMSE$_H$ of 0.57~\si{\celsius}, against 4.37~\si{\celsius} for persistence, and a mean FIT$_H$ of 82.4\%, as Table~\ref{tab:rmse} lists. No mask fell below 74\%. Gate V5x is met, so H1x and A1x can be evaluated.
+
+The FOPDT model had a mean RMSE$_H$ of 1.11~\si{\celsius} over the new masks. The difference $d_{1,k}$ was negative in all eight masks, from $-0.82$~\si{\celsius} for mask G to $-0.30$~\si{\celsius} for mask I, as Fig.~\ref{fig:ext}b shows. Its mean was $-0.54$~\si{\celsius}, with one-sided 95\% bounds of $-0.65$ and $-0.43$~\si{\celsius}. The upper bound is below zero, so A1x is supported.
+
+The smooth-branch model had a mean RMSE$_H$ of 0.94~\si{\celsius}. In every new mask $R_p$ was below 1~\si{\celsius}, so the absolute term set the margin and $m_k = 0.5$~\si{\celsius}, as for masks B and C. The paired difference $d_k$ was positive in seven masks. It was negative only for mask H, at $-0.10$~\si{\celsius}, the mask in which the PRBS-branch model had its largest error. The excess $e_k$ was at most zero in six masks and positive for masks F and I, at $+0.11$ and $+0.09$~\si{\celsius}, as Fig.~\ref{fig:ext}a shows.
+
+The mean excess was $\bar e = -0.13$~\si{\celsius}. Its combined standard uncertainty was 0.098~\si{\celsius}, with $u_A = 0.081$~\si{\celsius} from the spread between masks and $u_B = 0.055$~\si{\celsius} from the sensor term. With $t_{0.95,\,7} = 1.895$, the one-sided 95\% bounds are $-0.31$ and $+0.06$~\si{\celsius}. The upper bound exceeds zero, so H1x is not supported. The lower bound does not exceed zero, so H1x is not refuted either. H1x is inconclusive. The secondary analysis that adds masks B and C, each as the mean of its three replicates, gave $\bar e = -0.13$~\si{\celsius} and bounds of $-0.28$ and $+0.03$~\si{\celsius} over ten masks, the same outcome.
+
+\begin{figure}[htbp]
+\centering
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F7_extension.pdf}
+\caption{Results over the eight extension masks, 1000~s ahead. (a) Excess $e_k = d_k - m_k$ of the smooth-branch model over the margin, where $d_k$ is the difference in RMSE$_H$ between the smooth-branch and PRBS-branch models and $m_k = 0.5$~\si{\celsius} in every mask. (b) Difference $d_{1,k}$ in RMSE$_H$ between the PRBS-branch and FOPDT models. Circles are the masks, one run each. Squares are the means over the masks, with bars that join the one-sided 95\% lower and upper bounds, $\pm t\,u_\mathrm{comb}$ with $t = 1.895$. H1x is supported if the upper bound in (a) is at most zero, and A1x if the upper bound in (b) is below zero.}
+\label{fig:ext}
+\end{figure}
+
+E3x and E4x are exploratory, so their results are observations and carry no decision threshold. Figure~\ref{fig:e3x} plots $e_k$ against the fraction of the run during which the mask kept the four heaters on. This fraction ranged from 0\% for mask J to 8.4\% for mask I. The Spearman correlation was $+0.50$. Its 95\% bootstrap interval, $-0.46$ to $0.98$, includes zero. Masks F and I, the two with a positive excess, had the two largest fractions, 8.0 and 8.4\%.
+
+The mean error of the smooth-branch model was negative in seven masks and positive only for mask H, at $+0.14$~\si{\celsius}. Its mean over the masks was $-0.60$~\si{\celsius}, with a 95\% interval of $-0.93$ to $-0.26$~\si{\celsius}, so the model predicted $T_4$ too low on average. The PRBS-branch model had a mean error of 0.00~\si{\celsius} over the masks, with values from $-0.52$ to $+0.61$~\si{\celsius}, as Table~\ref{tab:rmse} lists.
+
+\begin{figure}[htbp]
+\centering
+% Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
+\includegraphics{F8_E3x.pdf}
+\caption{Excess $e_k$ of the smooth-branch model against the fraction of the run during which the mask keeps the four heaters on, for the eight extension masks (E3x, exploratory). Each circle is one mask, labeled with its letter. The 95\% interval of the Spearman correlation comes from 2000 bootstrap resamples of the masks.}
+\label{fig:e3x}
+\end{figure}
 
 % =====================================================================
 \section{Discussion and limitations}

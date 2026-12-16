@@ -2,13 +2,13 @@
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). El manuscrito **aún no** incorpora esos resultados: §3.5 está vacía y varios párrafos de Métodos y Discusión deben actualizarse, como se marca abajo con **[actualizar]**. Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos (16-12); varios párrafos de Métodos y Discusión deben actualizarse, como se marca abajo con **[actualizar]**. Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
 
 Correspondencia de etiquetas (texto ↔ P2/P3): H1 = C0; A1 = C1; A2 = C2; A3 = C7; E1 = C3; E2 = C4; V5 = E4 de P3. Extensión (P5-X): H1x, A1x, V5x, E3x (prueba I5), E4x (prueba I4).
 
-Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H. Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación.
+Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series, Fig. 9 extensión (H1x, A1x), Fig. 10 E3x. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H (con bloque de la extensión). Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación.
 
 ## 1. Introducción
 
@@ -69,7 +69,12 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2) |
 | §3.4 ¶4 | H1, A1 | Fig. 8 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas |
 | §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | — |
-| §3.5 | H1x, A1x, V5x, E3x, E4x, sensibilidad | `campana/resultados/extension.json` | **pendiente de redactar** | Desenlaces ya obtenidos: V5x cumple; H1x no concluyente (ē −0.128 °C, límite superior +0.057 °C); A1x sostenido; E3x ρ +0.50 [−0.46, 0.98]; E4x −0.596 °C [−0.933, −0.259]; sensibilidad no concluyente. Falta decidir anclas (figura o tabla nueva, P6/P7) y el encuadre, que decide el autor |
+| §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L |
+| §3.5 ¶2 | A1x | **Fig. 9b** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites |
+| §3.5 ¶3 | H1x | **Fig. 9a**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara |
+| §3.5 ¶4 | H1x | **Fig. 9a** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
+| §3.5 ¶5 | E3x | **Fig. 10** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2) |
+| §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2) |
 
 Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 usa lenguaje causal ni de mecanismo; las apariciones de «therefore» y «since» aplican una regla de decisión.
 
@@ -99,7 +104,7 @@ Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S
 | Parte | Responsable | Restricción principal |
 | --- | --- | --- |
 | Encuadre de H1x (no concluyente) y estatus de E3x, E4x | Autor | P8 R13; H1x no concluyente sin suavizar (R6) |
-| §3.5 y actualizaciones marcadas **[actualizar]** | Claude, tras el encuadre del autor | Solo hechos de `extension.json` y la bitácora |
+| Actualizaciones marcadas **[actualizar]** | Claude, tras el encuadre del autor | Solo hechos de `extension.json` y la bitácora |
 | Título, highlights, Resumen | Autor | H1 = PAR y H1x no concluyente sin suavizar (R6); sin I4–I7 como hallazgos (R12) |
 | Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
 | §2.9 Pre-especificación y desviaciones | Autor | R13; decisión abierta |

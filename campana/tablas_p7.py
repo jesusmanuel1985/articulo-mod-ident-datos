@@ -3,7 +3,8 @@
 Uso: python tablas_p7.py            # T3 (RMSE_H por réplica)
      python tablas_p7.py --supl     # S-T1 (K diarias, desde los crudos y k_lecturas_din.csv) y S-T2 (estimacion.json)
 
-Lee campana/resultados/v5.json y c0_c1.json (resultados de P6, con hash registrado en la bitácora). El manuscrito
+Lee campana/resultados/v5.json, c0_c1.json y extension.json (resultados de P6 y de la evaluación única de la
+extensión, con hash registrado en la bitácora). El manuscrito
 es un único archivo .tex: este script no escribe archivos LaTeX; imprime el bloque para pegarlo y sirve para
 verificar que los números del manuscrito coinciden con los resultados.
 """
@@ -40,6 +41,20 @@ def main():
                      f"{f(c0['e_medio_a'])} & {f(c0['e_medio_b'])} \\\\")
         if g == "B":
             filas.append("\\midrule")
+    ext = RES / "extension.json"
+    if ext.exists():                           # bloque de la extensión P5-X (evaluación única del 2026-12-16)
+        x = json.loads(ext.read_text(encoding="utf-8"))
+        pm = x["por_mascara"]
+        filas.append("\\midrule")
+        filas.append("\\multicolumn{10}{l}{\\textit{Extension, one run per mask}} \\\\")
+        for k in sorted(pm):
+            c = pm[k]
+            filas.append(f"{k} & -- & {f(c['R_s'])} & {f(c['R_p'])} & {f(c['R_fopdt'])} & {f(c['R_pers'])} & "
+                         f"{f(c['s_T4'])} & {100 * c['FIT_H']:.1f} & {f(c['e_medio_suave'])} & {f(c['e_medio_prbs'])} \\\\")
+        media = lambda c: sum(v[c] for v in pm.values()) / len(pm)
+        filas.append(f"\\multicolumn{{2}}{{l}}{{Mean D--L}} & {f(media('R_s'))} & {f(media('R_p'))} & "
+                     f"{f(media('R_fopdt'))} & {f(media('R_pers'))} & -- & {100 * media('FIT_H'):.1f} & "
+                     f"{f(media('e_medio_suave'))} & {f(media('e_medio_prbs'))} \\\\")
     print("% --- T3 generada por campana/tablas_p7.py (no editar a mano) ---")
     print("\n".join(filas))
 

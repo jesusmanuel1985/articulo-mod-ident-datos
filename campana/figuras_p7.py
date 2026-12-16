@@ -1,6 +1,7 @@
 """Figuras F1–F6 del F-set de P7 (Estudio 1), a ancho de una columna (8.5 cm) cuando es posible.
 
-Uso: python figuras_p7.py
+Uso: python figuras_p7.py               # F1–F6 (Estudio 1)
+     python figuras_p7.py --extension   # F7–F8 (extensión P5-X, desde campana/resultados/extension.json)
 
 Lee solo resultados de P6 y archivos de señales (con hash registrado): campana/senales/, campana/resultados/
 (v5.json, c0_c1.json, c3.json) y los CSV de NL en datos_campana/crudos/ (K_b con analisis_bloque_nl.py, sin
@@ -310,7 +311,70 @@ def f6():
     guardar(fig, "F6_series")
 
 
-if __name__ == "__main__":
+# ------------------------------------------------------------------ F7 y F8: extensión P5-X (evaluación única del 2026-12-16)
+def extension():
+    return json.loads((RES / "extension.json").read_text(encoding="utf-8"))
+
+
+def bosque_ext(ax, x, valores, regla, etiqueta, xlim, xlabel):
+    """Un punto por máscara y, abajo, la media con sus límites unilaterales al 95 % (ē ± t·u_comb); línea en 0."""
+    k = sorted(valores)
+    ys = np.arange(len(k), 0, -1)
+    ax.plot([valores[m] for m in k], ys, **REPLICA)
+    ax.errorbar(regla["media"], 0, xerr=[[regla["media"] - regla["limite_inferior"]],
+                                         [regla["limite_superior"] - regla["media"]]],
+                fmt="s", color="k", markersize=4, capsize=2.5, elinewidth=1.0, zorder=3)
+    ax.axvline(0, color="0.5", linewidth=0.8)
+    ax.axhline(0.5, color="0.8", linewidth=0.5)
+    ax.set_yticks(list(ys) + [0])
+    ax.set_yticklabels([f"Mask {m}" for m in k] + [f"Mean\n{etiqueta}"], fontsize=7.5)
+    ax.set_ylim(-0.7, len(k) + 0.6)
+    ax.set_xlim(*xlim)
+    ax.set_xlabel(xlabel)
+
+
+def f7():
+    x = extension()
+    pm, h, a = x["por_mascara"], x["H1x"], x["A1x"]
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 12 * CM))
+    trad = {"sostenido": "supported", "no concluyente": "inconclusive", "refutado": "refuted"}
+    bosque_ext(ax, x, {k: v["e"] for k, v in pm.items()}, h, f"H1x {trad[h['desenlace']]}", (-0.75, 0.25),
+               r"$e_k = d_k - m_k$ (°C)")
+    letra(ax, "(a)")
+    bosque_ext(ax2, x, {k: v["d1"] for k, v in pm.items()}, a, f"A1x {trad[a['desenlace']]}", (-0.95, 0.05),
+               r"$d_{1,k}$ (°C)")
+    letra(ax2, "(b)")
+    fig.tight_layout(h_pad=0.8)
+    print(f"F7 H1x: ē {h['media']:.3f} [{h['limite_inferior']:.3f}, {h['limite_superior']:.3f}] → {h['desenlace']}")
+    print(f"F7 A1x: d̄1 {a['media']:.3f} [{a['limite_inferior']:.3f}, {a['limite_superior']:.3f}] → {a['desenlace']}")
+    guardar(fig, "F7_extension")
+
+
+def f8():
+    x = extension()
+    pm, e3 = x["por_mascara"], x["E3x"]
+    fig, ax = plt.subplots(figsize=(W1, 6 * CM))
+    for k in sorted(pm):
+        fx, ey = 100 * pm[k]["frac4"], pm[k]["e"]
+        ax.plot(fx, ey, **REPLICA)
+        ax.annotate(k, (fx, ey), xytext=(3, 3), textcoords="offset points", fontsize=7)
+    ax.axhline(0, color="0.5", linewidth=0.8)
+    lo, hi = e3["ic95_bootstrap"]
+    ax.text(0.02, 0.96, f"Spearman ρ = {num(e3['spearman'])}\n95 % interval [{num(lo)}, {num(hi)}]",
+            transform=ax.transAxes, ha="left", va="top", fontsize=7.5)
+    ax.set_xlabel("Time with the four heaters on (%)")
+    ax.set_ylabel(r"$e_k$ (°C)")
+    ax.set_xlim(-0.5, 10)
+    ax.set_ylim(-0.75, 0.3)
+    fig.tight_layout()
+    print(f"F8 E3x: ρ {e3['spearman']:.2f} [{lo:.2f}, {hi:.2f}]")
+    guardar(fig, "F8_E3x")
+
+
+if __name__ == "__main__" and "--extension" in sys.argv:
+    f7()
+    f8()
+elif __name__ == "__main__":
     f1()
     f2()
     f3()
