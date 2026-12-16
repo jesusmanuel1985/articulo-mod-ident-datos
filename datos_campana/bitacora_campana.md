@@ -1079,3 +1079,7 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 - La cuenta bruta de cambios de sentido del motor favorece al PRBS. Casi todos son el vaivén de una cuenta del medidor alrededor de la consigna. El umbral de una cuenta se justifica por la resolución del caudalímetro, y si se usa deben informarse ambas cifras.
 - Cautelas: hay una sola corrida por rama (mismo día, máscara A). El tiempo de motor y las maniobras son indicadores indirectos del desgaste. El resultado depende del actuador y del lazo de caudal del banco.
 - Se evaluó y se descartó (decisión del autor): una ANOVA como prueba, porque equivale a la prueba pareada y responde superioridad, no no inferioridad. También una descomposición de varianza entre réplicas y máscaras.
+
+### Tasa mediana de cambio de T4 con la extensión (§2.5 ¶3) `[2026-12-16]`
+
+- Calculada como la mediana de |pendiente| de T4 por mínimos cuadrados en ventanas móviles de 300 s, sobre t_corrida ≥ 0 de cada corrida válida. Con este cálculo, el Estudio 1 da 0.50–0.67 °C/min (el texto anterior decía 0.49–0.68; la diferencia es de detalle del cálculo original, no registrado) y la extensión da 0.54–0.80 °C/min (VD 0.80, VE 0.78, VF 0.64, VG 0.75, VH 0.55, VI 0.72, VJ 0.54, VL 0.56). El manuscrito dice ahora «0.5–0.8 °C/min … ten to sixteen times the limit».
