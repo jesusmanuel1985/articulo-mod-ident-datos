@@ -1,0 +1,48 @@
+{
+  "nota": "descriptivo, posterior a los datos (2026-12-16); sin umbral ni desenlace",
+  "tau_s": 233.0,
+  "f_c_Hz": 0.0006830684252871045,
+  "kc_motor_s_por_L_h": 0.002,
+  "suave": {
+    "comando": {
+      "recorrido_total_L_h": 1045.4,
+      "tasa_max_L_h_por_s": 1.8000000000000114,
+      "fraccion_tiempo_en_cambio": 0.0975,
+      "inversiones_de_sentido": 7,
+      "desviacion_estandar_L_h": 74.10616853208002,
+      "fraccion_varianza_sobre_f_c": 0.29492053147026265
+    },
+    "valvula": {
+      "archivo_part_2": "P5v1.7_IS_r1_run_18_Test_taken_at_2026-12-02_16-31-15_part_2.csv",
+      "arranques_motor": 1056,
+      "tiempo_motor_s": 30.05333328639999,
+      "inversiones_motor": 204,
+      "arranques_sobre_resolucion": 224,
+      "tiempo_motor_sobre_resolucion_s": 14.403476366400007,
+      "inversiones_sobre_resolucion": 8,
+      "error_caudal_abs_medio_L_h": 14.229797957575753,
+      "error_caudal_abs_max_L_h": 77.01403520000002
+    }
+  },
+  "prbs": {
+    "comando": {
+      "recorrido_total_L_h": 6600.0,
+      "tasa_max_L_h_por_s": 200.0,
+      "fraccion_tiempo_en_cambio": 0.0055,
+      "inversiones_de_sentido": 32,
+      "desviacion_estandar_L_h": 99.99483353323716,
+      "fraccion_varianza_sobre_f_c": 0.8549957021500237
+    },
+    "valvula": {
+      "archivo_part_2": "P5v1.7_IP_r1_run_18_Test_taken_at_2026-12-02_14-24-01_part_2.csv",
+      "arranques_motor": 1062,
+      "tiempo_motor_s": 62.4743492384,
+      "inversiones_motor": 123,
+      "arranques_sobre_resolucion": 504,
+      "tiempo_motor_sobre_resolucion_s": 52.36752469440002,
+      "inversiones_sobre_resolucion": 33,
+      "error_caudal_abs_medio_L_h": 29.413535422975517,
+      "error_caudal_abs_max_L_h": 212.2140352
+    }
+  }
+}
