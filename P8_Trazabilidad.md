@@ -43,9 +43,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.2 ¶9 | A1 | — | met. | Estimación del FOPDT: diferencias con el criterio del bilineal, cotas, búsqueda por coordenadas (contrastado con `estimar_modelos.py`, P9–P10) |
 | §2.2 ¶10 | A1 | — | met. + lím. | Sin T0 ni T_amb en el FOPDT: no manipulables y casi constantes `[AUTOR, 2026-12-17]` (variación medida en IP), y razón de P5 §5.0; sin b_i; el bilineal usa dos entradas medidas más (trabajo futuro) |
 | §2.2 ¶11 | — | §3.2 | met. | Congelación del 3-12 y por qué congelar antes de la validación (17-12) |
-| §2.3 ¶1 | A2 | Fig. 4; Rivera 2003 | met. | Comando suave: niveles, permanencias, límite de 2 L/(h·s) y saltos de 100 L/h, cada uno con su razón (17-12) |
+| §2.3 ¶1 | A2 | Fig. 4; Rivera 2003 | met. | Comando suave: niveles, permanencias, límite de 2 L/(h·s) del controlador de temperatura `[AUTOR, 2026-12-17]` y saltos de 100 L/h, cada uno con su razón |
 | §2.3 ¶2 | A2 | Braun 2002, Rivera 2009 | met. | PRBS sin jerga, reloj de 90 s y contraste de velocidad, unas veinte veces (17-12) |
-| §2.3 ¶3 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
+| §2.3 ¶3 | — | Fig. 4d–f | met. | Máscaras con sus razones (binaria, conmutación por separado `[AUTOR, 2026-12-17]`, seis transiciones, misma A, dos de validación) |
+| §2.3 ¶4 | — | Fig. 4c | met. | Comando de validación: secuencia del controlador de temperatura `[AUTOR, 2026-12-17]`, reproducida en lazo abierto, y por qué |
 | §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
 | §2.4 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
 | §2.4 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |

@@ -1107,3 +1107,8 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 - El autor explica que T0 y T_amb no son entradas del FOPDT porque no se pueden manipular en el banco y varían muy poco, así que no hay variación suficiente para estimar sus ganancias. P5 §5.0 (2026-12-03) registraba otra razón, que se mantiene: fijar la ganancia de T_amb con h y C del bilineal haría depender al FOPDT del modelo con que se compara.
 - Comprobación descriptiva en la corrida IP desde los 900 s, sin métricas de predicción: T0 con rango de 1.06 °C (desv. 0.15 °C), T_amb con 0.49 °C (desv. 0.11 °C), frente a 16.6 °C de T4 (desv. 3.07 °C). En IS: T0 2.80 °C, T_amb 0.51 °C, T4 13.6 °C.
 - El bilineal sí las usa sin parámetros nuevos, porque entran por el balance de energía, con ρ·cp·V̇ y h_i.
+
+### Controlador de referencia del límite suave y conmutación de las máscaras `[AUTOR, 2026-12-17]`
+
+- El autor precisa que el límite de 2 L/h por segundo es la mayor velocidad de cambio del caudal que produce, en operación normal, el controlador de temperatura del banco, que mide T4 y manipula el caudal de entrada. El manuscrito decía «flow controller» y lo llamaba PI de caudal; ahora dice «temperature controller». La validación reproduce una secuencia registrada con ese mismo controlador. Se quitó la abreviatura PI del texto, de la Fig. 1 y de la Fig. 4c.
+- El autor confirma que las máscaras conmutan cada resistencia por separado para que el efecto de cada una se pueda distinguir del de las demás.
