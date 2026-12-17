@@ -1087,3 +1087,7 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 ### E2 en la extensión: tampoco evaluable `[2026-12-16]`
 
 - Con el cálculo de `evaluar_c0_c1.py` (caudal medio en [t, t + H] de cada instante), las 8 corridas de la extensión tienen sus 1864 instantes entre 299 y 352 L/h, ninguno en 200–267 L/h, porque repiten el comando de validación. Solo se calculó el caudal medio, ninguna métrica de predicción. Se agrega al final de §3.4.
+
+### Reguladores de ángulo de fase y caída de potencia `[AUTOR, 2026-12-17]`
+
+- El autor confirma que el ajuste de los reguladores de ángulo de fase quedó fijo durante toda la campaña, incluida la extensión (14–16 de diciembre). También confirma que la caída de potencia de cada resistencia, de 1.5–1.6 kW sola a 1.3–1.4 kW con las cuatro encendidas, se debe solo a la caída de tensión de la red, como dice P5. El regulador fija el nivel de la potencia, pero no produce la variación. Se corrige §2.1 ¶2, que atribuía la caída a «two causes».
