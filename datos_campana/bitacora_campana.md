@@ -1096,3 +1096,8 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 
 - El autor confirma que cada PT100 tiene un transmisor de cabezal con salida de 4–20 mA, y que esa señal la lee una tarjeta de entradas de corriente montada sobre la Raspberry Pi. P5 la llama «tarjeta RTD»; el manuscrito decía «RTD input board» y ahora dice «current-input board». P5 no se modifica.
 - Los transmisores se configuraron para 0–50 °C con el fin de ganar resolución, aunque admiten un rango más amplio. El autor no sabe si la ganancia de resolución es apreciable, así que el manuscrito solo declara la intención.
+
+### Bootstrap con el retardo fijo: razón `[AUTOR, 2026-12-17]`
+
+- El bootstrap por bloques reajusta cada remuestreo partiendo de los parámetros estimados y con el retardo fijo en su óptimo. Esto se decidió el 2026-11-04 (P5 v1, «partiendo del óptimo») y el 2026-12-03 (P8 del encabezado de `estimar_modelos.py`, «d fijo en el óptimo de la rama»), pero la razón no se registró entonces. El autor confirma hoy que fue el costo de cálculo: repetir la grilla de 91 retardos con 10 inicios en cada uno de los 200 remuestreos multiplicaría el cálculo unas 900 veces.
+- Consecuencia que se declara en el manuscrito: los intervalos de C_i, g_i y h_i no incluyen la incertidumbre del retardo. El perfil de costo por retardo que ya guardaba `estimacion.json` es plano cerca del óptimo (±8.8 s suben el costo un 3 % en la rama suave y un 6 % en la PRBS), así que el retardo no está muy bien determinado y no se usa ese argumento para justificar el θ fijo.
