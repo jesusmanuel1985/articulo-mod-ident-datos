@@ -1091,3 +1091,8 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 ### Reguladores de ángulo de fase y caída de potencia `[AUTOR, 2026-12-17]`
 
 - El autor confirma que el ajuste de los reguladores de ángulo de fase quedó fijo durante toda la campaña, incluida la extensión (14–16 de diciembre). También confirma que la caída de potencia de cada resistencia, de 1.5–1.6 kW sola a 1.3–1.4 kW con las cuatro encendidas, se debe solo a la caída de tensión de la red, como dice P5. El regulador fija el nivel de la potencia, pero no produce la variación. Se corrige §2.1 ¶2, que atribuía la caída a «two causes».
+
+### Lectura de temperatura: transmisores de cabezal y rango de 0–50 °C `[AUTOR, 2026-12-17]`
+
+- El autor confirma que cada PT100 tiene un transmisor de cabezal con salida de 4–20 mA, y que esa señal la lee una tarjeta de entradas de corriente montada sobre la Raspberry Pi. P5 la llama «tarjeta RTD»; el manuscrito decía «RTD input board» y ahora dice «current-input board». P5 no se modifica.
+- Los transmisores se configuraron para 0–50 °C con el fin de ganar resolución, aunque admiten un rango más amplio. El autor no sabe si la ganancia de resolución es apreciable, así que el manuscrito solo declara la intención.
