@@ -77,8 +77,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.6 ¶4 | H1x, A1x, V5x | Tabla 1 | met. | e_k explicado, cota unilateral y factor de Student con su porqué, consecuencia de V5x (P5-X §5) (17-12) |
 | §2.6 ¶5 | E3x, E4x | — | met. | E3x y E4x dichas con palabras; Spearman explicado; sin umbral y por qué |
 | §2.6 ¶6 | H1x | — | met. | B y C fuera (motivaron la pregunta) y sensibilidad; regla de n ≥ 5 y su porqué; huella atada al paquete de datos |
-| §2.7 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
-| §2.7 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
+| §2.7 ¶1 | — | Tabla 2 | met. | Para qué el registro; nueve INV o no cumple, por causa; disparos remitidos a §2.1 (17-12) |
+| §2.7 ¶2 | — | Tabla 2 | met. | Seis desviaciones; ventana de 07:30 a 18:00 y su razón (P5 `[AUTOR, 2026-12-01]`); pilotos fuera de la tabla |
+| §2.7 ¶3 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
 | §2.8 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
 
 ## 3. Resultados
