@@ -1121,3 +1121,13 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 
 - La constante de tiempo dominante (233 s) y el tiempo muerto (61.8 s) del canal caudal→T4 salen de ajustar un solo FOPDT a la respuesta sumada de los cuatro paneles a un escalón de caudal de 500 a 400 L/h. Están en la versión del 4 de noviembre del artículo del banco (repositorio paper-banco-prueba2026, commit e1ca035, línea 361), que P0 cita; se verificó en modo de solo lectura. Ese artículo advertía que los 233 s están dominados por la constante anómala de 466.4 s del panel 1. El autor confirma el origen.
 - El FOPDT identificado en este estudio da τ = 107 s y un retardo de 24.2 s para el canal de caudal. El autor decide mencionar la diferencia en las limitaciones (§4.1, pendiente).
+
+### Factor de cobertura de la regla de H1 `[AUTOR, 2026-12-17]`
+
+- Al revisar §2.5 se notó que la regla pre-especificada de H1 compara d̄ ± u_comb (factor de cobertura 1), mientras que A3 usa un intervalo expandido con k = 2. El autor confirma que no hubo una razón registrada para la diferencia y decide reconocerlo en las limitaciones. La regla no cambia y no se recalcula nada con k = 2.
+
+### §2.5 revisada: razones confirmadas por el autor `[AUTOR, 2026-12-17]`
+
+- El umbral FIT_H ≥ 50 % de V5 se fijó por criterio, sin otra razón que su significado (un error de la mitad de la variabilidad de T4).
+- La razón de E2 (en el tercio inferior del caudal la ganancia es mayor y un comando suave podría identificar peor la dinámica) sale de la motivación de P0 y el autor la confirma.
+- Se mantiene la huella SHA-256 de los programas en el texto, explicada con palabras, condicionada a publicar los programas sin cambios en un repositorio de datos (Zenodo o Mendeley Data).

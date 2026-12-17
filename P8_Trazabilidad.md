@@ -61,11 +61,16 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶3 | E1, E2 | — | met. | Qué es predecir a 1000 s y RMSE_H; H = 62 s + 4 × 233 s, estimados con el escalón de caudal previo (artículo del banco, versión del 4-11) (17-12) |
 | §2.5 ¶4 | — | Eq. (3) | met. | Cómo predice cada modelo; anclaje del FOPDT explicado; persistencia como referencia (17-12) |
 | §2.5 ¶5 | — | — | met. | 455 pasos, 1864 instantes, promedio sobre réplicas |
-| §2.5 ¶6 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
-| §2.5 ¶7 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
-| §2.5 ¶8 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
-| §2.5 ¶9 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
-| §2.5 ¶10 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
+| §2.5 ¶6 | V5 | — | met. | Por qué hace falta V5 (referencia buena; margen generoso con una referencia mala, P0) y diferencia con V1–V4 (17-12) |
+| §2.5 ¶7 | V5 | Fig. 1 | met. | R_p definido; persistencia; FIT_H ≥ 50 % fijado por criterio `[AUTOR, 2026-12-17]`; consecuencia de una falla |
+| §2.5 ¶8 | H1 | Eq. (4); GUM 2008 | met. | u_comb explicado: para qué, √3, u_T, R_s, ē_s y ē_p (17-12) |
+| §2.5 ¶9 | H1 | — | met. | No inferioridad y margen justificado |
+| §2.5 ¶10 | H1 | — | met. + lím. | Regla por máscara dicha con palabras; σ_d ≤ m/2. Cobertura k = 1 frente a k = 2 de A3, pendiente para §4.1 `[AUTOR, 2026-12-17]` |
+| §2.5 ¶11 | H1 | — | met. | Combinación de máscaras fijada antes |
+| §2.5 ¶12 | A1 | — | met. | Regla de A1 dicha con palabras |
+| §2.5 ¶13 | A3 | — | met. | Ganancia estática explicada, umbral de 1.5 y su robustez (P5 `[AUTOR, 2026-11-30]`), k = 2 |
+| §2.5 ¶14 | E1, E2 | — | met. | Por qué E1; regla de E2 con tercios del rango y su razón (P0) `[AUTOR, 2026-12-17]` |
+| §2.5 ¶15 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; huella SHA-256 explicada, atada a la decisión del paquete de datos (17-12) |
 | §2.6 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
 | §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
