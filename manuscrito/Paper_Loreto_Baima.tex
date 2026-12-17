@@ -550,6 +550,8 @@ Ambient, extension (V3) & Mean $T_\mathrm{amb}$ of each extension run vs.\ mean 
 % Fuente: bitácora (Paridad IP–IS; entradas de VB, VC y de la extensión, VL con la mayor diferencia) y P5 §6.
 \end{table}
 
+\FloatBarrier
+
 % =====================================================================
 \section{Results}
 \label{sec:results}
@@ -560,7 +562,7 @@ The results follow the order in which they build on each other. First come the p
 
 \subsection{Premises of the comparison (A3, A2)}
 \label{sec:c7}
-As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow rate. It was $G = 3.95 \pm 0.05$, $2.64 \pm 0.02$ and $2.01 \pm 0.07$~\si{\celsius\per\kilo\watt} at 200, 300 and 400~L/h, where each $\pm$ value is the standard uncertainty of the gain. Both successive differences exceed twice their uncertainty, with 1.31 against 0.10~\si{\celsius\per\kilo\watt} and 0.63 against 0.14~\si{\celsius\per\kilo\watt}. The ratio $G(200)/G(400)$ is 1.96 with an expanded uncertainty of 0.14 for a coverage factor of 2. Figure~\ref{fig:nl}b shows that its interval, 1.82--2.10, lies above the threshold of 1.5 and contains the value of 2 expected from the energy balance without losses. A3 is supported.
+As Fig.~\ref{fig:nl}a shows, the static gain from power to $T_4$, that is, how much $T_4$ rises in steady state per kilowatt, fell with flow rate. It was $G = 3.95 \pm 0.05$, $2.64 \pm 0.02$ and $2.01 \pm 0.07$~\si{\celsius\per\kilo\watt} at 200, 300 and 400~L/h, where each $\pm$ value is the standard uncertainty of the gain. Both successive drops exceed twice their uncertainty, 1.31 against 0.10~\si{\celsius\per\kilo\watt} and 0.63 against 0.14~\si{\celsius\per\kilo\watt}, so the gain clearly decreases and not because of noise. The ratio $G(200)/G(400)$ is 1.96, with an expanded uncertainty of 0.14 for a coverage factor of 2. Fig.~\ref{fig:nl}b shows that its interval, 1.82--2.10, lies above the threshold of 1.5 and contains the value of 2 predicted by the energy balance without losses. Since both conditions of the rule are met, A3 is supported.
 
 \begin{figure}[htbp]
 \centering
@@ -571,7 +573,7 @@ As Fig.~\ref{fig:nl}a shows, the static power-to-$T_4$ gain decreased with flow 
 \end{figure}
 
 \label{sec:c2}
-The smooth command applied in the smooth identification run, plotted in Fig.~\ref{fig:signals}b, changes by at most 1.8~L/h per second, against the limit of 2~L/h per second. Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run. A2 holds.
+The smooth command applied in the smooth identification run, plotted in Fig.~\ref{fig:signals}b, changes by at most 1.8~L/h per second, against the limit of 2~L/h per second. Every jump between consecutive levels is at least 100~L/h, and the command stays within 200--400~L/h. These values were verified on the command file before the run, and gate V1 confirmed that the applied command followed that file. Since the command meets the three conditions of its definition, the rate of change, the size of the jumps and the range, A2 holds, and the smooth branch is indeed smooth in the sense of this work.
 
 \subsection{Identified models (E1)}
 \label{sec:identified}
