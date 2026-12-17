@@ -1116,3 +1116,8 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 ### Razones del orden de las corridas y de las mesetas `[AUTOR, 2026-12-17]`
 
 - El autor confirma tres razones que P5 no registraba. El orden de las corridas a caudal fijo se sorteó para que una deriva del día no se confundiera con el efecto del caudal. Las mesetas de 1200 s, unas cinco constantes de tiempo, sirven para que T4 se estabilice. El orden de las identificaciones se sorteó para que ninguna rama tuviera ventaja por correr primero.
+
+### Origen de los 233 s y los 62 s `[AUTOR, 2026-12-17]`
+
+- La constante de tiempo dominante (233 s) y el tiempo muerto (61.8 s) del canal caudal→T4 salen de ajustar un solo FOPDT a la respuesta sumada de los cuatro paneles a un escalón de caudal de 500 a 400 L/h. Están en la versión del 4 de noviembre del artículo del banco (repositorio paper-banco-prueba2026, commit e1ca035, línea 361), que P0 cita; se verificó en modo de solo lectura. Ese artículo advertía que los 233 s están dominados por la constante anómala de 466.4 s del panel 1. El autor confirma el origen.
+- El FOPDT identificado en este estudio da τ = 107 s y un retardo de 24.2 s para el canal de caudal. El autor decide mencionar la diferencia en las limitaciones (§4.1, pendiente).

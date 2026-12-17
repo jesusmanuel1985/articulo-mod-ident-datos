@@ -34,7 +34,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.1 ¶5–6 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
 | §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024 | met. + ctx | Modelo bilineal, símbolos y parámetros; g_i explicada (17-12) |
 | §2.2 ¶2 | S4 | Eq. (2); Tabla S2 | met. | Retardo único θ en las entradas (contrastado con `estimar_modelos.py`) y offsets b_i |
-| §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; constante de tiempo dominante (233 s, escalones de caudal previos `[AUTOR, 2026-12-17]`) definida en su primer uso; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
+| §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; constante de tiempo dominante (233 s, un escalón de caudal previo, verificado en el historial del artículo del banco `[AUTOR, 2026-12-17]`) definida en su primer uso; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
 | §2.2 ¶4 | — | Fig. 3 | met. | Búsqueda: grilla completa de θ, mínimos cuadrados no lineales, 10 inicios al azar con semilla fija, 910 ajustes |
 | §2.2 ¶5 | — | — | met. | Cotas (cero de h_i como mínimo físico), interpolación, Euler implícito y nombres en las figuras |
 | §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques: qué es y por qué bloques (17-12) |
@@ -58,12 +58,14 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.4 ¶9 | — | Tabla 2 | met. | Un solo reintento; corte externo anotado sin consumirlo, por qué (datos descartados sin métricas) y tope de tres (P5 §7); desviaciones 5 y 6 dichas como excepciones decididas, sin números (17-12) |
 | §2.5 ¶1 | — | **Tabla 1** (claims) | met. | Qué es una afirmación; confirmatoria frente a exploratoria (17-12) |
 | §2.5 ¶2 | H1, A1–A3, E1–E2 | Tabla 1 | met. | Cada afirmación dicha con palabras; la extensión remite a §2.6 (17-12) |
-| §2.5 ¶3 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
-| §2.5 ¶4 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
-| §2.5 ¶5 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
-| §2.5 ¶6 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
-| §2.5 ¶7 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
-| §2.5 ¶8 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
+| §2.5 ¶3 | E1, E2 | — | met. | Qué es predecir a 1000 s y RMSE_H; H = 62 s + 4 × 233 s, estimados con el escalón de caudal previo (artículo del banco, versión del 4-11) (17-12) |
+| §2.5 ¶4 | — | Eq. (3) | met. | Cómo predice cada modelo; anclaje del FOPDT explicado; persistencia como referencia (17-12) |
+| §2.5 ¶5 | — | — | met. | 455 pasos, 1864 instantes, promedio sobre réplicas |
+| §2.5 ¶6 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
+| §2.5 ¶7 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
+| §2.5 ¶8 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
+| §2.5 ¶9 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
+| §2.5 ¶10 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
 | §2.6 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
 | §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
