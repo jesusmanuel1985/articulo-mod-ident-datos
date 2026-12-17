@@ -2,13 +2,13 @@
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: regenerada el 2026-12-16; §2 renumerada el 2026-12-17 (sin «Overview»)** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos, y la Introducción, Métodos, Resultados y Discusión se revisaron completas el 16-12 con los hechos de la extensión. I7 se eliminó de la Discusión (decisión del autor) y queda solo en «Other limits». Faltan Resumen, highlights, Conclusiones y §2.8, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: regenerada el 2026-12-16; §2 renumerada el 2026-12-17 (sin «Overview»); figuras desde la 3 y Eq. (3) renumeradas el mismo día por la nueva Fig. 3 y la ecuación del FOPDT** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos, y la Introducción, Métodos, Resultados y Discusión se revisaron completas el 16-12 con los hechos de la extensión. I7 se eliminó de la Discusión (decisión del autor) y queda solo en «Other limits». Faltan Resumen, highlights, Conclusiones y §2.8, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
 
 Correspondencia de etiquetas (texto ↔ P2/P3): H1 = C0; A1 = C1; A2 = C2; A3 = C7; E1 = C3; E2 = C4; V5 = E4 de P3. Extensión (P5-X): H1x, A1x, V5x, E3x (prueba I5), E4x (prueba I4).
 
-Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 no linealidad (A3), Fig. 5 capacidades (E1), Fig. 6 referencia y A1, Fig. 7 H1, Fig. 8 series, Fig. 9 extensión (H1x, A1x), Fig. 10 E3x. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H (con bloque de la extensión). Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación; Fig. S1 máscaras D–L.
+Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 4 señales, Fig. 5 no linealidad (A3), Fig. 6 capacidades (E1), Fig. 7 referencia y A1, Fig. 8 H1, Fig. 9 series, Fig. 10 extensión (H1x, A1x), Fig. 11 E3x. Tabla 1 claims, Tabla 2 robustez, Tabla 3 paridad, Tablas 4–5 parámetros, Tabla 6 RMSE_H (con bloque de la extensión). Suplementario: S1 chequeo K diario, S2 offsets y balance, S3 pre-especificación; Fig. S1 máscaras D–L.
 
 ## 1. Introducción
 
@@ -34,12 +34,14 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.1 ¶5–6 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
 | §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024 | met. + ctx | Modelo bilineal, símbolos y parámetros; g_i explicada (17-12) |
 | §2.2 ¶2 | S4 | Eq. (2); Tabla S2 | met. | Retardo único θ en las entradas (contrastado con `estimar_modelos.py`) y offsets b_i |
-| §2.2 ¶3 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
-| §2.2 ¶4 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
-| §2.2 ¶5 | A1 | Ljung 1999 | met. | FOPDT |
-| §2.2 ¶6 | — | §3.2 | met. | Congelación del 3-12 |
-| §2.3 ¶1 | A2 | Fig. 3; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
-| §2.3 ¶2 | — | Fig. 3d–f | met. | Máscaras y por qué dos |
+| §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
+| §2.2 ¶4 | — | Fig. 3 | met. | Búsqueda: grilla completa de θ, mínimos cuadrados no lineales, 10 inicios al azar con semilla fija, 910 ajustes |
+| §2.2 ¶5 | — | — | met. | Cotas (cero de h_i como mínimo físico), interpolación, Euler implícito y nombres en las figuras |
+| §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
+| §2.2 ¶7 | A1 | Ljung 1999; Eq. (3) | met. | FOPDT con su ecuación (17-12) |
+| §2.2 ¶8 | — | §3.2 | met. | Congelación del 3-12 |
+| §2.3 ¶1 | A2 | Fig. 4; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
+| §2.3 ¶2 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
 | §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
 | §2.4 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
 | §2.4 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
@@ -48,7 +50,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.5 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
 | §2.5 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
 | §2.5 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
-| §2.5 ¶4 | H1 | Eq. (3); GUM 2008 | met. | u_comb |
+| §2.5 ¶4 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
 | §2.5 ¶5 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
 | §2.5 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
 | §2.5 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
@@ -63,22 +65,22 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §3.1 ¶1 | A3 | **Fig. 4** (ancla principal) | conf., sostenido | G, cociente e intervalo frente a 1.5 |
-| §3.1 ¶2 | A2 | **Fig. 3b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando |
+| §3.1 ¶1 | A3 | **Fig. 5** (ancla principal) | conf., sostenido | G, cociente e intervalo frente a 1.5 |
+| §3.1 ¶2 | A2 | **Fig. 4b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando |
 | §3.2 ¶1 | — | Tablas 4–5 | desc. | Parámetros de los tres modelos congelados |
-| §3.2 ¶2 | E1 | **Fig. 5** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos |
-| §3.3 ¶1 | V5 | **Fig. 6a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H |
-| §3.3 ¶2 | A1 | **Fig. 6b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
-| §3.4 ¶1 | H1 | Fig. 7a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
-| §3.4 ¶2 | H1, L3 | **Fig. 7b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
+| §3.2 ¶2 | E1 | **Fig. 6** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos |
+| §3.3 ¶1 | V5 | **Fig. 7a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H |
+| §3.3 ¶2 | A1 | **Fig. 7b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
+| §3.4 ¶1 | H1 | Fig. 8a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
+| §3.4 ¶2 | H1, L3 | **Fig. 8b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
 | §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2) |
-| §3.4 ¶4 | H1, A1 | Fig. 8 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas |
+| §3.4 ¶4 | H1, A1 | Fig. 9 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas |
 | §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | — |
 | §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L |
-| §3.5 ¶2 | A1x | **Fig. 9b** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites |
-| §3.5 ¶3 | H1x | **Fig. 9a**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara |
-| §3.5 ¶4 | H1x | **Fig. 9a** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
-| §3.5 ¶5 | E3x | **Fig. 10** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2) |
+| §3.5 ¶2 | A1x | **Fig. 10b** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites |
+| §3.5 ¶3 | H1x | **Fig. 10a**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara |
+| §3.5 ¶4 | H1x | **Fig. 10a** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
+| §3.5 ¶5 | E3x | **Fig. 11** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2) |
 | §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2) |
 
 Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 usa lenguaje causal ni de mecanismo; las apariciones de «therefore» y «since» aplican una regla de decisión.
@@ -87,17 +89,17 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
+| §4 ¶1 (I1) | A3, A1 | Figs. 5 y 7; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
 | §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
 | §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.3 (1.8 frente a ≈ 38 L/h por s) |
-| §4 ¶4 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
+| §4 ¶4 (I3) | E1 | Fig. 6; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
 | §4 ¶5 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
-| §4 ¶6 (I5) | E3x | Fig. 10 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
+| §4 ¶6 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
 | §4 ¶7 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; cierre reordenado (16-12); el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
 | §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
-| §4.1 L3 | L3, H1x | Figs. 7b y 9a | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
+| §4.1 L3 | L3, H1x | Figs. 8b y 10a | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
 | §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
 | §4.1 L5 | L5 | — | lím. (declarado) | — |
 | §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |

@@ -281,11 +281,70 @@ where $T_i$ is the outlet temperature of collector~$i$, $Q_i$ is the measured po
 
 In Eq.~\eqref{eq:bilinear}, the measured inputs $\dot V$, $T_0$, $Q_i$ and $T_\mathrm{amb}$ enter with a single delay $\theta$, that is, they are evaluated at time $t-\theta$. The temperatures $T_1$ to $T_4$ carry no delay, because they are not inputs but the quantities that the model computes. Each sensor reads $T_i + b_i$, where $b_i$ is its offset relative to the inlet sensor. The offsets were fixed beforehand as the mean difference $T_i - T_0$ over the six zero-power windows of the fixed-flow runs, and they were subtracted from $T_1$ to $T_4$ in every run. Supplementary Table~\ref{tab:s-energy} gives their values.
 
-Each bilinear model was estimated by minimizing the free-simulation error of $T_1$ to $T_4$, with equal weights, over its identification run after the first 900~s. In a free simulation the model starts from the measured temperatures and is driven only by the measured inputs, without any further correction. The delay $\theta$ was searched on a grid from 0 to 198~s in steps of $\Delta t$. The grid covers the 86--171~s that the water takes to cross the flow path. For each $\theta$, the remaining parameters were fitted from ten random starting points with a fixed seed, within the bounds $C_i \in [1, 200]$~kJ/K, $g_i \in [0.1, 1.5]$ and $h_i \in [0, 500]$~W/K. These bounds are wide and did not shape the estimates. Only $h_i$ reached a bound, its lower bound of zero, which is the physical minimum because losses cannot be negative. The estimated delays stayed well inside the grid. The parameter set with the lowest error over all delays and starting points is the estimate of the model. Temperatures were interpolated on a uniform 2.2~s grid, flow rate and power were held between samples, and the equations were integrated with the implicit Euler method. The same procedure produced the smooth-branch model, from the smooth identification run, and the PRBS-branch model, from the PRBS identification run. These are labeled ``Bilinear, smooth'' and ``Bilinear, PRBS'' in the figures.
+The parameters of Eq.~\eqref{eq:bilinear}, namely $C_i$, $g_i$, $h_i$ and the delay $\theta$, are not known in advance. Each bilinear model was estimated by searching for the values with which its free simulation best reproduces its identification run. Fig.~\ref{fig:estimation} summarizes the procedure, which is described step by step below. For a given set of values, the simulation starts at $t = 900$~s from the temperatures $T_1$ to $T_4$ measured at that instant. The first 900~s, about four times the dominant time constant, cover the start of the run and were discarded from every analysis. From that point, Eq.~\eqref{eq:bilinear} computes step by step, every 2.2~s, how each temperature changes. To do so it uses the recorded flow rate, heater powers, and inlet and ambient temperatures, together with the outlet temperatures that the model itself has just computed. It never uses the measured outlet temperatures, which is why this is called a free simulation. If the parameter values do not describe the bench well, each step adds a small error that the next step carries forward, and the simulation drifts away from the measurement. The result is four simulated curves for the whole run. Their error is the sum of squared differences from the measured $T_1$ to $T_4$, with the same weight for the four temperatures.
+
+\begin{figure}[htbp]
+\centering
+% Diagrama del procedimiento de estimación de cada modelo bilineal (TikZ, mismo estilo que la Fig. 1; contrastado con campana/estimar_modelos.py: grilla de 91 retardos, 10 inicios con semilla fija, least_squares, simulación libre desde t = 900 s).
+\begin{tikzpicture}[
+    arr/.style={-{Triangle[length=4.5pt, width=4pt]}, line width=0.7pt, draw=black!75},
+    lbl/.style={font=\tiny\itshape, text=black!70, inner sep=1.5pt},
+    loop/.style={draw=black!55, line width=0.6pt, dash pattern=on 3pt off 2pt, rounded corners=4pt},
+    looplbl/.style={font=\tiny\itshape, text=black!70, anchor=north east, inner sep=2pt},
+  ]
+  \def\hb{0.42cm}
+  % caja con cabecera: nombre, posición, color, título, texto, ancho, alto
+  \newcommand{\eblock}[7]{%
+    \node[minimum width=#6, minimum height=#7, inner sep=0pt, fill=#3!7, rounded corners=2pt] (#1) at #2 {};
+    \fill[#3] ($(#1.north west)+(0,-\hb)$) [rounded corners=2pt] -- (#1.north west) -- (#1.north east) [sharp corners] -- ($(#1.north east)+(0,-\hb)$) -- cycle;
+    \draw[#3, line width=0.6pt, rounded corners=2pt] (#1.south west) rectangle (#1.north east);
+    \node[text=white, font=\scriptsize\bfseries, anchor=west] at ($(#1.north west)+(0.08,-\hb/2)$) {#4};
+    \node[text width=#6-0.25cm, align=center, font=\scriptsize] at ($(#1.center)+(0,-\hb/2)$) {#5};
+  }
+  \def\W{4.3cm} \def\Ws{2.05cm}
+  % bloques principales
+  \eblock{data}{(0,0)}{cplant}{(1)\enspace Identification run}{Recorded flow rate, heater powers, $T_0$ and $T_\mathrm{amb}$, and measured $T_1$ to $T_4$}{\W}{1.25cm}
+  \eblock{trial}{(0,-2.75)}{cdist}{(2)\enspace Trial values}{Current values of $C_i$, $g_i$ and $h_i$, first the initial set}{\W}{1.05cm}
+  \eblock{sim}{(0,-4.2)}{cctrl}{(3)\enspace Free simulation}{Eq.~\eqref{eq:bilinear} from the measured $T_1$ to $T_4$ at $t = 900$~s, advanced every 2.2~s with its own temperatures}{\W}{1.25cm}
+  \eblock{err}{(0,-5.75)}{ceval}{(4)\enspace Error}{Sum of squared differences from the measured $T_1$ to $T_4$}{\W}{1.05cm}
+  \node[diamond, aspect=2.6, draw=cdist, line width=0.6pt, fill=cdist!7, inner sep=0.4pt, font=\scriptsize, align=center] (dec) at (0,-7.15) {(5)\enspace Error still\\decreasing?};
+  \eblock{store}{(0,-8.55)}{cdist}{(7)\enspace Fit stored}{Final values and their error}{\W}{1.0cm}
+  \eblock{adj}{(3.45,-7.15)}{cdist}{(6)\enspace Adjust}{Move the values where the error falls}{\Ws}{1.2cm}
+  \eblock{best}{(0,-10.65)}{ceval}{(8)\enspace Identified model}{Lowest error among the 910 fits, delay $\theta$ included}{\W}{1.05cm}
+  % ciclos: retardo (exterior) e inicios (interior)
+  \draw[loop] (-2.55,-1.2) rectangle (4.75,-9.55);
+  \node[looplbl] at (4.75,-1.2) {For each delay $\theta = 0, 2.2, \dots, 198$~s, 91 values};
+  \draw[loop] (-2.35,-1.75) rectangle (4.55,-9.2);
+  \node[looplbl] at (4.55,-1.75) {For each of 10 random sets of initial values};
+  % flechas
+  \draw[arr] (data) -- (trial);
+  \draw[arr] (trial) -- (sim);
+  \draw[arr] (sim) -- (err);
+  \draw[arr] (err) -- (dec);
+  \draw[arr] (dec) -- node[lbl, above] {yes} (adj);
+  \draw[arr] (adj.north) |- (trial.east);
+  \draw[arr] (dec) -- node[lbl, right] {no} (store);
+  \draw[arr] (store) -- (best);
+\end{tikzpicture}
+\caption{Estimation of each bilinear model. For each delay $\theta$ on the grid and each of the ten random sets of initial values, a nonlinear least-squares algorithm adjusts $C_i$, $g_i$ and $h_i$. Each trial of the algorithm runs a free simulation of Eq.~\eqref{eq:bilinear} from $t = 900$~s and computes its error against the measured $T_1$ to $T_4$. Of the 910 fits, the one with the lowest error is the identified model. The same procedure was applied to the smooth and PRBS identification runs.}
+\label{fig:estimation}
+\end{figure}
+
+The parameters were searched for by minimizing that error. The delay $\theta$ was scanned in full, on a grid from 0 to 198~s in steps of 2.2~s. The grid covers the 86--171~s that the water takes to cross the flow path, a generous upper limit because each stage spans only part of the path. For each value of $\theta$, the other twelve parameters were fitted with a nonlinear least-squares algorithm. The algorithm starts from a set of initial values, tries small changes in each parameter to see in which direction the error falls, and moves in that direction. It repeats this, with a free simulation for every trial, until the error stops falling. Because the error may have more than one minimum, the fit was repeated from ten sets of initial values drawn at random, with a fixed seed that makes the draw reproducible. Of the 910 fits, the one with the lowest error is the estimate of the model. The estimated delays stayed well inside the grid.
+
+Both the draw of the initial values and the fit were restricted to the bounds $C_i \in [1, 200]$~kJ/K, $g_i \in [0.1, 1.5]$ and $h_i \in [0, 500]$~W/K. These bounds are wide, and only $h_i$ reached one of them. It reached its lower bound of zero, which is not an arbitrary limit but the physical minimum, because losses cannot be negative. Temperatures were interpolated on a uniform 2.2~s grid, flow rate and power were held constant between samples, and the equations were integrated with the implicit Euler method. The same procedure produced the smooth-branch model, from the smooth identification run, and the PRBS-branch model, from the PRBS identification run. These are labeled ``Bilinear, smooth'' and ``Bilinear, PRBS'' in the figures.
 
 The uncertainty of the parameters was obtained with a block bootstrap \citep{Kunsch1989}. A bootstrap estimates how much the parameters would change with a different record of the same experiment, by refitting the model to many records built from pieces of the original one. Here the useful record was split into five consecutive blocks of about 1000~s, long enough to keep the dynamics inside each block. Each resample draws five blocks at random, with replacement, and the model is refitted to it, starting from the estimate and with $\theta$ fixed. Each block is simulated from the temperatures measured at its start. After 200 resamples, the 2.5th and 97.5th percentiles of each parameter give its 95\% interval.
 
-The linear rival is a first-order-plus-dead-time (FOPDT) model of $T_4$ \citep{Ljung1999}. It has five channels, the measured flow rate and the four heater powers, each with its own gain, time constant and delay. It works in deviation variables around the operating point of the PRBS run, taken as the means after its first 900~s. It was estimated on the PRBS data with the same free-simulation criterion and delays on the same grid. Because the full grid of five delays cannot be searched, a coordinate search over channels selected the delays. $T_0$ and $T_\mathrm{amb}$ are not FOPDT inputs, since a constant sensor offset cancels in deviation variables.
+The linear rival is a first-order-plus-dead-time (FOPDT) model of $T_4$ \citep{Ljung1999}. It has five channels, the measured flow rate and the four heater powers, each with its own gain $K_j$, time constant $\tau_j$ and delay $\theta_j$. It works in deviation variables around the operating point of the PRBS run, taken as the means after its first 900~s, and takes the form of Eq.~\eqref{eq:fopdt},
+\begin{equation}
+\hat T_4(t) = \bar T_4 + \sum_{j=1}^{5} y_j(t), \qquad
+\tau_j \frac{\mathrm{d}y_j}{\mathrm{d}t} = -y_j(t) + K_j \left[ u_j(t-\theta_j) - \bar u_j \right],
+\label{eq:fopdt}
+\end{equation}
+where $u_1 = \dot V$, $u_2$ to $u_5$ are the powers $Q_1$ to $Q_4$, the bars denote the operating point and $y_j$ is the contribution of channel~$j$ to $T_4$. Each channel adds its input times a fixed gain, so, unlike in Eq.~\eqref{eq:bilinear}, the effect of a change of flow does not depend on the temperatures.
+
+It was estimated on the PRBS data with the same free-simulation criterion and delays on the same grid. Because the full grid of five delays cannot be searched, a coordinate search over channels selected the delays. $T_0$ and $T_\mathrm{amb}$ are not FOPDT inputs, since a constant sensor offset cancels in deviation variables.
 
 The three models were estimated and frozen on 3 December 2026, before any validation run was acquired. No model was refitted afterwards. Section~\ref{sec:identified} gives their parameters.
 
