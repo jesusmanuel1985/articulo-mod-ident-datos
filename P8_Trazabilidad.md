@@ -2,7 +2,7 @@
 
 Manuscrito: `manuscrito/Paper_Loreto_Baima.tex`. Metodología: P8, «Registro mínimo» (párrafo → C# → ancla → estatus). Sirve para verificar R1, R2, R6, R7 y R12 y para la auditoría de P9.
 
-**Estado: regenerada el 2026-12-16** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos, y la Introducción, Métodos, Resultados y Discusión se revisaron completas el 16-12 con los hechos de la extensión. I7 se eliminó de la Discusión (decisión del autor) y queda solo en «Other limits». Faltan Resumen, highlights, Conclusiones y §2.9, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
+**Estado: regenerada el 2026-12-16; §2 renumerada el 2026-12-17 (sin «Overview»)** sobre el texto compilado tras la reestructuración del 10-12, con la numeración actual de secciones, figuras y tablas, tomada del `.aux`. La campaña de la extensión terminó y su evaluación única ya se corrió (V5x cumple, H1x no concluyente, A1x sostenido; bitácora del 16-12). §3.5 tiene un borrador de Claude con solo hechos, y la Introducción, Métodos, Resultados y Discusión se revisaron completas el 16-12 con los hechos de la extensión. I7 se eliminó de la Discusión (decisión del autor) y queda solo en «Other limits». Faltan Resumen, highlights, Conclusiones y §2.8, que redacta el autor. Elaborada por Claude a partir del texto. Los estatus de las interpretaciones (I1–I7) son los que decidió el autor.
 
 Estatus: **conf.** = confirmatorio; **expl.** = exploratorio; **ctx** = contexto con R#; **hip.** = hipótesis no probada; **met.** = descripción del método o del protocolo (sin claim); **desc.** = descripción de datos sin interpretación; **lím.** = límite (medido o declarado) o premisa.
 
@@ -26,35 +26,35 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §2.1 | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12) |
-| §2.2 ¶1–3 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Banco, circuito y adquisición; parafraseado del artículo anterior del autor (no publicado, sin cita) |
-| §2.2 ¶4 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Potencia medida y K diaria; Tabla S1 ya incluye K r12–r14 (16-12) |
-| §2.2 ¶5 | — | Tabla 2 | met. | Recableado de la v1.10 |
-| §2.3 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024; Tabla S2 | met. + ctx | Modelo bilineal y offsets b_i |
-| §2.3 ¶2 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
-| §2.3 ¶3 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
-| §2.3 ¶4 | A1 | Ljung 1999 | met. | FOPDT |
-| §2.3 ¶5 | — | §3.2 | met. | Congelación del 3-12 |
-| §2.4 ¶1 | A2 | Fig. 3; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
-| §2.4 ¶2 | — | Fig. 3d–f | met. | Máscaras y por qué dos |
-| §2.5 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
-| §2.5 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
-| §2.5 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
-| §2.5 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
-| §2.5 ¶5 | — | — | met. | N = 1 y corte externo |
-| §2.6 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
-| §2.6 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
-| §2.6 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
-| §2.6 ¶4 | H1 | Eq. (3); GUM 2008 | met. | u_comb |
-| §2.6 ¶5 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
-| §2.6 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
-| §2.6 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
-| §2.7 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
-| §2.7 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
-| §2.7 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
-| §2.8 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
-| §2.8 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
-| §2.9 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
+| §2 apertura | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12) |
+| §2.1 ¶1–3 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Banco, circuito y adquisición; parafraseado del artículo anterior del autor (no publicado, sin cita) |
+| §2.1 ¶4 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Potencia medida y K diaria; Tabla S1 ya incluye K r12–r14 (16-12) |
+| §2.1 ¶5 | — | Tabla 2 | met. | Recableado de la v1.10 |
+| §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024; Tabla S2 | met. + ctx | Modelo bilineal y offsets b_i |
+| §2.2 ¶2 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
+| §2.2 ¶3 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
+| §2.2 ¶4 | A1 | Ljung 1999 | met. | FOPDT |
+| §2.2 ¶5 | — | §3.2 | met. | Congelación del 3-12 |
+| §2.3 ¶1 | A2 | Fig. 3; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
+| §2.3 ¶2 | — | Fig. 3d–f | met. | Máscaras y por qué dos |
+| §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
+| §2.4 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
+| §2.4 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
+| §2.4 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
+| §2.4 ¶5 | — | — | met. | N = 1 y corte externo |
+| §2.5 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
+| §2.5 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
+| §2.5 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
+| §2.5 ¶4 | H1 | Eq. (3); GUM 2008 | met. | u_comb |
+| §2.5 ¶5 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
+| §2.5 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
+| §2.5 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
+| §2.6 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
+| §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
+| §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
+| §2.7 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
+| §2.7 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
+| §2.8 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
 
 ## 3. Resultados
 
@@ -86,9 +86,9 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | --- | --- | --- | --- | --- |
 | §4 ¶1 (I1) | A3, A1 | Figs. 4 y 6; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
 | §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
-| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.4 (1.8 frente a ≈ 38 L/h por s) |
+| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.3 (1.8 frente a ≈ 38 L/h por s) |
 | §4 ¶4 (I3) | E1 | Fig. 5; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
-| §4 ¶5 (I4) | E4x | Tabla 6; §2.7 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
+| §4 ¶5 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
 | §4 ¶6 (I5) | E3x | Fig. 10 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
 | §4 ¶7 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; cierre reordenado (16-12); el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
@@ -108,5 +108,5 @@ Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S
 | --- | --- | --- |
 | Título, highlights, Resumen | Autor | H1 = PAR y H1x no concluyente sin suavizar (R6); sin I4–I7 como hallazgos (R12) |
 | Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
-| §2.9 Pre-especificación y desviaciones | Autor | R13; decisión abierta |
+| §2.8 Pre-especificación y desviaciones | Autor | R13; decisión abierta |
 | Filas de esas partes en esta tabla | Claude, al recibir el texto | — |
