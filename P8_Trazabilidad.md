@@ -47,11 +47,13 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.3 ¶2 | A2 | Braun 2002, Rivera 2009 | met. | PRBS sin jerga, reloj de 90 s y contraste de velocidad, unas veinte veces (17-12) |
 | §2.3 ¶3 | — | Fig. 4d–f | met. | Máscaras con sus razones (binaria, conmutación por separado `[AUTOR, 2026-12-17]`, seis transiciones, misma A, dos de validación) |
 | §2.3 ¶4 | — | Fig. 4c | met. | Comando de validación: secuencia del controlador de temperatura `[AUTOR, 2026-12-17]`, reproducida en lazo abierto, y por qué |
-| §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
-| §2.4 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
-| §2.4 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
-| §2.4 ¶4 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
-| §2.4 ¶5 | — | — | met. | N = 1 y corte externo |
+| §2.4 ¶1 | — | — | met. | Corridas de la campaña en orden; chequeo diario al inicio de cada día |
+| §2.4 ¶2 | A3 | — | met. | Corridas a caudal fijo: para qué sirven (sin la etiqueta A3), orden sorteado y mesetas de 1200 s, con razones `[AUTOR, 2026-12-17]` |
+| §2.4 ¶3 | — | — | met. | Mismo día para las identificaciones, orden sorteado `[AUTOR, 2026-12-17]` y orden alternado de la validación |
+| §2.4 ¶4 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
+| §2.4 ¶5 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
+| §2.4 ¶6 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
+| §2.4 ¶7 | — | — | met. | N = 1 y corte externo |
 | §2.5 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
 | §2.5 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
 | §2.5 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |

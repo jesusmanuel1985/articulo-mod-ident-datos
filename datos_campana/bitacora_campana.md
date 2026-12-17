@@ -1112,3 +1112,7 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 
 - El autor precisa que el límite de 2 L/h por segundo es la mayor velocidad de cambio del caudal que produce, en operación normal, el controlador de temperatura del banco, que mide T4 y manipula el caudal de entrada. El manuscrito decía «flow controller» y lo llamaba PI de caudal; ahora dice «temperature controller». La validación reproduce una secuencia registrada con ese mismo controlador. Se quitó la abreviatura PI del texto, de la Fig. 1 y de la Fig. 4c.
 - El autor confirma que las máscaras conmutan cada resistencia por separado para que el efecto de cada una se pueda distinguir del de las demás.
+
+### Razones del orden de las corridas y de las mesetas `[AUTOR, 2026-12-17]`
+
+- El autor confirma tres razones que P5 no registraba. El orden de las corridas a caudal fijo se sorteó para que una deriva del día no se confundiera con el efecto del caudal. Las mesetas de 1200 s, unas cinco constantes de tiempo, sirven para que T4 se estabilice. El orden de las identificaciones se sorteó para que ninguna rama tuviera ventaja por correr primero.
