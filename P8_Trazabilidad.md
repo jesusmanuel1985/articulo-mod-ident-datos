@@ -26,7 +26,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §2 apertura | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12) |
+| §2 apertura | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12); recuadro gris con la secuencia de cada corrida (17-12) |
 | §2.1 ¶1 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Colectores, tuberías, agua contenida y calefactores aguas arriba; parafraseado del artículo anterior del autor (no publicado, sin cita) |
 | §2.1 ¶2 | S1 | Eq. (1) | met. | Calefactores con relé (señal binaria); potencia ideal frente a real (regulador fijo, caída por tensión de red `[AUTOR, 2026-12-17]`), por eso se mide; Ec. (1) y transmisor |
 | §2.1 ¶3 | S1, L5 | Tabla S1 | met. + lím. | Calibración, K diaria (Tabla S1 incluye K r12–r14) y medidores no certificados: error de escala constante no favorece a ningún modelo |
@@ -52,7 +52,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.4 ¶3 | — | — | met. | Mismo día para las identificaciones, orden sorteado `[AUTOR, 2026-12-17]` y orden alternado de la validación |
 | §2.4 ¶4 | — | — | met. | Para qué sirven las réplicas y cuándo bastan tres (0.5 °C, remite a §2.5) |
 | §2.4 ¶5 | — | — | met. | Piloto: por qué mide la repetibilidad de T4, √2 explicado, regla de 0.25 °C y resultado 0.12 °C; falla de la piloto omitida por decisión del autor (17-12) |
-| §2.4 ¶6 | — | — | met. | Reposo: para qué sirve, pendiente explicada con palabras, umbral de 0.05 °C/min y tasa mediana (17-12) |
+| §2.4 ¶6 | — | Fig. 1 | met. | Remite al recuadro gris de la Fig. 1. Reposo: para qué sirve, pendiente explicada con palabras, umbral de 0.05 °C/min y tasa mediana (17-12) |
 | §2.4 ¶7 + lista | — | V1–V4 | met. | Compuertas: 48 °C como corte de §2.1, tolerancias de V3 dichas con palabras, razones de las exclusiones de V4 (17-12) |
 | §2.4 ¶8 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
 | §2.4 ¶9 | — | Tabla 2 | met. | Un solo reintento; corte externo anotado sin consumirlo, por qué (datos descartados sin métricas) y tope de tres (P5 §7); desviaciones 5 y 6 dichas como excepciones decididas, sin números (17-12) |

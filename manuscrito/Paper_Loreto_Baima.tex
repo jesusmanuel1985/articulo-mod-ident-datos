@@ -130,7 +130,7 @@ The procedure followed nine steps, summarized in Fig.~\ref{fig:method}. The desi
   \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.6pt, draw=cplant]
     ($(nl.north west)+(-0.12,0)$) -- ($(val.south west)+(-0.12,0)$);
   % caja separada de la llave; un tramo corto une su borde con la punta de la llave (punta en x ≈ −2.71 cm; centro de la caja = −2.45 − 0.441 − 0.975 = −3.866 cm, en cm explícitos porque pgfmath toma los números sin unidad como pt)
-  \mblock{run}{(-3.866,-4.275)}{cplant}{Each run}{Daily current check, rest criterion, gates V1--V4, one retry if invalid}{\Ws}{2.5cm}{}
+  \mblock{run}{(-3.866,-4.275)}{cplant}{Each run}{Daily current check\\[-1pt]$\downarrow$\\[-1pt]Rest until $T_4$ is steady\\[-1pt]$\downarrow$\\[-1pt]Run\\[-1pt]$\downarrow$\\[-1pt]Gates V1--V4\\[-1pt]$\downarrow$\\[-1pt]Valid, or one retry if invalid}{\Ws}{4.2cm}{}
   \draw[line width=0.6pt, draw=cplant] (run.east) -- ++(0.18,0);
   \mblock{rep}{(\xs,-8.45)}{cplant}{Invalid}{Repeat identification}{\Ws}{1.15cm}{}
   % flechas principales
@@ -162,7 +162,7 @@ The procedure followed nine steps, summarized in Fig.~\ref{fig:method}. The desi
   \node[sec] at (eval.south east) {Sec.~\ref{sec:metric}};
   \node[sec] at (ext.south east) {Sec.~\ref{sec:extension}};
 \end{tikzpicture}
-\caption{Procedure of the study, in nine numbered steps with the dates of 2026 on which they took place. Steps (1) and (4) are design and analysis steps (blue), steps (2), (3), (5) and (8) are bench runs (orange), step (6) is the gate on the reference model and steps (7) and (9) are evaluations (green). Every bench run was subject to the conditions in the grey box. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5. Steps (8) and (9) form the pre-specified extension, designed after step (7). A cloud mask is the on/off sequence of the heaters that emulates the clouds during a run. FOPDT, first-order-plus-dead-time model.}
+\caption{Procedure of the study, in nine numbered steps with the dates of 2026 on which they took place. Steps (1) and (4) are design and analysis steps (blue), steps (2), (3), (5) and (8) are bench runs (orange), step (6) is the gate on the reference model and steps (7) and (9) are evaluations (green). The grey box shows the sequence that every bench run followed, described in Section~\ref{sec:protocol}. The labels on the right show where the result of each claim of Table~\ref{tab:claims} is obtained. The identification runs would have been repeated if the reference model had failed gate V5. Steps (8) and (9) form the pre-specified extension, designed after step (7). A cloud mask is the on/off sequence of the heaters that emulates the clouds during a run. FOPDT, first-order-plus-dead-time model.}
 \label{fig:method}
 \end{figure}
 
@@ -382,7 +382,7 @@ Each validation mask was run three times with the same inputs. The replicates sh
 
 This noise cannot be measured before the campaign, because it depends on the models, which did not yet exist. Before the identification runs, a pilot run therefore repeated the same stretch of inputs twice and measured the repeatability of $T_4$, the part of the noise that the bench contributes. It was defined as the root-mean-square error (RMSE) between the two records of $T_4$ after their first 900~s, divided by $\sqrt 2$, because the difference between two records adds the noise of both. It was fixed in advance that, if the repeatability exceeded 0.25~\si{\celsius}, half of 0.5~\si{\celsius}, the replicates would rise to five per mask. The pilot gave 0.12~\si{\celsius}, less than half of that limit, so three replicates were kept.
 
-Before every run the bench was held at 300~L/h with all heaters off, so that all runs started from the same state. The run started when $T_4$ had stopped changing, that is, when the slope of a straight line fitted to its last 300~s fell below 0.05~\si{\celsius}/min in absolute value. This limit is close to zero compared with the changes that the runs produce. Measured with the same 300~s line, $T_4$ changed at a median rate of 0.5--0.8~\si{\celsius}/min during the valid identification, validation and extension runs, ten to sixteen times the limit.
+The grey box of Fig.~\ref{fig:method} summarizes the sequence that every run followed. Before every run the bench was held at 300~L/h with all heaters off, so that all runs started from the same state. The run started when $T_4$ had stopped changing, that is, when the slope of a straight line fitted to its last 300~s fell below 0.05~\si{\celsius}/min in absolute value. This limit is close to zero compared with the changes that the runs produce. Measured with the same 300~s line, $T_4$ changed at a median rate of 0.5--0.8~\si{\celsius}/min during the valid identification, validation and extension runs, ten to sixteen times the limit.
 
 Four validity gates, fixed before the campaign, decided whether a run could be used. A run that failed any of them was invalid (INV) and was not analyzed. The four gates were the following.
 
