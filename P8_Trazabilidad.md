@@ -19,7 +19,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §1 ¶3 | — | Ljung 1999; Rivera 2003, Camacho 2024, Núñez-Reyes 2005; Grote-Ramm 2024, Soto 2026 | ctx | Qué es identificar, la PRBS y su costo, concentrado en un solo lugar. **[REVISAR: posible exageración]** marcada en el .tex |
 | §1 ¶4 | X1 | Rivera 2003, Braun 2002, Rivera 2009; Leconte 2012; Bagle 2026, Larsson 2015 | ctx | Diseño amigable con la planta y evidencia previa, lineal en la entrada |
 | §1 ¶5 | X1, X4 | Kiss 2024, Heinz 2017 | ctx | Tensión explícita y **enunciado de novedad** («To our knowledge»), con los mismos R# que P1 (R3 de P8). **[REVISAR]** marcada |
-| §1 ¶6 | H1, H1x | — | ctx | Aporte (comparación pre-especificada, extensión con ocho nubes, costo en grados) y qué está en juego. **[REVISAR]** marcada; compromete a la Discusión a nombrar el costo (§4 ¶3 lo hace) |
+| §1 ¶6 | H1, H1x | — | ctx | Aporte (comparación pre-especificada, extensión con ocho nubes, costo en grados) y qué está en juego. **[REVISAR]** marcada; compromete a la Discusión a nombrar el costo (§4 ¶4 lo hace) |
 | §1 ¶7 | — | — | met. | Estructura del documento |
 
 ## 2. Métodos
@@ -56,13 +56,14 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.4 ¶7 + lista | — | V1–V4 | met. | Compuertas: 48 °C como corte de §2.1, tolerancias de V3 dichas con palabras, razones de las exclusiones de V4 (17-12) |
 | §2.4 ¶8 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
 | §2.4 ¶9 | — | Tabla 2 | met. | Un solo reintento; corte externo anotado sin consumirlo, por qué (datos descartados sin métricas) y tope de tres (P5 §7); desviaciones 5 y 6 dichas como excepciones decididas, sin números (17-12) |
-| §2.5 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
-| §2.5 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
-| §2.5 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
-| §2.5 ¶4 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
-| §2.5 ¶5 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
-| §2.5 ¶6 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
-| §2.5 ¶7 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
+| §2.5 ¶1 | — | **Tabla 1** (claims) | met. | Qué es una afirmación; confirmatoria frente a exploratoria (17-12) |
+| §2.5 ¶2 | H1, A1–A3, E1–E2 | Tabla 1 | met. | Cada afirmación dicha con palabras; la extensión remite a §2.6 (17-12) |
+| §2.5 ¶3 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
+| §2.5 ¶4 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
+| §2.5 ¶5 | H1 | Eq. (4); GUM 2008 | met. | u_comb |
+| §2.5 ¶6 + lista | H1 | — | met. | No inferioridad, margen justificado, regla por máscara y combinación |
+| §2.5 ¶7 | A1, A3, E1 | — | met. | Reglas de los demás claims; umbral de 1.5 explicado |
+| §2.5 ¶8 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; scripts con SHA-256 |
 | §2.6 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
 | §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
@@ -99,12 +100,13 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
 | §4 ¶1 (I1) | A3, A1 | Figs. 5 y 7; Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | conf. + ctx | Estructura bilineal respaldada; incluye A1x sostenido (16-12) |
-| §4 ¶2 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
-| §4 ¶3 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.3 (1.8 frente a ≈ 38 L/h por s) |
-| §4 ¶4 (I3) | E1 | Fig. 6; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
-| §4 ¶5 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
-| §4 ¶6 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
-| §4 ¶7 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; cierre reordenado (16-12); el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
+| §4 ¶2 (expectativa) | H1 | — | ctx | Expectativa previa de H1 (P0), movida desde §2.5 por pedido del autor (17-12); «el resultado fue más matizado». Confianza baja de P0 no mencionada: decide el autor |
+| §4 ¶3 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
+| §4 ¶4 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.3 (1.8 frente a ≈ 38 L/h por s) |
+| §4 ¶5 (I3) | E1 | Fig. 6; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
+| §4 ¶6 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | I4 se repitió con datos nuevos (E4x); aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora |
+| §4 ¶7 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ sin afirmar tendencia |
+| §4 ¶8 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Implicación práctica; cierre reordenado (16-12); el costo como error de nivel corregible por realimentación y el signo del sesgo cerca de límites (16-12); queda la prueba en lazo cerrado |
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
 | §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
