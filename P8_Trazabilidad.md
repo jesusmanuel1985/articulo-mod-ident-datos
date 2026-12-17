@@ -72,8 +72,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶14 | E1, E2 | — | met. | Por qué E1; regla de E2 con tercios del rango y su razón (P0) `[AUTOR, 2026-12-17]` |
 | §2.5 ¶15 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; huella SHA-256 explicada, atada a la decisión del paquete de datos (17-12) |
 | §2.6 ¶1 | H1x | — | met. | Resultado dividido de B y C dicho en una línea, por qué dos máscaras no bastan, diseño conociendo el resultado y congelación del 10-12, qué cambia en la regla (17-12) |
-| §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
-| §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
+| §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una (por qué), orden sorteado y ventana de 14 días por el desarme del banco (P5-X `[AUTOR, 2026-12-10]`) |
+| §2.6 ¶3 | — | Tabla 2 | met. | Campaña del 14 al 16-12, cableado de validación; desviación 6 explicada; reintento de lecturas sin cambiar la medición `[AUTOR, 2026-12-17]` |
+| §2.6 ¶4 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
 | §2.7 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
 | §2.7 ¶2 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
 | §2.8 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
