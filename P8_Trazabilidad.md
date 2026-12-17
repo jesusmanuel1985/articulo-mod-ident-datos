@@ -105,7 +105,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.5 ¶3 | H1x | **Fig. 10b**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara; signos con palabras, máscaras cerca del borde y H lejos, consecuencia para H1x (descriptivo, valores de extension.json) (17-12) |
 | §3.5 ¶4 | H1x | **Fig. 10b** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6); exceso medio interpretado, cierre único con la Fig. 10b, qué significa no concluyente (17-12) |
 | §3.5 ¶5 | E3x | **Fig. 11** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2); apertura suavizada, E3x dicha con palabras, consecuencia del intervalo sin afirmar tendencia (17-12) |
-| §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2) |
+| §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2); apertura suave, intervalo sin cero, igual que B y C, F e I con el error más negativo (descriptivo, `[AUTOR, 2026-12-17]` la deja en Resultados) |
 
 Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 usa lenguaje causal ni de mecanismo; las apariciones de «therefore» y «since» aplican una regla de decisión.
 
