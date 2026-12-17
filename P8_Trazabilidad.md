@@ -37,9 +37,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
 | §2.2 ¶4 | — | Fig. 3 | met. | Búsqueda: grilla completa de θ, mínimos cuadrados no lineales, 10 inicios al azar con semilla fija, 910 ajustes |
 | §2.2 ¶5 | — | — | met. | Cotas (cero de h_i como mínimo físico), interpolación, Euler implícito y nombres en las figuras |
-| §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
-| §2.2 ¶7 | A1 | Ljung 1999; Eq. (3) | met. | FOPDT con su ecuación (17-12) |
-| §2.2 ¶8 | — | §3.2 | met. | Congelación del 3-12 |
+| §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques: qué es y por qué bloques (17-12) |
+| §2.2 ¶7 | E1 | — | met. + lím. | Bloques, reposición, 200 registros, semilla; θ fijo por costo `[AUTOR, 2026-12-17]`, los intervalos no incluyen la incertidumbre del retardo |
+| §2.2 ¶8 | A1 | Ljung 1999; Eq. (3) | met. | FOPDT con su ecuación (17-12) |
+| §2.2 ¶9 | — | §3.2 | met. | Congelación del 3-12 |
 | §2.3 ¶1 | A2 | Fig. 4; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
 | §2.3 ¶2 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
 | §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
