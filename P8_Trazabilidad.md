@@ -79,7 +79,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.6 ¶6 | H1x | — | met. | B y C fuera (motivaron la pregunta) y sensibilidad; regla de n ≥ 5 y su porqué; huella atada al paquete de datos |
 | §2.7 ¶1 | — | Tabla 2 | met. | Para qué el registro; nueve INV o no cumple, por causa; disparos remitidos a §2.1 (17-12) |
 | §2.7 ¶2 | — | Tabla 2 | met. | Seis desviaciones; ventana de 07:30 a 18:00 y su razón (P5 `[AUTOR, 2026-12-01]`); pilotos fuera de la tabla |
-| §2.7 ¶3 | PA1–PA6, V3 | Tabla 3 | met. | Paridad medida y origen de las tolerancias |
+| §2.7 ¶3 | PA1–PA6 | Tabla 3 | met. | Para qué la paridad; condiciones de las identificaciones y valores medidos (17-12) |
+| §2.7 ¶4 | V3 | — | met. | Origen de las tolerancias de 3 y 1 °C |
+| §2.7 ¶5 | V3 | — | met. | Tolerancia de 5 °C en validación y su razón `[AUTOR, 2026-12-17]`; límite de 1 % en muestras y su razón |
 | §2.8 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
 
 ## 3. Resultados

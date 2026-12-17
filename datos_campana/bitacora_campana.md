@@ -1131,3 +1131,7 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 - El umbral FIT_H ≥ 50 % de V5 se fijó por criterio, sin otra razón que su significado (un error de la mitad de la variabilidad de T4).
 - La razón de E2 (en el tercio inferior del caudal la ganancia es mayor y un comando suave podría identificar peor la dinámica) sale de la motivación de P0 y el autor la confirma.
 - Se mantiene la huella SHA-256 de los programas en el texto, explicada con palabras, condicionada a publicar los programas sin cambios en un repositorio de datos (Zenodo o Mendeley Data).
+
+### Razón de la tolerancia de 5 °C en la validación `[AUTOR, 2026-12-17]`
+
+- El autor confirma que la tolerancia de ± 5 °C en la temperatura ambiente de la validación es más amplia que la de las identificaciones porque la temperatura ambiente cambia más entre días distintos que dentro de un mismo día. El texto anterior daba otra razón, que no calzaba («so that the weather of a given day would not be confounded with a mask»). Esa confusión la evita la alternancia de las máscaras entre días, no la tolerancia.
