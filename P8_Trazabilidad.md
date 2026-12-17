@@ -88,6 +88,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
+| §3 apertura | todos | — | met. | Orden de Resultados y por qué; cada regla aplicada una vez (17-12) |
 | §3.1 ¶1 | A3 | **Fig. 5** (ancla principal) | conf., sostenido | G, cociente e intervalo frente a 1.5 |
 | §3.1 ¶2 | A2 | **Fig. 4b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando |
 | §3.2 ¶1 | — | Tablas 4–5 | desc. | Parámetros de los tres modelos congelados |
