@@ -393,7 +393,8 @@ Four validity gates, fixed before the campaign, decided whether a run could be u
 \item V4, enough usable data. A run failed if more than 5\% of its samples after the first 900~s had to be excluded. Samples are excluded if they have sensor faults, flow commands above 400~L/h, the maximum allowed, or measured flow above 420~L/h, where the valve saturates.
 \end{itemize}
 The limits of 2\% in V1 and 5\% in V4 were set by judgment before the campaign, and no valid run came close to them. Only two valid runs, both of the extension, lost samples, about 0.1\% and 0.2\%, and the largest exclusion in a valid run was 0.3\%. The only run that failed V4 had lost the last part of its record to a power cut.
-Each planned run could be repeated once if it was invalid. This limit bounds the time of the campaign and prevents repeating a run until it gives a convenient result. An interruption caused by an identified external load, such as another device tripping the shared circuit, did not count as that retry. Two further attempts, interrupted by causes unrelated to the result, did not consume the retry either, and Table~\ref{tab:robustness} records them.
+
+Each planned run could be repeated only once if it was invalid. This limit bounds the time of the campaign and prevents repeating a run until it gives a convenient result. A run interrupted by an external load identified and logged at the time, such as another device tripping the shared circuit, did not count as that retry. Its data were discarded in full, without computing any metric or estimate from them, so repeating it could not select a result, and at most three such interruptions were allowed per planned run. Two further attempts did not meet that condition but did not consume the retry either, by decisions declared as deviations. Their data were not analyzed either, and Table~\ref{tab:robustness} records them.
 
 \subsection{Claims, prediction-error index and decision rules}
 \label{sec:metric}
