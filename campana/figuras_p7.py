@@ -351,6 +351,15 @@ def f7():
     bosque_ext(ax2, x, {k: v["d1"] for k, v in pm.items()}, a, f"A1x {trad[a['desenlace']]}", (-0.95, 0.05),
                r"$d_{1,k}$ (°C)")
     letra(ax2, "(b)")
+    # Zonas de la regla (17-12, pedido del autor), con el mismo estilo de la Fig. 8b: sombreado a la izquierda del cero.
+    for eje, izq, der in [(ax, "within\nmargin", "beyond\nmargin"), (ax2, "bilinear\nbetter", None)]:
+        x0, x1 = eje.get_xlim()
+        y0, y1 = eje.get_ylim()
+        eje.set_ylim(y0, y1 + 0.9)
+        eje.axvspan(x0, 0, color="0.9", zorder=0, linewidth=0)
+        eje.text(x0 + 0.02, y1 + 0.8, izq, ha="left", va="top", fontsize=6.5, color="0.35", style="italic")
+        if der:
+            eje.text(x1 - 0.01, y1 + 0.8, der, ha="right", va="top", fontsize=6.5, color="0.35", style="italic")
     fig.tight_layout(h_pad=0.8)
     print(f"F7 H1x: ē {h['media']:.3f} [{h['limite_inferior']:.3f}, {h['limite_superior']:.3f}] → {h['desenlace']}")
     print(f"F7 A1x: d̄1 {a['media']:.3f} [{a['limite_inferior']:.3f}, {a['limite_superior']:.3f}] → {a['desenlace']}")
