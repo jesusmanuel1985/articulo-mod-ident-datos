@@ -345,14 +345,15 @@ def f7():
     pm, h, a = x["por_mascara"], x["H1x"], x["A1x"]
     fig, (ax, ax2) = plt.subplots(2, 1, figsize=(W1, 12 * CM))
     trad = {"sostenido": "supported", "no concluyente": "inconclusive", "refutado": "refuted"}
-    bosque_ext(ax, x, {k: v["e"] for k, v in pm.items()}, h, f"H1x {trad[h['desenlace']]}", (-0.75, 0.25),
-               r"$e_k = d_k - m_k$ (°C)")
-    letra(ax, "(a)")
-    bosque_ext(ax2, x, {k: v["d1"] for k, v in pm.items()}, a, f"A1x {trad[a['desenlace']]}", (-0.95, 0.05),
+    # Orden de los paneles (17-12, pedido del autor): (a) A1x, la premisa, y (b) H1x, como en el texto.
+    bosque_ext(ax, x, {k: v["d1"] for k, v in pm.items()}, a, f"A1x {trad[a['desenlace']]}", (-0.95, 0.05),
                r"$d_{1,k}$ (°C)")
+    letra(ax, "(a)")
+    bosque_ext(ax2, x, {k: v["e"] for k, v in pm.items()}, h, f"H1x {trad[h['desenlace']]}", (-0.75, 0.25),
+               r"$e_k = d_k - m_k$ (°C)")
     letra(ax2, "(b)")
     # Zonas de la regla (17-12, pedido del autor), con el mismo estilo de la Fig. 8b: sombreado a la izquierda del cero.
-    for eje, izq, der in [(ax, "within\nmargin", "beyond\nmargin"), (ax2, "bilinear\nbetter", None)]:
+    for eje, izq, der in [(ax, "bilinear\nbetter", None), (ax2, "within\nmargin", "beyond\nmargin")]:
         x0, x1 = eje.get_xlim()
         y0, y1 = eje.get_ylim()
         eje.set_ylim(y0, y1 + 0.9)

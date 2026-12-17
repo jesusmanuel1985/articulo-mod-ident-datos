@@ -101,9 +101,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.4 ¶4 | H1, A1 | Fig. 9 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas; réplica representativa nombrada, propósito de la figura, RMSE_H de los tres modelos (17-12) |
 | §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | —; apertura suavizada, tercios recordados, promedio sobre 1000 s, pregunta abierta (17-12) |
 | §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L; regla de n completa, comparación con B y C y con la persistencia, V5x recordada y cierre paralelo a V5 (17-12) |
-| §3.5 ¶2 | A1x | **Fig. 10b** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites; escala frente al bilineal, signo explicado, cierre con significado; Fig. 10 con zonas sombreadas (17-12) |
-| §3.5 ¶3 | H1x | **Fig. 10a**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara |
-| §3.5 ¶4 | H1x | **Fig. 10a** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
+| §3.5 ¶2 | A1x | **Fig. 10a** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites; escala frente al bilineal, signo explicado, cierre con significado; Fig. 10 con zonas sombreadas (17-12) |
+| §3.5 ¶3 | H1x | **Fig. 10b**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara; signos con palabras, máscaras cerca del borde y H lejos, consecuencia para H1x (descriptivo, valores de extension.json) (17-12) |
+| §3.5 ¶4 | H1x | **Fig. 10b** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
 | §3.5 ¶5 | E3x | **Fig. 11** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2) |
 | §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2) |
 
@@ -124,7 +124,7 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
 | §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
 | §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
-| §4.1 L3 | L3, H1x | Figs. 8b y 10a | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
+| §4.1 L3 | L3, H1x | Figs. 8b y 10b | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
 | §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
 | §4.1 L5 | L5 | — | lím. (declarado) | — |
 | §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
