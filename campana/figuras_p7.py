@@ -243,9 +243,16 @@ def f4():
     etiq = {g: ("supported" if c0[g]["desenlace"] == "sostenido" else "inconclusive") for g in "BC"}
     bosque(ax2, {g: np.array(c0[g]["d_j"]) for g in "BC"}, {g: c0[g]["d_media"] for g in "BC"},
            {g: c0[g]["u_comb"] for g in "BC"}, c0["B"]["m"],
-           {g: f"Mask {g}\n{etiq[g]}" for g in "BC"}, (-0.05, 0.75),
+           {g: f"Mask {g}\n{etiq[g]}" for g in "BC"}, (0.0, 0.75),
            r"$\bar d$ = RMSE$_H$(smooth) − RMSE$_H$(PRBS) (°C)")
     ax2.text(c0["B"]["m"], -0.5, r" $m$ = 0.5 °C", color="k", fontsize=7, va="bottom")
+    # Regla de H1 ilustrada (17-12, pedido del autor): zona sombreada dentro del margen, sin intervalos de
+    # ejemplo (parecerían resultados). Barra entera dentro: sostenido; cruza m: no concluyente; entera fuera: refutado.
+    m = c0["B"]["m"]
+    x0, x1 = ax2.get_xlim()
+    ax2.axvspan(x0, m, color="0.9", zorder=0, linewidth=0)
+    ax2.text(0.02, 1.33, "within\nmargin", ha="left", va="top", fontsize=6.5, color="0.35", style="italic")
+    ax2.text(x1 - 0.01, 1.33, "beyond\nmargin", ha="right", va="top", fontsize=6.5, color="0.35", style="italic")
     letra(ax2, "(b)")
     fig.tight_layout(h_pad=0.6)
     for g in "BC":
