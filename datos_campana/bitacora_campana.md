@@ -1101,3 +1101,9 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 
 - El bootstrap por bloques reajusta cada remuestreo partiendo de los parámetros estimados y con el retardo fijo en su óptimo. Esto se decidió el 2026-11-04 (P5 v1, «partiendo del óptimo») y el 2026-12-03 (P8 del encabezado de `estimar_modelos.py`, «d fijo en el óptimo de la rama»), pero la razón no se registró entonces. El autor confirma hoy que fue el costo de cálculo: repetir la grilla de 91 retardos con 10 inicios en cada uno de los 200 remuestreos multiplicaría el cálculo unas 900 veces.
 - Consecuencia que se declara en el manuscrito: los intervalos de C_i, g_i y h_i no incluyen la incertidumbre del retardo. El perfil de costo por retardo que ya guardaba `estimacion.json` es plano cerca del óptimo (±8.8 s suben el costo un 3 % en la rama suave y un 6 % en la PRBS), así que el retardo no está muy bien determinado y no se usa ese argumento para justificar el θ fijo.
+
+### FOPDT sin T0 ni T_amb: razón del autor `[AUTOR, 2026-12-17]`
+
+- El autor explica que T0 y T_amb no son entradas del FOPDT porque no se pueden manipular en el banco y varían muy poco, así que no hay variación suficiente para estimar sus ganancias. P5 §5.0 (2026-12-03) registraba otra razón, que se mantiene: fijar la ganancia de T_amb con h y C del bilineal haría depender al FOPDT del modelo con que se compara.
+- Comprobación descriptiva en la corrida IP desde los 900 s, sin métricas de predicción: T0 con rango de 1.06 °C (desv. 0.15 °C), T_amb con 0.49 °C (desv. 0.11 °C), frente a 16.6 °C de T4 (desv. 3.07 °C). En IS: T0 2.80 °C, T_amb 0.51 °C, T4 13.6 °C.
+- El bilineal sí las usa sin parámetros nuevos, porque entran por el balance de energía, con ρ·cp·V̇ y h_i.

@@ -39,9 +39,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.2 ¶5 | — | — | met. | Cotas (cero de h_i como mínimo físico), interpolación, Euler implícito y nombres en las figuras |
 | §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques: qué es y por qué bloques (17-12) |
 | §2.2 ¶7 | E1 | — | met. + lím. | Bloques, reposición, 200 registros, semilla; θ fijo por costo `[AUTOR, 2026-12-17]`, los intervalos no incluyen la incertidumbre del retardo |
-| §2.2 ¶8 | A1 | Ljung 1999; Eq. (3) | met. | FOPDT con su ecuación y variables de desviación explicadas (17-12) |
+| §2.2 ¶8 | A1 | Smith y Corripio 2006, Ljung 1999; Eq. (3) | met. | Por qué este rival (P2, C1), FOPDT con su ecuación y variables de desviación explicadas (17-12) |
 | §2.2 ¶9 | A1 | — | met. | Estimación del FOPDT: diferencias con el criterio del bilineal, cotas, búsqueda por coordenadas (contrastado con `estimar_modelos.py`, P9–P10) |
-| §2.2 ¶10 | A1 | — | met. | Sin T0 ni T_amb en el FOPDT, razón de P5 §5.0 `[AUTOR, 2026-12-03]`; sin b_i |
+| §2.2 ¶10 | A1 | — | met. + lím. | Sin T0 ni T_amb en el FOPDT: no manipulables y casi constantes `[AUTOR, 2026-12-17]` (variación medida en IP), y razón de P5 §5.0; sin b_i; el bilineal usa dos entradas medidas más (trabajo futuro) |
 | §2.2 ¶11 | — | §3.2 | met. | Congelación del 3-12 y por qué congelar antes de la validación (17-12) |
 | §2.3 ¶1 | A2 | Fig. 4; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
 | §2.3 ¶2 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
