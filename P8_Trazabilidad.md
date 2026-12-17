@@ -103,7 +103,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L; regla de n completa, comparación con B y C y con la persistencia, V5x recordada y cierre paralelo a V5 (17-12) |
 | §3.5 ¶2 | A1x | **Fig. 10a** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites; escala frente al bilineal, signo explicado, cierre con significado; Fig. 10 con zonas sombreadas (17-12) |
 | §3.5 ¶3 | H1x | **Fig. 10b**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara; signos con palabras, máscaras cerca del borde y H lejos, consecuencia para H1x (descriptivo, valores de extension.json) (17-12) |
-| §3.5 ¶4 | H1x | **Fig. 10b** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6) |
+| §3.5 ¶4 | H1x | **Fig. 10b** (ancla principal) | conf., **no concluyente** | ē, u_comb, límites; sensibilidad con B y C (R6); exceso medio interpretado, cierre único con la Fig. 10b, qué significa no concluyente (17-12) |
 | §3.5 ¶5 | E3x | **Fig. 11** (ancla principal; el autor puede pasarla al suplementario) | expl. | ρ e intervalo, sin explicarlo (R2) |
 | §3.5 ¶6 | E4x | Tabla 6 | expl. | Error medio del modelo suave y del PRBS, sin explicarlo (R2) |
 
