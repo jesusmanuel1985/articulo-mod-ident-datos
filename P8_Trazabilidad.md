@@ -28,9 +28,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | --- | --- | --- | --- | --- |
 | §2 apertura | todos | **Fig. 1** (metodología) | met. | Nueve pasos; (8) y (9) = extensión, con fechas 14–16 Dec y 16 Dec (16-12) |
 | §2.1 ¶1 | S4, X5 | **Fig. 2** (esquema del banco) | met. | Colectores, tuberías, agua contenida y calefactores aguas arriba; parafraseado del artículo anterior del autor (no publicado, sin cita) |
-| §2.1 ¶2 | S1, L5 | Eq. (1); Tabla S1 | met. + lím. | Calefactores con relé (señal binaria), potencia medida y K diaria; Tabla S1 ya incluye K r12–r14 (16-12). Reordenado el 17-12 para que todo lo de los calefactores quede junto |
-| §2.1 ¶3 | — | Tabla 2 | met. | Recableado de la v1.10 |
-| §2.1 ¶4–5 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
+| §2.1 ¶2 | S1 | Eq. (1) | met. | Calefactores con relé (señal binaria); potencia ideal frente a real (regulador fijo, caída por tensión de red `[AUTOR, 2026-12-17]`), por eso se mide; Ec. (1) y transmisor |
+| §2.1 ¶3 | S1, L5 | Tabla S1 | met. + lím. | Calibración, K diaria (Tabla S1 incluye K r12–r14) y medidores no certificados: error de escala constante no favorece a ningún modelo |
+| §2.1 ¶4 | — | Tabla 2 | met. | Recableado de la v1.10 |
+| §2.1 ¶5–6 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
 | §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024; Tabla S2 | met. + ctx | Modelo bilineal y offsets b_i |
 | §2.2 ¶2 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
 | §2.2 ¶3 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
