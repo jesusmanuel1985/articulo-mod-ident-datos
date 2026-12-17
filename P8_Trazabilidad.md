@@ -32,11 +32,12 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 señales, Fig. 4 n
 | §2.1 ¶3 | S1, L5 | Tabla S1 | met. + lím. | Calibración, K diaria (Tabla S1 incluye K r12–r14) y medidores no certificados: error de escala constante no favorece a ningún modelo |
 | §2.1 ¶4 | — | Tabla 2 | met. | Recableado de la v1.10 |
 | §2.1 ¶5–6 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
-| §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024; Tabla S2 | met. + ctx | Modelo bilineal y offsets b_i |
-| §2.2 ¶2 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
-| §2.2 ¶3 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
-| §2.2 ¶4 | A1 | Ljung 1999 | met. | FOPDT |
-| §2.2 ¶5 | — | §3.2 | met. | Congelación del 3-12 |
+| §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024 | met. + ctx | Modelo bilineal, símbolos y parámetros; g_i explicada (17-12) |
+| §2.2 ¶2 | S4 | Eq. (2); Tabla S2 | met. | Retardo único θ en las entradas (contrastado con `estimar_modelos.py`) y offsets b_i |
+| §2.2 ¶3 | — | — | met. | Estimación y cotas (contrastada con `estimar_modelos.py`) |
+| §2.2 ¶4 | E1 | Künsch 1989 | met. | Bootstrap por bloques |
+| §2.2 ¶5 | A1 | Ljung 1999 | met. | FOPDT |
+| §2.2 ¶6 | — | §3.2 | met. | Congelación del 3-12 |
 | §2.3 ¶1 | A2 | Fig. 3; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
 | §2.3 ¶2 | — | Fig. 3d–f | met. | Máscaras y por qué dos |
 | §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
