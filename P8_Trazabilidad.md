@@ -95,7 +95,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.2 ¶2 | E1 | **Fig. 6** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos; sin repetición, cierre como regla, anchura de intervalos cuantificada (17-12). Pendiente en la Discusión (I3): intervalos sin θ y anchura que facilita el traslape |
 | §3.3 ¶1 | V5 | **Fig. 7a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H; razón con la persistencia, persistencia recordada, FIT de C explicado por s(T4), cierre con las dos condiciones (17-12) |
 | §3.3 ¶2 | A1 | **Fig. 7b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb; FOPDT como rival razonable frente a la persistencia, signo explicado, cierre que responde a §2.2 ¶8 (17-12) |
-| §3.4 ¶1 | H1 | Fig. 8a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
+| §3.4 ¶1 | H1 | Fig. 8a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d; por qué el piso absoluto fija el margen, M por máscara, condición σ_d ≤ m/2 cerrada (17-12) |
 | §3.4 ¶2 | H1, L3 | **Fig. 8b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
 | §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2) |
 | §3.4 ¶4 | H1, A1 | Fig. 9 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas |
