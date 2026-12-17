@@ -92,7 +92,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.1 ¶1 | A3 | **Fig. 5** (ancla principal) | conf., sostenido | G, cociente e intervalo frente a 1.5; ganancia definida con palabras, dos condiciones de la regla explícitas (17-12) |
 | §3.1 ¶2 | A2 | **Fig. 4b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando; V1 confirma el comando aplicado y cierre explícito (17-12) |
 | §3.2 ¶1 | — | Tablas 4–5 | desc. | Parámetros de los tres modelos congelados; escala de C_i y signo de la ganancia de caudal explicados (17-12) |
-| §3.2 ¶2 | E1 | **Fig. 6** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos |
+| §3.2 ¶2 | E1 | **Fig. 6** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos; sin repetición, cierre como regla, anchura de intervalos cuantificada (17-12). Pendiente en la Discusión (I3): intervalos sin θ y anchura que facilita el traslape |
 | §3.3 ¶1 | V5 | **Fig. 7a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H |
 | §3.3 ¶2 | A1 | **Fig. 7b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
 | §3.4 ¶1 | H1 | Fig. 8a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
