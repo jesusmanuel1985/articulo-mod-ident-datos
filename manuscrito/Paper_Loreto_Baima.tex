@@ -350,7 +350,7 @@ The FOPDT model was estimated on the data of the PRBS run, with a free-simulatio
 
 Following the frozen design, $T_0$ and $T_\mathrm{amb}$ are not FOPDT inputs. Setting the gain of $T_\mathrm{amb}$ from $h_i$ and $C_i$ of the bilinear model would make the FOPDT model depend on the model it is compared with, and no FOPDT parameter was taken from the bilinear model. The FOPDT model needs no sensor offsets $b_i$ either, because a constant offset cancels in deviation variables.
 
-The three models were estimated and frozen on 3 December 2026, before any validation run was acquired. No model was refitted afterwards. Section~\ref{sec:identified} gives their parameters.
+The three models were estimated and frozen on 3 December 2026, before any validation run was acquired. Freezing them at that point prevents them from being tuned, even unintentionally, to the data used to evaluate them. If they could be adjusted after the validation had been seen, their prediction errors would be optimistic, and the comparison between the two branches could lean toward the one adjusted more. No model was therefore refitted afterwards. Section~\ref{sec:identified} gives their parameters.
 
 \subsection{Excitation signals and cloud masks}
 \label{sec:signals}
