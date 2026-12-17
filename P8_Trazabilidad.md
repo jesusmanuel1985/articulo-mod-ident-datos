@@ -59,7 +59,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶1 | — | **Tabla 1** (claims) | met. | Qué es una afirmación; confirmatoria frente a exploratoria (17-12) |
 | §2.5 ¶2 | H1, A1–A3, E1–E2 | Tabla 1 | met. | Cada afirmación dicha con palabras; la extensión remite a §2.6 (17-12) |
 | §2.5 ¶3 | E1, E2 | — | met. | Qué es predecir a 1000 s y RMSE_H; H = 62 s + 4 × 233 s, estimados con el escalón de caudal previo (artículo del banco, versión del 4-11) (17-12) |
-| §2.5 ¶4 | — | Eq. (3) | met. | Cómo predice cada modelo; anclaje del FOPDT explicado; persistencia como referencia (17-12) |
+| §2.5 ¶4 | — | Eq. (3) | met. | Cómo predice cada modelo; anclaje del FOPDT explicado; persistencia como referencia (17-12); persistencia definida como mantener constante T4 y qué mide su error (17-12) |
 | §2.5 ¶5 | — | — | met. | 455 pasos, 1864 instantes, promedio sobre réplicas |
 | §2.5 ¶6 | V5 | — | met. | Por qué hace falta V5 (referencia buena; margen generoso con una referencia mala, P0) y diferencia con V1–V4 (17-12) |
 | §2.5 ¶7 | V5 | Fig. 1 | met. | R_p definido; persistencia; FIT_H ≥ 50 % fijado por criterio `[AUTOR, 2026-12-17]`; consecuencia de una falla |
@@ -93,7 +93,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.1 ¶2 | A2 | **Fig. 4b** (ancla principal) | conf., se cumple | Tasa, saltos y rango sobre el archivo de comando; V1 confirma el comando aplicado y cierre explícito (17-12) |
 | §3.2 ¶1 | — | Tablas 4–5 | desc. | Parámetros de los tres modelos congelados; escala de C_i y signo de la ganancia de caudal explicados (17-12) |
 | §3.2 ¶2 | E1 | **Fig. 6** (ancla principal); Tabla 4 | expl., sostenido | Solapamiento y ancho de los intervalos; sin repetición, cierre como regla, anchura de intervalos cuantificada (17-12). Pendiente en la Discusión (I3): intervalos sin θ y anchura que facilita el traslape |
-| §3.3 ¶1 | V5 | **Fig. 7a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H |
+| §3.3 ¶1 | V5 | **Fig. 7a** (ancla principal); Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H; razón con la persistencia, persistencia recordada, FIT de C explicado por s(T4), cierre con las dos condiciones (17-12) |
 | §3.3 ¶2 | A1 | **Fig. 7b** (ancla principal) | conf., sostenido | d̄₁ ± u_comb |
 | §3.4 ¶1 | H1 | Fig. 8a; Tabla 6 | desc. | Definición de no inferioridad, RMSE_H por rama, M y σ_d |
 | §3.4 ¶2 | H1, L3 | **Fig. 8b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6) |
