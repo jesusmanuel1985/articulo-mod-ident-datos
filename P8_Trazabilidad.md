@@ -34,7 +34,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.1 ¶5–6 | S4, X5 | — | met. | Circuito abierto, adquisición y sensores; parafraseado del artículo anterior del autor |
 | §2.2 ¶1 | S4 | Eq. (2); Roca 2008, Ampuño 2018/2019, Camacho 2024 | met. + ctx | Modelo bilineal, símbolos y parámetros; g_i explicada (17-12) |
 | §2.2 ¶2 | S4 | Eq. (2); Tabla S2 | met. | Retardo único θ en las entradas (contrastado con `estimar_modelos.py`) y offsets b_i |
-| §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
+| §2.2 ¶3 | — | **Fig. 3** (diagrama de la estimación); Eq. (2) | met. | Simulación libre explicada paso a paso, error y descarte de 900 s; constante de tiempo dominante (233 s, escalones de caudal previos `[AUTOR, 2026-12-17]`) definida en su primer uso; Fig. 3 citada al inicio (17-12, contrastado con `estimar_modelos.py`) |
 | §2.2 ¶4 | — | Fig. 3 | met. | Búsqueda: grilla completa de θ, mínimos cuadrados no lineales, 10 inicios al azar con semilla fija, 910 ajustes |
 | §2.2 ¶5 | — | — | met. | Cotas (cero de h_i como mínimo físico), interpolación, Euler implícito y nombres en las figuras |
 | §2.2 ¶6 | E1 | Künsch 1989 | met. | Bootstrap por bloques: qué es y por qué bloques (17-12) |
@@ -43,8 +43,9 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.2 ¶9 | A1 | — | met. | Estimación del FOPDT: diferencias con el criterio del bilineal, cotas, búsqueda por coordenadas (contrastado con `estimar_modelos.py`, P9–P10) |
 | §2.2 ¶10 | A1 | — | met. + lím. | Sin T0 ni T_amb en el FOPDT: no manipulables y casi constantes `[AUTOR, 2026-12-17]` (variación medida en IP), y razón de P5 §5.0; sin b_i; el bilineal usa dos entradas medidas más (trabajo futuro) |
 | §2.2 ¶11 | — | §3.2 | met. | Congelación del 3-12 y por qué congelar antes de la validación (17-12) |
-| §2.3 ¶1 | A2 | Fig. 4; Rivera 2003, Braun 2002, Rivera 2009 | met. | Señales y justificación del límite de 2 L/(h·s) y del reloj del PRBS |
-| §2.3 ¶2 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
+| §2.3 ¶1 | A2 | Fig. 4; Rivera 2003 | met. | Comando suave: niveles, permanencias, límite de 2 L/(h·s) y saltos de 100 L/h, cada uno con su razón (17-12) |
+| §2.3 ¶2 | A2 | Braun 2002, Rivera 2009 | met. | PRBS sin jerga, reloj de 90 s y contraste de velocidad, unas veinte veces (17-12) |
+| §2.3 ¶3 | — | Fig. 4d–f | met. | Máscaras y por qué dos |
 | §2.4 ¶1 | — | — | met. | Matriz de corridas y orden alternado |
 | §2.4 ¶2 | — | — | met. | Justificación de 3 réplicas (piloto 0.12 °C; umbral 0.25 °C explicado) |
 | §2.4 ¶3 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
