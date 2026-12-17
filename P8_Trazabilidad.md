@@ -99,7 +99,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.4 ¶2 | H1, L3 | **Fig. 8b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6); zona sombreada de la Fig. 8b, B a 0.02 °C del margen, PAR dicho con palabras (17-12) |
 | §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2); definición primero, signo en las seis réplicas y proporción del RMSE_H (descriptivo, R2) (17-12) |
 | §3.4 ¶4 | H1, A1 | Fig. 9 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas; réplica representativa nombrada, propósito de la figura, RMSE_H de los tres modelos (17-12) |
-| §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | — |
+| §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | —; apertura suavizada, tercios recordados, promedio sobre 1000 s, pregunta abierta (17-12) |
 | §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L |
 | §3.5 ¶2 | A1x | **Fig. 10b** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites |
 | §3.5 ¶3 | H1x | **Fig. 10a**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara |
