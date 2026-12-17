@@ -82,7 +82,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.7 ¶3 | PA1–PA6 | Tabla 3 | met. | Para qué la paridad; condiciones de las identificaciones y valores medidos (17-12) |
 | §2.7 ¶4 | V3 | — | met. | Origen de las tolerancias de 3 y 1 °C |
 | §2.7 ¶5 | V3 | — | met. | Tolerancia de 5 °C en validación y su razón `[AUTOR, 2026-12-17]`; límite de 1 % en muestras y su razón |
-| §2.8 | — | — | **pendiente** | Pre-especificación y desviaciones: la redacta el autor (R13); decisión abierta de escribirla, omitirla o resumirla. Debe incluir la desviación 6 si se escribe |
+| §2.8 | — | — | **omitida** `[AUTOR, 2026-12-17]` | Sin sección propia. Lo que debía decir está en §2.5 (estatus, programas probados solo con identificación), §2.6 (extensión diseñada conociendo el resultado), §2.7 y Tabla 2 (desviaciones; la 4 completada: tras probar el código con IS e IP) y Tabla S3 (fechas). No se declara la ausencia de registro externo: «pre-specified» no lo promete |
 
 ## 3. Resultados
 
@@ -137,5 +137,5 @@ Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S
 | --- | --- | --- |
 | Título, highlights, Resumen | Autor | H1 = PAR y H1x no concluyente sin suavizar (R6); sin I4–I7 como hallazgos (R12) |
 | Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
-| §2.8 Pre-especificación y desviaciones | Autor | R13; decisión abierta |
+| §2.8 Pre-especificación y desviaciones | Autor | **Omitida** por decisión del autor (17-12); su contenido quedó en §2.5, §2.6, §2.7, Tabla 2 (desviación 4 completada) y Tabla S3 |
 | Filas de esas partes en esta tabla | Claude, al recibir el texto | — |

@@ -524,7 +524,7 @@ Date & Run & Protocol & Outcome & Notes \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; VD to VL, extension runs with masks D to L; r, replicate. Xv1.1 and Xv1.2 are the protocol versions of the extension. Pilot runs are omitted. Declared deviations: (1) the first fixed-flow attempt does not consume N; (2) external-cut rule; (3) the fixed-flow test split into three runs; (4) model structure changed (measured ambient temperature, fixed sensor offsets) before estimation and before acquiring validation data; (5) VB r1 attempt 2 does not consume N; (6) VD attempt 1 does not consume N.
+\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; VD to VL, extension runs with masks D to L; r, replicate. Xv1.1 and Xv1.2 are the protocol versions of the extension. Pilot runs are omitted. Declared deviations: (1) the first fixed-flow attempt does not consume N; (2) external-cut rule; (3) the fixed-flow test split into three runs; (4) model structure changed (measured ambient temperature, fixed sensor offsets) after a test of the estimation code on the identification data, before the models were frozen and before acquiring validation data; (5) VB r1 attempt 2 does not consume N; (6) VD attempt 1 does not consume N.
 % Fuente: datos_campana/bitacora_campana.md, P5_Diseno.md §7–§8 y P5_Extension_Diseno.md §8.
 \end{table}
 
@@ -549,16 +549,6 @@ Ambient, extension (V3) & Mean $T_\mathrm{amb}$ of each extension run vs.\ mean 
 \end{tabular}
 % Fuente: bitácora (Paridad IP–IS; entradas de VB, VC y de la extensión, VL con la mayor diferencia) y P5 §6.
 \end{table}
-
-\subsection{Pre-specification and deviations}
-\label{sec:transparency}
-% [NO DELEGABLE: redacta el autor (R13 de P8). Hechos y cifras en P8_Fichas_autor.md, sección 3. Contenido mínimo:]
-% - Término «pre-specified» y declaración explícita de que no hubo registro externo (ficha 3.1).
-% - Estatus de cada claim: H1, A1, A2, A3 confirmatorios; E1, E2 exploratorios; extensión H1x, A1x confirmatorios; E3x, E4x exploratorios (ficha 3.2).
-% - Datos vistos al fijar las reglas, incluido el cambio de estructura del modelo (desviación 4) con datos de identificación a la vista, y la extensión diseñada después del resultado de B y C (ficha 3.3).
-% - Fechas del diseño frente a la adquisición, Tabla S3 (ficha 3.4).
-% - Desviaciones 1–6 de la Tabla 2 (la 6 es de la extensión) y de horario; ninguna cambió una compuerta, una regla ni datos válidos (ficha 3.5).
-% - La declaración de uso de IA va al final, en la sección que pide Elsevier.
 
 % =====================================================================
 \section{Results}

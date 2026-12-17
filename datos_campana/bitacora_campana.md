@@ -1135,3 +1135,8 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 ### Razón de la tolerancia de 5 °C en la validación `[AUTOR, 2026-12-17]`
 
 - El autor confirma que la tolerancia de ± 5 °C en la temperatura ambiente de la validación es más amplia que la de las identificaciones porque la temperatura ambiente cambia más entre días distintos que dentro de un mismo día. El texto anterior daba otra razón, que no calzaba («so that the weather of a given day would not be confounded with a mask»). Esa confusión la evita la alternancia de las máscaras entre días, no la tolerancia.
+
+### §2.8 omitida y nota de la desviación 4 completada `[AUTOR, 2026-12-17]`
+
+- El autor decide omitir la sección «Pre-specification and deviations» (antes §2.9), porque su contenido ya está repartido en §2.5, §2.6, §2.7, la Tabla 2 y la Tabla S3.
+- A propuesta de Claude, la nota de la desviación 4 en la Tabla 2 ahora dice que el cambio de estructura del modelo se decidió después de probar el código de estimación con los datos de identificación, antes de congelar los modelos y de adquirir la validación. Antes decía solo «before estimation».
