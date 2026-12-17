@@ -71,7 +71,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶13 | A3 | — | met. | Ganancia estática explicada, umbral de 1.5 y su robustez (P5 `[AUTOR, 2026-11-30]`), k = 2 |
 | §2.5 ¶14 | E1, E2 | — | met. | Por qué E1; regla de E2 con tercios del rango y su razón (P0) `[AUTOR, 2026-12-17]` |
 | §2.5 ¶15 | H1, A1, V5 | Tabla S3 | met. | Reglas fijadas antes; huella SHA-256 explicada, atada a la decisión del paquete de datos (17-12) |
-| §2.6 ¶1 | H1x | — | met. | Pregunta de la extensión y congelación del 10-12 |
+| §2.6 ¶1 | H1x | — | met. | Resultado dividido de B y C dicho en una línea, por qué dos máscaras no bastan, diseño conociendo el resultado y congelación del 10-12, qué cambia en la regla (17-12) |
 | §2.6 ¶2 | — | Fig. S1 | met. | Máscaras D–J y L, una corrida cada una; campaña del 14 al 16-12, 8 de 8 válidas, desviación 6 (16-12) |
 | §2.6 ¶3 | H1x, A1x, V5x, E3x, E4x | Tabla 1 | met. | Reglas de la extensión, sensibilidad con B y C, regla de n ≥ 5, script con SHA-256 |
 | §2.7 ¶1 | — | Tabla 2 | met. | Log de robustez (R4 de P8); nueve INV o no cumple, seis desviaciones; Tabla 2 con el bloque de la extensión (16-12) |
