@@ -52,9 +52,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.4 ¶3 | — | — | met. | Mismo día para las identificaciones, orden sorteado `[AUTOR, 2026-12-17]` y orden alternado de la validación |
 | §2.4 ¶4 | — | — | met. | Para qué sirven las réplicas y cuándo bastan tres (0.5 °C, remite a §2.5) |
 | §2.4 ¶5 | — | — | met. | Piloto: por qué mide la repetibilidad de T4, √2 explicado, regla de 0.25 °C y resultado 0.12 °C; falla de la piloto omitida por decisión del autor (17-12) |
-| §2.4 ¶6 + lista | — | V1–V4 | met. | Reposo (umbral 0.05 °C/min explicado), transitorio y compuertas |
-| §2.4 ¶7 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
-| §2.4 ¶8 | — | — | met. | N = 1 y corte externo |
+| §2.4 ¶6 | — | — | met. | Reposo: para qué sirve, pendiente explicada con palabras, umbral de 0.05 °C/min y tasa mediana (17-12) |
+| §2.4 ¶7 + lista | — | V1–V4 | met. | Compuertas: 48 °C como corte de §2.1, tolerancias de V3 dichas con palabras, razones de las exclusiones de V4 (17-12) |
+| §2.4 ¶8 | — | — | met. | Límites de V1 y V4 por juicio; ninguna corrida válida cerca; pérdidas de VG y VI (≈ 0.1 y 0.2 %) incluidas (16-12) |
+| §2.4 ¶9 | — | Tabla 2 | met. | N = 1, corte externo y otros dos intentos sin consumir el reintento (sin números de desviación) |
 | §2.5 ¶1 | H1, A1–A3, E1–E2 | **Tabla 1** (claims) | met. | Estatus confirmatorio/exploratorio y expectativa de H1 |
 | §2.5 ¶2 | E1, E2 | — | met. | RMSE_H, H = 1000 s, persistencia (contrastada con `evaluar_c0_c1.py`) |
 | §2.5 ¶3 | V5 | — | met. | Compuerta V5; umbral de 50 % explicado |
