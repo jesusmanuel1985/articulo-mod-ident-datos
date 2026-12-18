@@ -143,6 +143,10 @@ Verificación de R5: L1–L5 y S5 siguen declarados, ahora dentro de la Discusi�
 
 Redactada por Claude a pedido explícito del autor (18-12), a partir del registro de `P8_Fichas_autor.md` §4, y aprobada por el autor ese mismo día. Sigue la plantilla de Elsevier (vigente al 1-04-2026): redacción y traducción, más el uso en la investigación (literatura, diseño, código de señales, adquisición, estimación, evaluación, figuras y tablas). Las decisiones quedan atribuidas a los autores, con «los autores» en plural porque la responsabilidad es compartida. Las figuras hechas con código no se tratan como imágenes generadas por IA (decisión del autor, 18-12).
 
+## Título y palabras clave
+
+Título elegido por el autor el 18-12, después de varias rondas de opciones de Claude: «Experimental dynamic modeling of an indoor flat-plate collector bench with smooth and pseudo-random flow excitation». Sigue el estilo del título de la tesis de Loreto Baima. Usa «indoor flat-plate collector» para no afirmar sol real ni equivalencia con una planta solar («emulator» descartado), y evita las siglas, los dos puntos, las preguntas y las afirmaciones de resultado. Palabras clave elegidas por el autor: System identification, Bilinear model, Plant-friendly input design, Solar thermal collectors, Model predictive control, Non-inferiority test. Ninguna repite el título.
+
 ## Resumen
 
 Redactado por el autor (436 palabras) y recortado por Claude a su pedido el 18-12: 295 palabras en español y 287 en inglés. Se mantiene la R12: el error de nivel va como «análisis exploratorio». Los límites (corrida única por excitación y banco sin sol real) quedan integrados en la oración final. Correcciones: «descartar los comandos suaves» (antes «abandonarlos», que era ambiguo), FOPDT sin sigla, «exceso tolerado de 0.5 °C», «en ningún caso resultó peor». Falta verificar el límite de palabras de la revista.
