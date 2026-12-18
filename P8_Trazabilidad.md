@@ -84,6 +84,10 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.7 ¶5 | V3 | — | met. | Tolerancia de 5 °C en validación y su razón `[AUTOR, 2026-12-17]`; límite de 1 % en muestras y su razón |
 | §2.8 | — | — | **omitida** `[AUTOR, 2026-12-17]` | Sin sección propia. Lo que debía decir está en §2.5 (estatus, programas probados solo con identificación), §2.6 (extensión diseñada conociendo el resultado), §2.7 y Tabla 2 (desviaciones; la 4 completada: tras probar el código con IS e IP) y Tabla S3 (fechas). No se declara la ausencia de registro externo: «pre-specified» no lo promete |
 
+### Recorte de Métodos (18-12)
+
+A pedido del autor, el cuerpo bajó de unas 12 750 a unas 10 190 palabras en inglés, con una meta flexible de 9 000 a 10 500. Solo se tocó Métodos. El detalle pasó a las Secciones Suplementarias S1 a S6, sin reescribirlo, y en el cuerpo quedó un resumen con qué se hizo, por qué y la remisión a la sección. Reparto: S1 banco (§2.1), S2 estimación (§2.2), S3 protocolo (§2.4), S4 índice, V5, u_comb y A3 (§2.5), S5 extensión (§2.6), S6 robustez y paridad (§2.7). El registro de robustez pasó a ser la Tabla S1. Se mantienen en el cuerpo todos los elementos que usan Resultados y Discusión: los 233 s, la persistencia, la regla de H1, la regla de H1x, la limitación del FOPDT con T0 y T_amb, y el retardo fijo en el bootstrap. Se corrigió d_{1,j} → d_{1,r} en la regla de A1. La numeración de párrafos de §2 en esta tabla corresponde a la versión anterior al recorte.
+
 ## 3. Resultados
 
 | Párrafo | C# | Ancla / R# | Estatus | Nota |
