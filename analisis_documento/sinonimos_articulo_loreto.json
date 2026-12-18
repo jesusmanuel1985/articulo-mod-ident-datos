@@ -1,0 +1,70 @@
+{
+  "test bench": "test bench",
+  "bench": "test bench",
+  "laboratory bench": "test bench",
+  "collector bench": "test bench",
+
+  "flow rate": "flow rate",
+  "flow": "flow rate",
+  "volumetric flow rate": "flow rate",
+  "measured flow rate": "flow rate",
+  "inlet flow": "flow rate",
+
+  "collector": "collector/stage",
+  "stage": "collector/stage",
+  "flat-plate collector": "collector/stage",
+  "collector field": "collector field",
+  "collector fields": "collector field",
+
+  "outlet temperature": "outlet temperature",
+  "inlet temperature": "inlet temperature",
+  "ambient temperature": "ambient temperature",
+
+  "heater": "heater",
+  "heaters": "heater",
+  "heater power": "heater power",
+  "power": "heater power",
+
+  "smooth command": "smooth command",
+  "smooth flow command": "smooth command",
+  "smooth excitation": "smooth command",
+  "smooth branch": "smooth branch",
+  "smooth-branch model": "smooth-branch model",
+
+  "prbs": "PRBS",
+  "pseudo-random binary sequence": "PRBS",
+  "prbs branch": "PRBS branch",
+  "prbs-branch model": "PRBS-branch model",
+
+  "bilinear model": "bilinear model",
+  "bilinear form": "bilinear model",
+  "bilinear term": "bilinear term",
+  "fopdt model": "FOPDT model",
+  "fopdt": "FOPDT model",
+  "linear rival": "FOPDT model",
+  "linear model": "linear model",
+
+  "predictive control": "predictive control",
+  "model predictive control": "predictive control",
+  "predictive controller": "predictive control",
+  "mpc": "predictive control",
+
+  "cloud mask": "cloud mask",
+  "mask": "cloud mask",
+  "masks": "cloud mask",
+  "cloud pattern": "cloud mask",
+
+  "prediction error": "prediction error",
+  "error": "prediction error",
+  "margin": "non-inferiority margin",
+  "non-inferiority margin": "non-inferiority margin",
+
+  "identification run": "identification run",
+  "validation run": "validation run",
+  "extension": "extension",
+  "persistence": "persistence",
+  "heat capacity": "heat capacity",
+  "heat capacities": "heat capacity",
+  "level error": "level error",
+  "bias": "level error"
+}
