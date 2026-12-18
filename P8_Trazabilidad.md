@@ -115,7 +115,7 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | --- | --- | --- | --- | --- |
 | §4 ¶1 (I1) | A3, A1 | Figs. 5 y 7 | conf. | Evidencia de la forma bilineal sin etiquetas: premisa de la ganancia (1.96 frente a 2), rival lineal y confirmación en la extensión. Salvedad de las dos entradas que el FOPDT no usa: A3 es el respaldo más directo `[AUTOR, 2026-12-18]`. Párrafo dividido (18-12) |
 | §4 ¶2 (I1) | A3, A1; H1 | Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | ctx | Concordancia con la literatura; H1 dicha con palabras, probada frente a una referencia exigente (18-12) |
-| §4 ¶3 (expectativa) | H1 | — | ctx | Expectativa previa de H1 (P0), movida desde §2.5 por pedido del autor (17-12); «el resultado fue más matizado». Confianza baja de P0 no mencionada: decide el autor |
+| §4 ¶3 (expectativa) | H1 | P0 (predicción del autor) | ctx | Expectativa previa de H1 con la predicción registrada del autor en P0 (sí, confianza baja) y su duda por la no linealidad; se quitó el argumento de «pocos parámetros y dinámica lenta», que era del segundo predictor (IA) `[AUTOR, 2026-12-18]`. Cierre concreto: se cumplió en una máscara, sin decidir en la otra y en la extensión |
 | §4 ¶4 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | H1 en B y C y H1x no concluyente; ni extiende ni contradice los trabajos previos (16-12) |
 | §4 ¶5 (costo) | H1x | Tabla 6; §3.5 | desc. | Costo de la prueba suave en grados (0.37 °C; −0.10 a 0.61 °C); no atribuible solo a la excitación (L2). Cumple lo que promete §1 ¶6 (costo en grados); agrega la ganancia operacional de §2.3 (1.8 frente a ≈ 38 L/h por s) |
 | §4 ¶6 (I3) | E1 | Fig. 6; Kiss 2024, Heinz 2017 | expl. | «is consistent with»; no separable de la variabilidad entre corridas |
