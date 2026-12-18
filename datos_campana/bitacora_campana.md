@@ -1160,3 +1160,13 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
   - ninguna banda muestra que el modelo suave sea peor (los extremos inferiores de B, C y la extensión quedan bajo el margen).
 - A pedido del autor, la frase sobre k = 1 frente a k = 2 ya no dice «sin una razón para esa diferencia». Dice que la regla se fijó antes de los datos. Si un revisor pregunta, la respuesta honesta sigue siendo que no quedó registrada una razón.
 - El antiguo primer párrafo de la Discusión, con las cifras de A3, A1 y A1x, pasa a la sección de Conclusiones como material para el autor.
+
+### Paquete de datos actualizado para su publicación `[AUTOR, 2026-12-18]`
+
+- El paquete `paquete_datos/` (armado el 9-12) se actualizó con la extensión: 12 corridas del 14 al 16-12 (K r12 a r14, VD a VL y el intento inválido de VD), máscaras D a L, las dos versiones del diseño de la extensión, los scripts y resultados de su evaluación y las métricas operacionales posteriores. Se dejaron fuera `estimacion_rapida.json` (prueba rápida del código) y `extension_estado.md` (nota interna).
+- Decisiones del autor: incluir el código, las corridas inválidas y piloto, y esta bitácora completa, en español.
+- Las 19 huellas SHA-256 de la tabla suplementaria de la pre-especificación coinciden con los archivos del paquete. Ningún archivo crudo del 9-12 cambió.
+- Reproducción en una copia limpia: siete de los ocho archivos de resultados se regeneraron idénticos, byte a byte. `metricas_comando.json` difiere solo en la cifra 17 de un valor, por la versión de NumPy. No se interpretó ni se recalculó ningún desenlace: solo se comparó que los archivos fueran iguales.
+- Revisión de datos personales: no hay correos, rutas de usuario ni claves. Aparecen dos IP privadas del laboratorio y el nombre genérico del computador «PC2». No se modificó nada, para no alterar las huellas.
+- El README explica la correspondencia entre los nombres del artículo y los códigos internos (H1 = C0, A1 = C1, A2 = C2, A3 = C7, E1 = C3, E2 = C4), que esta bitácora empieza el 30-11 y que «pre-registro» en los documentos internos equivale a «pre-specified».
+- Pendiente: elegir la plataforma (Zenodo o Mendeley Data), confirmar las licencias con los coautores, completar autores y contacto, y escribir la sección de disponibilidad de datos del artículo con el DOI.
