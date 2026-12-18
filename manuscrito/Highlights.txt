@@ -1,0 +1,7 @@
+Highlights
+
+- Smooth and pseudo-random flow excitation compared on the same collector bench
+- The bilinear model halved the prediction error of a linear first-order model
+- The smooth-command model was not shown to be worse than the PRBS-based one
+- Identifying with a smooth command cost 0.37 °C of prediction error on average
+- The smooth command moved the flow about twenty times more slowly than the PRBS
