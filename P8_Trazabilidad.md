@@ -147,6 +147,10 @@ Redactada por Claude a pedido explícito del autor (18-12), a partir del registr
 
 Título elegido por el autor el 18-12, después de varias rondas de opciones de Claude: «Experimental dynamic modeling of an indoor flat-plate collector bench with smooth and pseudo-random flow excitation». Sigue el estilo del título de la tesis de Loreto Baima. Usa «indoor flat-plate collector» para no afirmar sol real ni equivalencia con una planta solar («emulator» descartado), y evita las siglas, los dos puntos, las preguntas y las afirmaciones de resultado. Palabras clave elegidas por el autor: System identification, Bilinear model, Plant-friendly input design, Solar thermal collectors, Model predictive control, Non-inferiority test. Ninguna repite el título.
 
+## Nomenclatura
+
+La tabla va antes de la Introducción (18-12). Claude la extrajo del texto en inglés: 39 símbolos latinos, 4 griegos y 4 abreviaturas, con su definición y su unidad. Por decisión del autor, el índice de las réplicas pasó de $j$ a $r$ ($d_r$, RMSE$_{H,r}$), para no confundirlo con el índice de los canales del FOPDT. El cambio afecta a §2.5, a la leyenda de la figura de series y a la nomenclatura.
+
 ## Highlights
 
 Archivo aparte, `manuscrito/Highlights.txt`, con cinco viñetas de 85 caracteres o menos (18-12). Las propuso Claude y el autor las eligió: qué se comparó, la forma bilineal frente al FOPDT, el desenlace («not shown to be worse», sin decir «non-inferior»), el costo de 0.37 °C y el caudal unas 20 veces más lento. Se reemplazó la viñeta de la pre-especificación por la ganancia operacional. Siguiendo la R12, no hay hallazgos exploratorios.

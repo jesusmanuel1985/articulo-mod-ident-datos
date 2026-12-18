@@ -76,6 +76,63 @@ System identification \sep Bilinear model \sep Plant-friendly input design \sep 
 \linenumbers
 
 % =====================================================================
+% [Nomenclatura extraída del texto por Claude a pedido del autor, 18-12]
+\section*{Nomenclature}
+\begingroup\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}@{}}
+\multicolumn{3}{@{}l}{\textbf{Latin symbols}}\\[2pt]
+$b_i$ & Offset of the temperature sensor of collector $i$ relative to the inlet sensor & \si{\celsius}\\
+$C_i$ & Heat capacity of stage $i$ & kJ/K\\
+$c_p$ & Specific heat of water & J/(kg\,K)\\
+$d_r$ & Paired difference $R_s - R_p$ in replicate $r$ & \si{\celsius}\\
+$\bar d$ & Mean paired difference over the replicates of a mask & \si{\celsius}\\
+$\bar d_1$ & Mean paired difference between the PRBS-branch model and the FOPDT model & \si{\celsius}\\
+$d_k$, $d_{1,k}$ & Paired differences in new mask $k$ & \si{\celsius}\\
+$e_k$ & Excess of the smooth-branch model over the margin in new mask $k$, $d_k - m_k$ & \si{\celsius}\\
+$\bar e$ & Mean excess over the new masks & \si{\celsius}\\
+$\bar e_s$, $\bar e_p$ & Mean prediction errors of the smooth- and PRBS-branch models & \si{\celsius}\\
+FIT$_H$ & Fit index at horizon $H$ & \%\\
+$G$ & Static gain from heater power to $T_4$ & \si{\celsius}/kW\\
+$g_i$ & Power gain of stage $i$ & --\\
+$H$ & Prediction horizon & s\\
+$h_i$ & Loss coefficient of stage $i$ & W/K\\
+$I_i$ & Current of heater $i$ & A\\
+$K_j$ & Gain of channel $j$ of the FOPDT model & varies\\
+$M$ & Non-inferiority margin, $\max(1.5\,R_p,\, R_p + 0.5$~\si{\celsius}$)$ & \si{\celsius}\\
+$m$, $m_k$ & Allowed excess, $M - R_p$, overall and in mask $k$ & \si{\celsius}\\
+$n$ & Number of new masks & --\\
+$Q_i$ & Electric power of heater $i$ & kW\\
+$R_p$, $R_s$ & RMSE$_H$ of the PRBS- and smooth-branch models & \si{\celsius}\\
+$r_i$ & Cold resistance of heater $i$ & \si{\ohm}\\
+RMSE$_H$ & Root-mean-square prediction error at horizon $H$ & \si{\celsius}\\
+$s(T_4)$ & Standard deviation of the measured $T_4$ & \si{\celsius}\\
+$s_e$ & Standard deviation of $e_k$ over the new masks & \si{\celsius}\\
+$s_i$ & State of heater $i$, 0 or 1 & --\\
+$T_0$ & Inlet temperature & \si{\celsius}\\
+$T_i$ & Outlet temperature of collector $i$, $i = 1$ to 4 & \si{\celsius}\\
+$T_\mathrm{amb}$ & Ambient temperature & \si{\celsius}\\
+$\hat T_4$, $\bar T_4$ & Predicted $T_4$ and operating point of $T_4$ in the FOPDT model & \si{\celsius}\\
+$t$ & Time & s\\
+$t_{0.95,\,n-1}$ & One-sided 95\% Student factor with $n-1$ degrees of freedom & --\\
+$u_A$, $u_B$ & Standard uncertainties from the spread between runs and from the sensor bias & \si{\celsius}\\
+$u_\mathrm{comb}$ & Combined standard uncertainty & \si{\celsius}\\
+$u_T$ & Standard uncertainty of the $T_4$ sensor bias & \si{\celsius}\\
+$u_j$, $\bar u_j$ & Input of channel $j$ of the FOPDT model and its operating point & varies\\
+$\dot V$ & Volumetric flow rate & L/h\\
+$y_j$ & Contribution of channel $j$ to the FOPDT output & \si{\celsius}\\
+\multicolumn{3}{@{}l}{\textbf{Greek symbols}}\\[2pt]
+$\theta$ & Delay of the bilinear model & s\\
+$\theta_j$, $\tau_j$ & Delay and time constant of channel $j$ of the FOPDT model & s\\
+$\rho$ & Density of water & kg/L\\
+$\sigma_d$ & Standard deviation of $d_r$ over the replicates of a mask & \si{\celsius}\\
+\multicolumn{3}{@{}l}{\textbf{Abbreviations}}\\[2pt]
+FOPDT & First-order-plus-dead-time model & \\
+MPC & Model predictive control & \\
+PRBS & Pseudo-random binary sequence & \\
+RMSE & Root-mean-square error & \\
+\end{longtable}
+\endgroup
+
 \section{Introduction}
 \label{sec:intro}
 % [P8: reescrita el 2026-12-16 con el hilo narrativo aprobado por el autor (problema → modelo → costo de identificar → respuesta conocida y su límite → tensión y novedad → aporte). El autor pidió que brille; las frases fuertes llevan % [REVISAR: posible exageración] para recortarlas después si hace falta.]
@@ -447,12 +504,12 @@ Before H1 is evaluated, its reference must be shown to be good. H1 asks whether 
 
 Let $R_p$ be the RMSE$_H$ of the PRBS-branch model, averaged over the replicates of a mask. In each mask, $R_p$ must be lower than that of persistence, that is, the model must predict better than assuming that $T_4$ does not change. In addition, FIT$_H = 1 - \mathrm{RMSE}_H / s(T_4)$, averaged over the replicates, must be at least 50\%, where $s(T_4)$ is the standard deviation of the measured $T_4$ at the predicted instants. The threshold of 50\% was set by judgment before the campaign, as a minimum level of quality. A FIT$_H$ of 50\% means a prediction error of half the variability of $T_4$, which is equivalent to explaining three quarters of its variance. Because there is a single reference model for both masks, a failure in either of them would have invalidated the identification. The identification runs would then have been repeated, as Fig.~\ref{fig:method} shows, and H1 and A1 would not have been evaluated with that identification.
 
-The comparison of H1 looks not only at the mean difference between the models but also at how certain that difference is. In replicate $j$, the paired difference is $d_j = \mathrm{RMSE}_{H,j}(\text{smooth}) - \mathrm{RMSE}_{H,j}(\text{PRBS})$, and $\bar d$ is its mean over the replicates of a mask. Its standard uncertainty, the standard deviation attributed to this estimate, was computed following the Guide to the Expression of Uncertainty in Measurement (GUM) \citep{GUM2008} and is given by Eq.~\eqref{eq:ucomb},
+The comparison of H1 looks not only at the mean difference between the models but also at how certain that difference is. In replicate $r$, the paired difference is $d_r = \mathrm{RMSE}_{H,r}(\text{smooth}) - \mathrm{RMSE}_{H,r}(\text{PRBS})$, and $\bar d$ is its mean over the replicates of a mask. Its standard uncertainty, the standard deviation attributed to this estimate, was computed following the Guide to the Expression of Uncertainty in Measurement (GUM) \citep{GUM2008} and is given by Eq.~\eqref{eq:ucomb},
 \begin{equation}
 u_\mathrm{comb} = \sqrt{u_A^2 + u_B^2}, \qquad u_A = \frac{\sigma_d}{\sqrt{3}}, \qquad u_B = \left|\frac{\bar e_s}{R_s} - \frac{\bar e_p}{R_p}\right| u_T,
 \label{eq:ucomb}
 \end{equation}
-which combines two independent sources by adding their squares. The first, $u_A$, is the spread between replicates, where $\sigma_d$ is the standard deviation of the $d_j$ and the square root of 3 corresponds to averaging three replicates. It includes the random noise of the sensors. The second, $u_B$, accounts for a possible constant bias of the $T_4$ sensor, whose standard uncertainty is $u_T = 0.15/\sqrt{3}$~\si{\celsius}, because the bias is assumed to take any value within the accuracy of $\pm 0.15$~\si{\celsius} with equal probability. Such a bias shifts the errors of both models alike, and it changes each RMSE$_H$ in proportion to the ratio of the mean error of the model to its RMSE$_H$. In Eq.~\eqref{eq:ucomb}, $R_s$ is the RMSE$_H$ of the smooth-branch model, defined like $R_p$, and $\bar e_s$ and $\bar e_p$ are the mean errors of the two models. The effect of the bias on the difference is small when both models have similar ratios, and it grows when their mean errors have opposite signs.
+which combines two independent sources by adding their squares. The first, $u_A$, is the spread between replicates, where $\sigma_d$ is the standard deviation of the $d_r$ and the square root of 3 corresponds to averaging three replicates. It includes the random noise of the sensors. The second, $u_B$, accounts for a possible constant bias of the $T_4$ sensor, whose standard uncertainty is $u_T = 0.15/\sqrt{3}$~\si{\celsius}, because the bias is assumed to take any value within the accuracy of $\pm 0.15$~\si{\celsius} with equal probability. Such a bias shifts the errors of both models alike, and it changes each RMSE$_H$ in proportion to the ratio of the mean error of the model to its RMSE$_H$. In Eq.~\eqref{eq:ucomb}, $R_s$ is the RMSE$_H$ of the smooth-branch model, defined like $R_p$, and $\bar e_s$ and $\bar e_p$ are the mean errors of the two models. The effect of the bias on the difference is small when both models have similar ratios, and it grows when their mean errors have opposite signs.
 
 H1 is a non-inferiority claim. It does not require the smooth-branch model to predict as well as the PRBS-branch model, only not worse than it beyond a margin fixed in advance. The margin is $M = \max(1.5\,R_p,\, R_p + 0.5~\si{\celsius})$, so the allowed excess is $m = M - R_p$. The relative term allows the smooth-branch model to be up to 50\% worse, a degradation judged acceptable for a model used by a predictive controller, because its feedback corrects slow level errors. The absolute floor of 0.5~\si{\celsius} keeps the margin above the noise of the experiment when the reference is very good. It is about three times the sensor accuracy and four times the repeatability of $T_4$ measured in the pilot.
 
@@ -460,7 +517,7 @@ In each mask, the rule compares the mean difference $\bar d$ with the allowed ex
 
 Each mask is evaluated separately, because the outcome may depend on the sequence of clouds. If H1 is supported in both masks, it is supported, and if it is refuted in both, it is refuted. If it is supported in one mask only, it is partially supported, restricted to that mask. If it is refuted in one mask and inconclusive in the other, or inconclusive in both, it is inconclusive. This combination, including the partial outcome, was fixed before any data were acquired, so a split result is reported as such and not averaged.
 
-A1 uses the same construction as H1, with the difference $d_{1,j} = \mathrm{RMSE}_{H,j}(\text{bilinear, PRBS}) - \mathrm{RMSE}_{H,j}(\text{FOPDT})$ between the PRBS-branch bilinear model and the FOPDT model. It is supported if $\bar d_1 + u_\mathrm{comb} < 0$, that is, if the bilinear model predicts better even on the unfavorable side of the uncertainty. It is refuted if $\bar d_1 - u_\mathrm{comb} \ge 0$, and it is inconclusive otherwise.
+A1 uses the same construction as H1, with the difference $d_{1,j} = \mathrm{RMSE}_{H,r}(\text{bilinear, PRBS}) - \mathrm{RMSE}_{H,r}(\text{FOPDT})$ between the PRBS-branch bilinear model and the FOPDT model. It is supported if $\bar d_1 + u_\mathrm{comb} < 0$, that is, if the bilinear model predicts better even on the unfavorable side of the uncertainty. It is refuted if $\bar d_1 - u_\mathrm{comb} \ge 0$, and it is inconclusive otherwise.
 
 A3 compares the static gain $G = \Delta T_4/\Delta Q$ of the fixed-flow runs, that is, how much $T_4$ rises in steady state per kilowatt of power. Each gain was estimated from the last 300~s of the plateaus on both sides of each switching on and off, and its uncertainty combines the difference between switching on and off with the noise of the plateau means. Without losses, the energy balance gives a gain inversely proportional to the flow rate, so $G(200)/G(400) = 2$, whereas a linear model has a gain that does not depend on the flow, so the ratio is 1. The threshold of 1.5 lies midway between these two cases. Losses to the ambient would only bring the ratio below 1.5 if about half of the power were lost at 200~L/h. A plateau that did not reach steady state would also lower it, so the threshold errs on the conservative side. A3 is supported if the lower bound of the expanded interval of $G(200)/G(400)$ exceeds 1.5 and if $G$ also decreases from 200 to 300 and to 400~L/h. The interval uses a coverage factor of 2, that is, a confidence of about 95\%.
 
@@ -676,7 +733,7 @@ The last claim of the main study, the exploratory E2, compares the error of the 
 \centering
 % Figura dibujada a su tamaño final (8.5 cm, una columna): se incluye sin escalar
 \includegraphics{F6_series.pdf}
-\caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, for one replicate per validation mask. (a) Mask B, replicate 2. (b) Mask C, replicate 1. The replicate shown is the one whose paired difference $d_j$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. Each prediction is plotted at the instant it predicts, $t+H$. The first prediction starts at $t = 900$~s, after the discarded transient, so the curves begin at about 1900~s, marked by the dotted vertical line. Each bilinear prediction needs only the temperatures measured at $t$ and the inputs from $t$ minus the delay of about 30~s up to $t+H$.}
+\caption{Measured $T_4$ and predictions 1000~s ahead of the PRBS-branch, smooth-branch and FOPDT models, for one replicate per validation mask. (a) Mask B, replicate 2. (b) Mask C, replicate 1. The replicate shown is the one whose paired difference $d_r$ is closest to the mean $\bar d$ of its mask, a selection rule fixed before plotting. Each prediction is plotted at the instant it predicts, $t+H$. The first prediction starts at $t = 900$~s, after the discarded transient, so the curves begin at about 1900~s, marked by the dotted vertical line. Each bilinear prediction needs only the temperatures measured at $t$ and the inputs from $t$ minus the delay of about 30~s up to $t+H$.}
 \label{fig:series}
 \end{figure}
 
