@@ -1150,3 +1150,13 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
   - a 200 L/h con cuatro resistencias, la salida queda cerca del corte de 48 °C;
   - el diseño, las corridas y la redacción tendrían que caber antes del desarme del banco (11-01-2027);
   - ningún resultado confirmatorio depende de E2.
+
+### Discusión con las limitaciones integradas y lectura de la banda de decisión `[AUTOR, 2026-12-18]`
+
+- El autor decide integrar las limitaciones en la Discusión, junto al resultado que cada una acota, en vez de una sección aparte. Quedan señaladas en la prosa, sin notas al pie ni cursivas. El título vuelve a ser «Discussion and limitations».
+- El autor pide mostrar cómo cambia el desenlace con la banda de decisión. Es aritmética posterior a los datos, hecha sobre cifras ya publicadas, y no cambia ningún desenlace oficial:
+  - con una banda cercana al 95 % (≈ 2u), H1 quedaría sin decidir también en la máscara C (extremo superior 0.30 + 0.24 = 0.54 °C > 0.5);
+  - con la banda de H1 (1u, ≈ 68 %), la extensión no sería peor (cota superior −0.128 + 0.098 = −0.030 °C < 0);
+  - ninguna banda muestra que el modelo suave sea peor (los extremos inferiores de B, C y la extensión quedan bajo el margen).
+- A pedido del autor, la frase sobre k = 1 frente a k = 2 ya no dice «sin una razón para esa diferencia». Dice que la regla se fijó antes de los datos. Si un revisor pregunta, la respuesta honesta sigue siendo que no quedó registrada una razón.
+- El antiguo primer párrafo de la Discusión, con las cifras de A3, A1 y A1x, pasa a la sección de Conclusiones como material para el autor.

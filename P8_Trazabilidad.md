@@ -65,7 +65,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶7 | V5 | Fig. 1 | met. | R_p definido; persistencia; FIT_H ≥ 50 % fijado por criterio `[AUTOR, 2026-12-17]`; consecuencia de una falla |
 | §2.5 ¶8 | H1 | Eq. (4); GUM 2008 | met. | u_comb explicado: para qué, √3, u_T, R_s, ē_s y ē_p (17-12) |
 | §2.5 ¶9 | H1 | — | met. | No inferioridad y margen justificado |
-| §2.5 ¶10 | H1 | — | met. + lím. | Regla por máscara dicha con palabras; σ_d ≤ m/2. Cobertura k = 1 frente a k = 2 de A3, pendiente para §5 `[AUTOR, 2026-12-17]` |
+| §2.5 ¶10 | H1 | — | met. + lím. | Regla por máscara dicha con palabras; σ_d ≤ m/2. Cobertura k = 1 frente a k = 2 de A3 `[AUTOR, 2026-12-17]`, llevada a §4 ¶6 el 18-12 |
 | §2.5 ¶11 | H1 | — | met. | Combinación de máscaras fijada antes |
 | §2.5 ¶12 | A1 | — | met. | Regla de A1 dicha con palabras |
 | §2.5 ¶13 | A3 | — | met. | Ganancia estática explicada, umbral de 1.5 y su robustez (P5 `[AUTOR, 2026-11-30]`), k = 2 |
@@ -99,7 +99,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §3.4 ¶2 | H1, L3 | **Fig. 8b** (ancla principal) | conf., **PAR**; L3 | Veredicto por máscara y combinado (R6); zona sombreada de la Fig. 8b, B a 0.02 °C del margen, PAR dicho con palabras (17-12) |
 | §3.4 ¶3 | H1 | Tabla 6 | desc. | Errores medios, sin explicarlos (R2); definición primero, signo en las seis réplicas y proporción del RMSE_H (descriptivo, R2) (17-12) |
 | §3.4 ¶4 | H1, A1 | Fig. 9 (series; ancla secundaria) | desc. | Hechos de la figura con RMSE_H de las réplicas mostradas; réplica representativa nombrada, propósito de la figura, RMSE_H de los tres modelos (17-12) |
-| §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | —; apertura suavizada, tercios recordados, promedio sobre 1000 s, pregunta abierta (17-12) |
+| §3.4 ¶5 | E2 | valor en texto (0 instantes en 200–267 L/h) | expl., no evaluable | —; apertura suavizada, tercios recordados, promedio sobre 1000 s (17-12); cierre cambiado a «los resultados se limitan a caudales medios de 267 a 400 L/h», como alcance y no como pregunta abierta `[AUTOR, 2026-12-18]` |
 | §3.5 ¶1 | V5x | Tabla 6 | conf., cumple | R_p frente a persistencia y FIT_H sobre D–L; regla de n completa, comparación con B y C y con la persistencia, V5x recordada y cierre paralelo a V5 (17-12) |
 | §3.5 ¶2 | A1x | **Fig. 10a** (ancla principal) | conf., sostenido | d1,k negativo en las 8 máscaras; media y límites; escala frente al bilineal, signo explicado, cierre con significado; Fig. 10 con zonas sombreadas (17-12) |
 | §3.5 ¶3 | H1x | **Fig. 10b**; Tabla 6 | desc. | m_k = 0.5 °C, d_k y e_k por máscara; signos con palabras, máscaras cerca del borde y H lejos, consecuencia para H1x (descriptivo, valores de extension.json) (17-12) |
@@ -109,36 +109,31 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 
 Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 usa lenguaje causal ni de mecanismo; las apariciones de «therefore» y «since» aplican una regla de decisión.
 
-## 4. Discusión
+## 4. Discusión y limitaciones
 
-| Párrafo | C# | Ancla / R# | Estatus | Nota |
+Reorganizada el 18-12 a pedido del autor: las limitaciones dejaron de ser una sección aparte y quedaron integradas en la Discusión, junto al resultado que cada una acota, señaladas en la prosa («Una primera limitación…», «Otra limitación…», «El principal límite…») y sin notas al pie ni cursivas. Título «Discussion and limitations». Las referencias a `sec:limitations` en §2.1 y §3.4 ahora apuntan a `sec:discussion`. Conclusiones (§5) contiene, a pedido del autor, el antiguo §4 ¶1 como material para redactarlas (P8 R13).
+
+| Párrafo | C# / L# | Ancla / R# | Estatus | Nota |
 | --- | --- | --- | --- | --- |
-| §4 ¶1 (I1) | A3, A1 | Figs. 5 y 7 | conf. | Evidencia de la forma bilineal sin etiquetas: premisa de la ganancia (1.96 frente a 2), rival lineal y confirmación en la extensión. Salvedad de las dos entradas que el FOPDT no usa: A3 es el respaldo más directo `[AUTOR, 2026-12-18]`. Párrafo dividido (18-12) |
-| §4 ¶2 (I1) | A3, A1; H1 | Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | ctx | Concordancia con la literatura; H1 dicha con palabras, probada frente a una referencia exigente (18-12) |
-| §4 ¶3 (expectativa) | H1 | P0 (predicción del autor) | ctx | Expectativa previa de H1 con la predicción registrada del autor en P0 (sí, confianza baja) y su duda por la no linealidad; se quitó el argumento de «pocos parámetros y dinámica lenta», que era del segundo predictor (IA) `[AUTOR, 2026-12-18]`. Cierre concreto: se cumplió en una máscara, sin decidir en la otra y en la extensión |
-| §4 ¶4 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | Estudios previos con modelos lineales en la entrada; por qué no era evidente trasladarlos al banco bilineal; C dentro del margen, B y extensión con cota superior sobre cero, sin etiquetas ni cifras repetidas; cierre «la pregunta queda abierta» `[AUTOR, 2026-12-18]` |
-| §4 ¶5 (costo) | H1x | Tabla 3; §3.5 | desc. + interp. | Reescrito como discusión (18-12): una sola cifra (0.37 °C), escala frente a la persistencia y al FOPDT sin repetir RMSE (el suave supera al FOPDT en 6 de 8 máscaras, lectura de la tabla, no pre-especificada), costo no parejo (2 máscaras sobre el margen), no atribuible solo a la excitación (L2), caudal ≈ 20 veces más lento. Cierre del intercambio `[AUTOR, 2026-12-18]`. Cumple lo que promete §1 ¶6 |
-| §4 ¶6 (I3) | E1 | Fig. 6; Tabla S; Kiss 2024, Heinz 2017 | expl. | Tono más firme a pedido del autor (18-12): cada C_i suave dentro del intervalo PRBS (difieren ≤ 1.6 kJ/K), así que el traslape no depende de la anchura; el costo es precisión (≈ 3 veces para C_1); intervalos sin θ, pero θ casi igual en ambas ramas (30.8 y 28.6 s); corrida única. «Afecta a las dos de forma parecida» y «lo que indica cómo mejorar el comando suave» `[AUTOR, 2026-12-18]` |
-| §4 ¶7 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | Sin etiquetas (18-12). Sesgo confirmado con datos nuevos; vínculo con las ganancias menores en las etapas 1 y 3 `[AUTOR, 2026-12-18]`; aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora; costo mayormente error de nivel |
-| §4 ¶8 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ = +0.50 con intervalo que incluye cero, sin afirmar tendencia. Mecanismo (más potencia, más peso de una ganancia subestimada) y «ninguna máscara nueva sobre 8.4 %, no se llegó a la condición de B» `[AUTOR, 2026-12-18]`; cierre: sesgo confirmado, papel de las máscaras abierto |
-| §4 ¶9 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Conectado con el intercambio de §4 ¶5; sin doble condicional; «debería» ser menor el costo para el control `[AUTOR, 2026-12-18]`; precaución del sesgo con «Sin embargo» y límite superior (9 de 10 máscaras); cierre «la prueba que falta» en lazo cerrado. Estudio 2 no anunciado |
+| §4 ¶1 (I1) | A3, A1 | — | conf. | Abre con el aviso de que las limitaciones se discuten junto a cada hallazgo. Forma bilineal respaldada por dos vías sin cifras (la versión con cifras pasó a Conclusiones); la de la ganancia es la más directa y la del FOPDT tiene la salvedad de las dos entradas `[AUTOR, 2026-12-18]` |
+| §4 ¶2 (I1) | A3, A1; H1 | Roca 2008, Ampuño 2018/2019; Medinelli 2007, Chook 2007 | ctx | «Ambas vías…»; H1 dicha con palabras, probada frente a una referencia exigente |
+| §4 ¶3 (expectativa) | H1 | P0 (predicción del autor) | ctx | Predicción registrada del autor (sí, confianza baja) y su duda por la no linealidad `[AUTOR, 2026-12-18]` |
+| §4 ¶4 (I2) | H1; X1 | Bagle 2026, Larsson 2015 | ctx | Estudios previos lineales en la entrada; cierre «la pregunta queda abierta» `[AUTOR, 2026-12-18]` |
+| §4 ¶5 | L3 | — | lím. (**medido**) | «Una primera limitación»: alcance del desenlace parcial (C vale para C; ni B ni la extensión definen un tipo de nubes); la dispersión entre máscaras impidió decidir en la extensión |
+| §4 ¶6 | L3; H1, H1x | — | lím. + desc. | Banda de decisión: tres desenlaces dichos con palabras; H1 con banda ≈ 68 % frente a ≈ 95 % de A3 y de la extensión, fijada antes de los datos (sin «sin una razón», a pedido del autor). Aritmética posterior sobre cifras publicadas: con 95 %, H1 sin decidir en B y C; con 68 %, la extensión no sería peor (cota −0.030 °C). Ninguna banda muestra que el modelo suave sea peor. No cambia desenlaces oficiales `[AUTOR, 2026-12-18]` |
+| §4 ¶7 | S5 | Tabla 3 | lím. (premisa sin respaldo) | «Otra limitación»: la paridad solo cubre lo medido; las dos diferencias (reposo y cableado, 5.1 → 6.0 kW, más de lo visto al identificar) separan etapas y no ramas, así que no favorecen a ninguna `[AUTOR, 2026-12-18]` |
+| §4 ¶8 | — | — | lím. | Duraciones comunes a las ramas: 233 s (un escalón, dominado por la etapa 1) frente a 107 s del FOPDT; duraciones del lado seguro; reloj PRBS ≈ 0.8 τ y no 0.4, sin impedir que su modelo fuera el mejor `[AUTOR, 2026-12-18]` |
+| §4 ¶9 (costo) | H1x; L2 | Tabla 3; §3.5 | desc. + interp. + lím. | Costo 0.37 °C, escala, no parejo, intercambio (cierre `[AUTOR, 2026-12-18]`); al final la corrida única (L2): no se midió la variabilidad entre corridas de identificación. Comparación suave frente a FOPDT: lectura de la tabla, no pre-especificada |
+| §4 ¶10 (I3) | E1 | Fig. 6; Tabla S; Kiss 2024, Heinz 2017 | expl. | «Ese costo no aparece en las capacidades térmicas»; C_i suave dentro del intervalo PRBS; costo en precisión; θ casi igual; corrida única por remisión al costo |
+| §4 ¶11 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | «De dónde viene ese costo»; sesgo confirmado; por qué se resta el error medio (nivel frente a dinámica); 0.94 → ≈ 0.64 °C, posterior y registrado en la bitácora; «error de nivel y no de dinámica» |
+| §4 ¶12 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | ρ = +0.50 con intervalo que incluye cero, «no se puede afirmar que exista»; ninguna máscara sobre 8.4 %; «el papel de las máscaras no se pudo probar» |
+| §4 ¶13 | L5, otros | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | Simplificaciones comunes a las ramas: retardo único, b_i, h_i en cero y déficit (86–91 %), escala de la potencia (≈ 9 %) absorbida en g_i; «las g_i no son ganancias de potencia puras» `[AUTOR, 2026-12-18]` |
+| §4 ¶14 | L4, rango | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; Roca 2008, Ampuño 2019, Camacho 2024 | hip. + lím. | Intercambio favorable para el control; «El principal límite…»: resistencias y no sol; condiciones acotadas (T_amb ≤ 1.5 °C, potencia binaria, 200–400 L/h, validación sobre 267 L/h); «Los resultados se aplican a esas condiciones» (E2 como alcance, `[AUTOR, 2026-12-18]`) |
+| §4 ¶15 (I6) | L1 | Zhan 2022; TCST 2025 | **hip.** | «Dentro de esas condiciones…»; «debería» `[AUTOR, 2026-12-18]`; precaución del sesgo; L1 (predicción, no control) integrado con Zhan 2022; «la prueba que falta». Estudio 2 no anunciado |
 
-## 5. Limitaciones
+Verificación de R5: L1–L5 y S5 siguen declarados, ahora dentro de la Discusión (¶5–¶9, ¶13–¶15).
 
-| Párrafo | C# | Ancla / R# | Estatus | Nota |
-| --- | --- | --- | --- | --- |
-| §5 ¶1 | — | — | lím. | Introducción de la sección |
-| §5 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
-| §5 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
-| §5 L3 | L3, H1x | Figs. 8b y 10b | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
-| §5 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
-| §5 L5 | L5 | — | lím. (declarado) | — |
-| §5 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
-| §5 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango. T_amb dentro de cada corrida 0.5–1.5 °C, de los crudos tras 900 s (antes «about 0.5 °C»; corregido el 16-12) |
-
-Verificación de R5: la sección «Limitations and scope», separada de la Discusión el 18-12 a pedido del autor, agrupa L1–L5 y S5.
-
-## 6. Pendiente
+## 5. Pendiente
 
 | Parte | Responsable | Restricción principal |
 | --- | --- | --- |
