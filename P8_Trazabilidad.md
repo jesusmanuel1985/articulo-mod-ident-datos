@@ -139,6 +139,10 @@ Verificación de R5: L1–L5 y S5 siguen declarados, ahora dentro de la Discusi�
 | --- | --- | --- | --- | --- |
 | §5 ¶1–¶3 | H1, H1x, A3, A1, E1, E4x | — | **redactado por el autor** (P8 R13) | Redactadas por el autor el 18-12. Claude propuso ajustes y el autor los aceptó: desenlace de H1 y de la extensión, costo de 0.37 °C frente a un caudal unas 20 veces más lento, «las mismas capacidades térmicas», «los datos no mostraron que fueran incompatibles», «en un banco como este» (por el desarme), torres solares y «predecir más frío de lo real… límite superior de temperatura». Cierra la disyuntiva de §1 ¶6. El material anterior (antiguo §4 ¶1) queda como comentario en el fuente |
 
+## Declaración de uso de IA
+
+Redactada por Claude a pedido explícito del autor (18-12), a partir del registro de `P8_Fichas_autor.md` §4, y aprobada por el autor ese mismo día. Sigue la plantilla de Elsevier (vigente al 1-04-2026): redacción y traducción, más el uso en la investigación (literatura, diseño, código de señales, adquisición, estimación, evaluación, figuras y tablas). Las decisiones quedan atribuidas a los autores, con «los autores» en plural porque la responsabilidad es compartida. Las figuras hechas con código no se tratan como imágenes generadas por IA (decisión del autor, 18-12).
+
 ## 6. Pendiente
 
 | Parte | Responsable | Restricción principal |
