@@ -1140,3 +1140,13 @@ Hechos después de conocer la evaluación única de la extensión, a pedido del 
 
 - El autor decide omitir la sección «Pre-specification and deviations» (antes §2.9), porque su contenido ya está repartido en §2.5, §2.6, §2.7, la Tabla 2 y la Tabla S3.
 - A propuesta de Claude, la nota de la desviación 4 en la Tabla 2 ahora dice que el cambio de estructura del modelo se decidió después de probar el código de estimación con los datos de identificación, antes de congelar los modelos y de adquirir la validación. Antes decía solo «before estimation».
+
+### Sin corrida adicional a caudal bajo para E2 `[AUTOR, 2026-12-18]`
+
+- El autor decide no hacer una corrida adicional para explorar el tercio inferior del caudal (200–267 L/h). E2 queda no evaluable. En el texto se declara como alcance (rango de caudal cubierto por la validación) y no como algo pendiente, porque es exploratoria y ninguna conclusión depende de ella (pedido del autor, 18-12).
+- Consideraciones que se le presentaron:
+  - una corrida sola no basta, y lo mínimo creíble serían tres réplicas con mesetas alternadas;
+  - E2 tal como está definida confunde el efecto del comando con la mayor ganancia a caudal bajo, que afecta a todos los modelos, así que lo informativo sería una E2x nueva sobre la diferencia suave − PRBS, pre-especificada;
+  - a 200 L/h con cuatro resistencias, la salida queda cerca del corte de 48 °C;
+  - el diseño, las corridas y la redacción tendrían que caber antes del desarme del banco (11-01-2027);
+  - ningún resultado confirmatorio depende de E2.

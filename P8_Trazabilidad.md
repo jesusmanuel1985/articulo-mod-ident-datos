@@ -65,7 +65,7 @@ Numeración actual: Fig. 1 metodología, Fig. 2 banco, Fig. 3 estimación, Fig. 
 | §2.5 ¶7 | V5 | Fig. 1 | met. | R_p definido; persistencia; FIT_H ≥ 50 % fijado por criterio `[AUTOR, 2026-12-17]`; consecuencia de una falla |
 | §2.5 ¶8 | H1 | Eq. (4); GUM 2008 | met. | u_comb explicado: para qué, √3, u_T, R_s, ē_s y ē_p (17-12) |
 | §2.5 ¶9 | H1 | — | met. | No inferioridad y margen justificado |
-| §2.5 ¶10 | H1 | — | met. + lím. | Regla por máscara dicha con palabras; σ_d ≤ m/2. Cobertura k = 1 frente a k = 2 de A3, pendiente para §4.1 `[AUTOR, 2026-12-17]` |
+| §2.5 ¶10 | H1 | — | met. + lím. | Regla por máscara dicha con palabras; σ_d ≤ m/2. Cobertura k = 1 frente a k = 2 de A3, pendiente para §5 `[AUTOR, 2026-12-17]` |
 | §2.5 ¶11 | H1 | — | met. | Combinación de máscaras fijada antes |
 | §2.5 ¶12 | A1 | — | met. | Regla de A1 dicha con palabras |
 | §2.5 ¶13 | A3 | — | met. | Ganancia estática explicada, umbral de 1.5 y su robustez (P5 `[AUTOR, 2026-11-30]`), k = 2 |
@@ -122,18 +122,23 @@ Verificación de R2 (escaneo del 2026-12-16): ningún párrafo de §3.1–§3.4 
 | §4 ¶7 (I4) | E4x | Tabla 6; §2.6 | **expl.** `[AUTOR, 2026-12-16]` | Sin etiquetas (18-12). Sesgo confirmado con datos nuevos; vínculo con las ganancias menores en las etapas 1 y 3 `[AUTOR, 2026-12-18]`; aritmética del sesgo (0.94 → ≈ 0.64 °C), posterior y registrada en la bitácora; costo mayormente error de nivel |
 | §4 ¶8 (I5) | E3x | Fig. 11 | **expl.** `[AUTOR, 2026-12-16]` | I5 abierta; ρ = +0.50 con intervalo que incluye cero, sin afirmar tendencia. Mecanismo (más potencia, más peso de una ganancia subestimada) y «ninguna máscara nueva sobre 8.4 %, no se llegó a la condición de B» `[AUTOR, 2026-12-18]`; cierre: sesgo confirmado, papel de las máscaras abierto |
 | §4 ¶9 (I6) | — | Rivera 2003, Braun 2002, Rivera 2009, Banerjee 2026; Grote-Ramm 2024, Soto 2026; TCST 2025 | **hip.** | Conectado con el intercambio de §4 ¶5; sin doble condicional; «debería» ser menor el costo para el control `[AUTOR, 2026-12-18]`; precaución del sesgo con «Sin embargo» y límite superior (9 de 10 máscaras); cierre «la prueba que falta» en lazo cerrado. Estudio 2 no anunciado |
-| §4.1 ¶1 | — | — | lím. | Introducción de la subsección |
-| §4.1 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
-| §4.1 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
-| §4.1 L3 | L3, H1x | Figs. 8b y 10b | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
-| §4.1 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
-| §4.1 L5 | L5 | — | lím. (declarado) | — |
-| §4.1 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
-| §4.1 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango. T_amb dentro de cada corrida 0.5–1.5 °C, de los crudos tras 900 s (antes «about 0.5 °C»; corregido el 16-12) |
 
-Verificación de R5: la subsección «Limitations and scope» agrupa L1–L5 y S5.
+## 5. Limitaciones
 
-## 5. Pendiente
+| Párrafo | C# | Ancla / R# | Estatus | Nota |
+| --- | --- | --- | --- | --- |
+| §5 ¶1 | — | — | lím. | Introducción de la sección |
+| §5 L1 | L1 | Zhan 2022 | lím. (declarado) | Incluye H1x y A1x |
+| §5 L2 | L2 | — | lím. (declarado) | Ahora «One campaign and one identification run per branch» (16-12) |
+| §5 L3 | L3, H1x | Figs. 8b y 10b | lím. (**medido**) | Alcance del PAR y de H1x no concluyente; la dispersión entre máscaras domina u_comb (16-12) |
+| §5 L4 | L4 | Roca 2008, Ampuño 2019, Camacho 2024 | lím. (declarado) | — |
+| §5 L5 | L5 | — | lím. (declarado) | — |
+| §5 S5 | S5 | Tabla 3 | lím. (premisa sin respaldo) | Diferencias de reposo y de cableado |
+| §5 otros | — | Tabla S2; Brus 2010, Ampuño 2019, Camacho 2024 | lím. | T_amb, h_i, déficit de energía, retardo constante, b_i, E2, rango. T_amb dentro de cada corrida 0.5–1.5 °C, de los crudos tras 900 s (antes «about 0.5 °C»; corregido el 16-12) |
+
+Verificación de R5: la sección «Limitations and scope», separada de la Discusión el 18-12 a pedido del autor, agrupa L1–L5 y S5.
+
+## 6. Pendiente
 
 | Parte | Responsable | Restricción principal |
 | --- | --- | --- |
