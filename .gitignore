@@ -18,3 +18,6 @@ TReQ Tools*.pdf
 manuscrito/Paper_Loreto_Baima_es.tex
 manuscrito/Paper_Loreto_Baima_es.pdf
 compilacion_codigo/
+
+# Cartas de respuesta a revisores (no versionadas)
+manuscrito/Response_to_reviewers_*.md
