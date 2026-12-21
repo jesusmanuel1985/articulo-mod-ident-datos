@@ -163,6 +163,10 @@ Archivo aparte, `manuscrito/Highlights.txt`, con cinco viñetas de 85 caracteres
 
 Redactado por el autor (436 palabras) y recortado por Claude a su pedido el 18-12: 295 palabras en español y 287 en inglés. Se mantiene la R12: el error de nivel va como «análisis exploratorio». Los límites (corrida única por excitación y banco sin sol real) quedan integrados en la oración final. Correcciones: «descartar los comandos suaves» (antes «abandonarlos», que era ambiguo), FOPDT sin sigla, «exceso tolerado de 0.5 °C», «en ningún caso resultó peor». Falta verificar el límite de palabras de la revista.
 
+## Inicio de párrafos sin etiqueta de afirmación
+
+El 21-12 el autor aprobó que ningún párrafo empiece con el código de una afirmación. El contenido va primero y el código queda en aposición. Son siete párrafos: en §2.5, los de H1, A1, A3 y E1; en §2.6, el de E3x y E4x; en §3.4, el de H1; y en S4, el de A3. Las etiquetas siguen definidas antes de usarse (§2.5 empieza con «The main hypothesis, H1, …»). Solo cambia la redacción, no el contenido.
+
 ## 6. Pendiente
 
 | Parte | Responsable | Restricción principal |
