@@ -204,6 +204,11 @@ Sexta parte (21-12):
 
 - Factor 21 (R2 m8): en §2.3, «about 21 times faster than the 1.8 L/h per second». En el resumen, los highlights, la Discusión y las Conclusiones se mantiene «about twenty».
 - «Patterns» frente a «masks» (R2 m10): sin cambios, por decisión del autor [AUTOR, 2026-12-21]. La Introducción ya hace el puente («the same cloud pattern, called a cloud mask»).
+
+Séptima parte (21-12):
+
+- Intervalo del costo (R2 m5): en la Discusión, 0.37 °C con un intervalo del 95 % de 0.18 a 0.56 °C (*t* de Student sobre las ocho máscaras, con los $d_k$ de `extension.json`). Se declara calculado después de la evaluación y fuera de toda regla. Es aritmética sobre números publicados, que el autor autorizó [AUTOR, 2026-12-21].
+- Nota de la Tabla 4 (R1 menor 6): no se dan intervalos de los parámetros del FOPDT porque ninguna afirmación los usa; entra en A1 y A1x solo por su error de predicción.
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
