@@ -458,22 +458,22 @@ The main hypothesis, H1, is that the bilinear model identified with the smooth c
 \caption{Claims tested, with their status, decision rule and the figure or table that reports the result. $R_p$ is the RMSE$_H$ of the PRBS-branch model, $\bar d$ and $\bar d_1$ are mean paired differences over the replicates of a mask, $u_\mathrm{comb}$ their combined standard uncertainty and $m$ the non-inferiority margin, all defined in Section~\ref{sec:metric}, and the symbols of the extension in Section~\ref{sec:extension}.}
 \label{tab:claims}
 \footnotesize
-\begin{tabular}{@{}lL{4.2cm}L{1.6cm}L{2.8cm}L{1.4cm}@{}}
+\begin{tabular}{@{}lL{3.1cm}L{1.6cm}L{2.3cm}L{1.2cm}L{1.3cm}@{}}
 \toprule
-ID & Statement & Status & Decision rule & Result \\
+ID & Statement & Status & Decision rule & Band coverage & Result \\
 \midrule
-H1 & The bilinear model identified with the smooth flow command predicts $T_4$ 1000~s ahead with an RMSE$_H$ no larger than $\max(1.5 R_p,\, R_p + 0.5~\si{\celsius})$ & Confirmatory & Per mask, supported if $\bar d + u_\mathrm{comb} \le m$; masks combined as in Section~\ref{sec:metric} & Fig.~\ref{fig:c0} \\
-A1 & The bilinear model identified with PRBS predicts $T_4$ 1000~s ahead with a lower RMSE$_H$ than a FOPDT model identified with the same data & Confirmatory & Per mask, supported if $\bar d_1 + u_\mathrm{comb} < 0$ & Fig.~\ref{fig:c1}b \\
-A2 & The smooth command changes by at most 2~L/h per second, has jumps of at least 100~L/h and values within 200--400~L/h & Confirmatory & Checked on the command file & Fig.~\ref{fig:signals}b \\
-A3 & The static power-to-$T_4$ gain decreases with flow rate, with $G(200)/G(400) \ge 1.5$ & Confirmatory & Lower bound of the expanded interval above 1.5 and $G$ decreasing & Fig.~\ref{fig:nl} \\
-E1 & The heat capacities $C_i$ identified in both branches do not differ beyond their uncertainty & Exploratory & 95\% bootstrap intervals overlap & Fig.~\ref{fig:c3} \\
-E2 & The error of the smooth-branch model is larger at low flow rates than at high flow rates & Exploratory & RMSE$_H$ at 200--267~L/h larger than at 333--400~L/h & Section~\ref{sec:c0} \\
+H1 & The bilinear model identified with the smooth flow command predicts $T_4$ 1000~s ahead with an RMSE$_H$ no larger than $\max(1.5 R_p,\, R_p + 0.5~\si{\celsius})$ & Confirmatory & Per mask, supported if $\bar d + u_\mathrm{comb} \le m$; masks combined as in Section~\ref{sec:metric} & $\approx$68\% & Fig.~\ref{fig:c0} \\
+A1 & The bilinear model identified with PRBS predicts $T_4$ 1000~s ahead with a lower RMSE$_H$ than a FOPDT model identified with the same data & Confirmatory & Per mask, supported if $\bar d_1 + u_\mathrm{comb} < 0$ & $\approx$68\% & Fig.~\ref{fig:c1}b \\
+A2 & The smooth command changes by at most 2~L/h per second, has jumps of at least 100~L/h and values within 200--400~L/h & Confirmatory & Checked on the command file & -- & Fig.~\ref{fig:signals}b \\
+A3 & The static power-to-$T_4$ gain decreases with flow rate, with $G(200)/G(400) \ge 1.5$ & Confirmatory & Lower bound of the expanded interval above 1.5 and $G$ decreasing & $\approx$95\% & Fig.~\ref{fig:nl} \\
+E1 & The heat capacities $C_i$ identified in both branches do not differ beyond their uncertainty & Exploratory & 95\% bootstrap intervals overlap & 95\% & Fig.~\ref{fig:c3} \\
+E2 & The error of the smooth-branch model is larger at low flow rates than at high flow rates & Exploratory & RMSE$_H$ at 200--267~L/h larger than at 333--400~L/h & -- & Section~\ref{sec:c0} \\
 \midrule
-\multicolumn{5}{@{}l}{\textit{Extension with eight additional masks}} \\
-H1x & Averaged over new masks of the same procedure, the excess $e_k = d_k - m_k$ of the smooth-branch model over the margin is at most zero & Confirmatory & One-sided 95\% upper bound of the mean of $e_k$ at most zero & Section~\ref{sec:extension_results} \\
-A1x & Averaged over the new masks, the PRBS-branch model predicts with a lower RMSE$_H$ than the FOPDT model & Confirmatory & One-sided 95\% upper bound of the mean of $d_{1,k}$ below zero & Section~\ref{sec:extension_results} \\
-E3x & The excess $e_k$ grows with the fraction of time with the four heaters on & Exploratory & Spearman correlation with its 95\% interval & Section~\ref{sec:extension_results} \\
-E4x & The smooth-branch model underestimates $T_4$ in the new masks & Exploratory & Mean error with its 95\% interval & Section~\ref{sec:extension_results} \\
+\multicolumn{6}{@{}l}{\textit{Extension with eight additional masks}} \\
+H1x & Averaged over new masks of the same procedure, the excess $e_k = d_k - m_k$ of the smooth-branch model over the margin is at most zero & Confirmatory & One-sided 95\% upper bound of the mean of $e_k$ at most zero & 95\% & Section~\ref{sec:extension_results} \\
+A1x & Averaged over the new masks, the PRBS-branch model predicts with a lower RMSE$_H$ than the FOPDT model & Confirmatory & One-sided 95\% upper bound of the mean of $d_{1,k}$ below zero & 95\% & Section~\ref{sec:extension_results} \\
+E3x & The excess $e_k$ grows with the fraction of time with the four heaters on & Exploratory & Spearman correlation with its 95\% interval & 95\% & Section~\ref{sec:extension_results} \\
+E4x & The smooth-branch model underestimates $T_4$ in the new masks & Exploratory & Mean error with its 95\% interval & 95\% & Section~\ref{sec:extension_results} \\
 \bottomrule
 \end{tabular}
 \par\smallskip
@@ -495,7 +495,7 @@ where $u_A$ is the spread between replicates and $u_B$ accounts for a possible c
 
 The main hypothesis is a non-inferiority claim. It does not require the smooth-branch model to predict as well as the PRBS-branch model, only not worse than it beyond a margin fixed in advance. The margin is $M = \max(1.5\,R_p,\, R_p + 0.5~\si{\celsius})$, so the allowed excess is $m = M - R_p$. The relative term allows the smooth-branch model to be up to 50\% worse, a degradation judged acceptable for a model used by a predictive controller, because its feedback corrects slow level errors. The absolute floor of 0.5~\si{\celsius} keeps the margin above the noise of the experiment when the reference is very good. It is about three times the sensor accuracy and four times the repeatability of $T_4$ measured in the pilot. Because the margin takes the larger of the two terms, the floor sets it whenever $R_p$ is below 1~\si{\celsius}, and it then tolerates a relative degradation above 50\%.
 
-In each mask, the rule compares the mean difference $\bar d$ with the allowed excess $m$, taking its uncertainty into account. H1 is supported if $\bar d + u_\mathrm{comb} \le m$, that is, if the smooth-branch model stays within the margin even on the unfavorable side of the uncertainty. It is refuted if $\bar d - u_\mathrm{comb} > m$, that is, if it falls outside even on the favorable side. Between these two cases it is inconclusive. Before this rule is applied, the replicates must agree well enough. If $\sigma_d > m/2$, H1 is inconclusive in that mask, because the replicates disagree too much to decide. Below this limit, $u_A = \sigma_d/\sqrt 3$ is less than a third of $m$.
+In each mask, the rule compares the mean difference $\bar d$ with the allowed excess $m$, taking its uncertainty into account. H1 is supported if $\bar d + u_\mathrm{comb} \le m$, that is, if the smooth-branch model stays within the margin even on the unfavorable side of the uncertainty. It is refuted if $\bar d - u_\mathrm{comb} > m$, that is, if it falls outside even on the favorable side. Between these two cases it is inconclusive. Before this rule is applied, the replicates must agree well enough. If $\sigma_d > m/2$, H1 is inconclusive in that mask, because the replicates disagree too much to decide. Below this limit, $u_A = \sigma_d/\sqrt 3$ is less than a third of $m$. The band of one standard uncertainty, close to 68\%, was set together with the number of replicates. With three replicates and the largest spread admitted, a 95\% band would be wider than the margin, and the rule could almost never support the hypothesis. Section~\ref{sec:discussion} discusses how the outcome would change with that band.
 
 Each mask is evaluated separately, because the outcome may depend on the sequence of clouds. If H1 is supported in both masks, it is supported, and if it is refuted in both, it is refuted. If it is supported in one mask only, it is partially supported, restricted to that mask. If it is refuted in one mask and inconclusive in the other, or inconclusive in both, it is inconclusive. This combination, including the partial outcome, was fixed before any data were acquired, so a split result is reported as such and not averaged.
 

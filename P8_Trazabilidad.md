@@ -188,6 +188,11 @@ Tercera parte (21-12):
 
 - Intervalo de E4x (R2 m6): §2.6 indica que es *t* de Student sobre las ocho máscaras, como en `evaluar_extension.py`.
 - El 0.64 (R1 3.7): la Discusión da la fórmula $\sqrt{\mathrm{RMSE}_H^2-\bar e_s^2}$ por máscara, promediada sobre las ocho (0.639). El 0.72 del revisor junta todas las máscaras antes de calcular.
+
+Cuarta parte (21-12), banda del 68 % (R1 3.2, R2 M3 y m4):
+
+- Opción A, elegida por el autor: en §2.5, la banda de una incertidumbre estándar se fijó junto con el número de réplicas. Con tres réplicas y la mayor dispersión admitida ($u_\mathrm{comb} = 0.23$ °C, según P5 §5.2), una banda del 95 % sería más ancha que el margen: con $t_{0.95,2} = 2.92$ da 0.67 °C, y con $k = 2$ da 0.46 °C. El autor confirmó que ese fue el motivo [AUTOR, 2026-12-21].
+- Tabla 1: nueva columna «Band coverage» (≈68 % para H1 y A1; ≈95 % para A3; 95 % para E1 y la extensión; «--» para A2 y E2).
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
