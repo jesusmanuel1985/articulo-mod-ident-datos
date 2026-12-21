@@ -199,6 +199,11 @@ Quinta parte (21-12), en la Discusión:
 - $g_2$ (R1 3.5): el error de escala del circuito 2 podría explicar que $g_2$ quede cerca de 1.0, con intervalos por encima de 1.
 - Offsets (R2 M5): la PRBS pasó la mitad del tiempo a 200 L/h y la suave cerca de un cuarto. Son cifras descriptivas de `comando_IP.csv` (50.5 % a 200 L/h) y `comando_IS.csv` (25.3 % a 225 L/h o menos), calculadas después de los datos, y el autor decidió mantenerlas [AUTOR, 2026-12-21]. El cierre del párrafo pasa a «Except for that difference in the offsets…».
 - Protocolo del FOPDT (R2 M6): parte de la ventaja de A1 podría venir de que el bilineal parte de las cuatro temperaturas medidas y el FOPDT solo de $T_4$.
+
+Sexta parte (21-12):
+
+- Factor 21 (R2 m8): en §2.3, «about 21 times faster than the 1.8 L/h per second». En el resumen, los highlights, la Discusión y las Conclusiones se mantiene «about twenty».
+- «Patterns» frente a «masks» (R2 m10): sin cambios, por decisión del autor [AUTOR, 2026-12-21]. La Introducción ya hace el puente («the same cloud pattern, called a cloud mask»).
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
