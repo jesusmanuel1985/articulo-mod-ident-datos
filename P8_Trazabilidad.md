@@ -193,6 +193,12 @@ Cuarta parte (21-12), banda del 68 % (R1 3.2, R2 M3 y m4):
 
 - Opción A, elegida por el autor: en §2.5, la banda de una incertidumbre estándar se fijó junto con el número de réplicas. Con tres réplicas y la mayor dispersión admitida ($u_\mathrm{comb} = 0.23$ °C, según P5 §5.2), una banda del 95 % sería más ancha que el margen: con $t_{0.95,2} = 2.92$ da 0.67 °C, y con $k = 2$ da 0.46 °C. El autor confirmó que ese fue el motivo [AUTOR, 2026-12-21].
 - Tabla 1: nueva columna «Band coverage» (≈68 % para H1 y A1; ≈95 % para A3; 95 % para E1 y la extensión; «--» para A2 y E2).
+
+Quinta parte (21-12), en la Discusión:
+
+- $g_2$ (R1 3.5): el error de escala del circuito 2 podría explicar que $g_2$ quede cerca de 1.0, con intervalos por encima de 1.
+- Offsets (R2 M5): la PRBS pasó la mitad del tiempo a 200 L/h y la suave cerca de un cuarto. Son cifras descriptivas de `comando_IP.csv` (50.5 % a 200 L/h) y `comando_IS.csv` (25.3 % a 225 L/h o menos), calculadas después de los datos, y el autor decidió mantenerlas [AUTOR, 2026-12-21]. El cierre del párrafo pasa a «Except for that difference in the offsets…».
+- Protocolo del FOPDT (R2 M6): parte de la ventaja de A1 podría venir de que el bilineal parte de las cuatro temperaturas medidas y el FOPDT solo de $T_4$.
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
