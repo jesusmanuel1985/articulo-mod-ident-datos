@@ -167,6 +167,13 @@ Redactado por el autor (436 palabras) y recortado por Claude a su pedido el 18-1
 
 El 21-12 el autor aprobó que ningún párrafo empiece con el código de una afirmación. El contenido va primero y el código queda en aposición. Son siete párrafos: en §2.5, los de H1, A1, A3 y E1; en §2.6, el de E3x y E4x; en §3.4, el de H1; y en S4, el de A3. Las etiquetas siguen definidas antes de usarse (§2.5 empieza con «The main hypothesis, H1, …»). Solo cambia la redacción, no el contenido.
 
+## Respuesta a la revisión simulada (21-12)
+
+El autor recibió dos informes de revisión y aprobó tratarlos por partes. Primera parte:
+
+- «In no case did the smooth model turn out worse», en el resumen y las conclusiones, pasa a «In no case did the rule conclude that the smooth model was worse, although its error was larger in nine of the ten patterns/masks» (R2 M1, R1 menor 18). La cifra sale de la Tabla 6: $d>0$ en B, en C y en siete de las ocho máscaras de la extensión, todas salvo H. El resumen en inglés queda en 301 palabras.
+- $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
+
 ## 6. Pendiente
 
 | Parte | Responsable | Restricción principal |
