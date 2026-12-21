@@ -209,6 +209,12 @@ Séptima parte (21-12):
 
 - Intervalo del costo (R2 m5): en la Discusión, 0.37 °C con un intervalo del 95 % de 0.18 a 0.56 °C (*t* de Student sobre las ocho máscaras, con los $d_k$ de `extension.json`). Se declara calculado después de la evaluación y fuera de toda regla. Es aritmética sobre números publicados, que el autor autorizó [AUTOR, 2026-12-21].
 - Nota de la Tabla 4 (R1 menor 6): no se dan intervalos de los parámetros del FOPDT porque ninguna afirmación los usa; entra en A1 y A1x solo por su error de predicción.
+
+Octava parte (21-12), flujo de la Discusión. Se volvió a correr el análisis del documento, con resultados en el scratchpad y sin reemplazar `analisis_documento/resultados/`. Las transiciones débiles son las mismas del 18-12, pero los párrafos del costo y de las simplificaciones habían quedado como los más largos del cuerpo. Cambios:
+
+- Las oraciones del 50 % y del piso pasan del párrafo del costo al de las bandas, con «The outcome also depends on the margin» y con «the error of the smooth model» en lugar de «the cost».
+- El párrafo de las simplificaciones se divide en dos: retardo y offsets, por un lado, y pérdidas, escala y $g_2$, por otro, con el conector «Another common simplification is that…».
+- La hoja de ruta de la Introducción agrega «together with its limitations».
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
