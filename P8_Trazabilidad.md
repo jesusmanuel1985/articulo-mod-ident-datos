@@ -215,6 +215,13 @@ Octava parte (21-12), flujo de la Discusión. Se volvió a correr el análisis d
 - Las oraciones del 50 % y del piso pasan del párrafo del costo al de las bandas, con «The outcome also depends on the margin» y con «the error of the smooth model» en lugar de «the cost».
 - El párrafo de las simplificaciones se divide en dos: retardo y offsets, por un lado, y pérdidas, escala y $g_2$, por otro, con el conector «Another common simplification is that…».
 - La hoja de ruta de la Introducción agrega «together with its limitations».
+
+Segunda ronda de la revisión simulada (21-12). Los dos revisores recomiendan aceptar con correcciones menores, y lo único que bloquea es *Data availability* (falta el DOI). Cambios:
+
+- Fracciones del párrafo de los offsets, con el mismo umbral (R2 N2): «half of its time at 225 L/h or less, all of it at 200 L/h, and the smooth run about a quarter» (50.5 % y 25.3 %).
+- Pie de la Tabla 4: $\bar T_4 = 27.34$ °C (R1 3).
+
+Los demás avisos de notación ($\hat d$, $n_\mathrm{comb}$, $\tilde e$, $d_t$, $T_A$, $s(T_k)$, $R_\rho$) se revisaron en el fuente y en el PDF renderizado, y están correctos: son artefactos de la extracción de texto que hicieron los revisores. N3 (alcance del caudal en las Conclusiones) no se agrega, por decisión del autor [AUTOR, 2026-12-21].
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente

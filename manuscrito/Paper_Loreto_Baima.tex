@@ -602,7 +602,7 @@ Stage $i$ & $C_i$ (kJ/K) & $g_i$ & $C_i$ (kJ/K) & $g_i$ \\
 
 \begin{table}[htbp]
 \centering
-\caption{Parameters of the frozen FOPDT model identified with the PRBS data, in deviation from the operating point of the PRBS run (303.8~L/h, $T_4 = 27.34$~\si{\celsius}).}
+\caption{Parameters of the frozen FOPDT model identified with the PRBS data, in deviation from the operating point of the PRBS run (303.8~L/h, $\bar T_4 = 27.34$~\si{\celsius}).}
 \label{tab:s-fopdt}
 \footnotesize
 \begin{tabular}{lrrr}
@@ -769,7 +769,7 @@ After the first evaluation, two explanations emerged of where that cost comes fr
 
 The second explanation concerns the masks. Mask B kept the four heaters on for 13\% of the time, against 2\% for mask C. With more power, an underestimated gain weighs more, so the smooth model could depart further from the PRBS one as that fraction grows. Over the new masks this relation was positive, with a Spearman correlation of $+0.50$, but its interval included zero, so the relation cannot be claimed to exist. In addition, no new mask exceeded 8.4\%, so the extension did not reach the condition of mask B. Thus, the bias was confirmed with new data, while the role of the masks could not be established.
 
-Both explanations are limited by resting on a model with simplifications common to the two branches. The model uses a single constant delay, whereas the apparent delay of collector fields changes with flow rate \citep{Brus2010,Ampuno2019,Camacho2024}. The sensor offsets $b_i$ were fixed as constants, although they are 0.4 to 1.0~\si{\celsius} smaller at 200~L/h than at 300 and 400~L/h. This simplification is common to the two branches, but the PRBS run spent half of its time at 200~L/h and the smooth run about a quarter. The error of the offsets could thus affect their estimates differently and explain part of the bias.
+Both explanations are limited by resting on a model with simplifications common to the two branches. The model uses a single constant delay, whereas the apparent delay of collector fields changes with flow rate \citep{Brus2010,Ampuno2019,Camacho2024}. The sensor offsets $b_i$ were fixed as constants, although they are 0.4 to 1.0~\si{\celsius} smaller at 200~L/h than at 300 and 400~L/h. This simplification is common to the two branches, but the PRBS run spent half of its time at 225~L/h or less, all of it at 200~L/h, and the smooth run about a quarter. The error of the offsets could thus affect their estimates differently and explain part of the bias.
 
 Another common simplification is that losses to the ambient were not identifiable, because their coefficients $h_i$ reached zero in both branches, so the energy deficit ended up in the gains $g_i$. The measured static gains were 86 to 91\% of the lossless values, as Supplementary Table~\ref{tab:s-energy} details, and the cause of that deficit is not established. The gains $g_i$ also absorb any constant scale error in the power, which could reach about 9\% in the circuit of heater 2 because the reference meters are not certified. That error could explain why $g_2$ ended up close to 1.0 in both branches, with intervals that exceed 1, although losses should keep it below 1. The $g_i$ are therefore not pure power gains, which should be kept in mind when reading the bias explanation. Except for that difference in the offsets, these simplifications are the same in the two bilinear models and favor neither branch.
 
