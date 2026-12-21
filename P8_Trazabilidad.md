@@ -172,6 +172,17 @@ El 21-12 el autor aprobó que ningún párrafo empiece con el código de una afi
 El autor recibió dos informes de revisión y aprobó tratarlos por partes. Primera parte:
 
 - «In no case did the smooth model turn out worse», en el resumen y las conclusiones, pasa a «In no case did the rule conclude that the smooth model was worse, although its error was larger in nine of the ten patterns/masks» (R2 M1, R1 menor 18). La cifra sale de la Tabla 6: $d>0$ en B, en C y en siete de las ocho máscaras de la extensión, todas salvo H. El resumen en inglés queda en 301 palabras.
+
+Segunda parte (21-12):
+
+- Numeración de tablas (R2 m1): el `longtable` de la nomenclatura consumía el contador, así que se agregó `\addtocounter{table}{-1}`. Las tablas van ahora de la 1 a la 5.
+- Pie de la Tabla 3, parámetros bilineales (R2 m3): los intervalos no incluyen la incertidumbre del retardo.
+- Margen relativo frente al piso (R1 3.1):
+  - §2.5: el piso fija el margen siempre que $R_p < 1$ °C, y tolera entonces más del 50 %.
+  - §3.4: el error es un 83 % mayor en B y un 53 % mayor en C.
+  - §3.5: un 65 % mayor en la extensión.
+  - Discusión: los veredictos dependieron del piso, que se fijó por el ruido y no por su efecto en el control.
+  - Son cocientes de los RMSE publicados; no hay análisis nuevo.
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
