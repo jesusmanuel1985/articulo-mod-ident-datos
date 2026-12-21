@@ -797,7 +797,7 @@ During the preparation of this work the authors used Claude (Anthropic) in order
 
 \section*{CRediT authorship contribution statement}
 % [Roles definidos por el autor, 18-12]
-\textbf{Loreto Baima:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization. \textbf{Jes\'us Garc\'ia:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization, Supervision, Project administration, Funding acquisition. \textbf{Rub\'en Ar\'evalo:} Formal analysis, Resources, Writing -- original draft, Writing -- review \& editing. \textbf{Rodrigo Barraza:} Formal analysis, Resources, Writing -- original draft, Writing -- review \& editing, Funding acquisition. \textbf{Yen Chean Soo Too:} Formal analysis, Writing -- original draft, Writing -- review \& editing.
+\textbf{Loreto Baima:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Data curation, Writing -- original draft, Visualization. \textbf{Jes\'us Garc\'ia:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Resources, Data curation, Writing -- original draft, Writing -- review \& editing, Visualization, Supervision, Project administration, Funding acquisition. \textbf{Rub\'en Ar\'evalo:} Formal analysis, Writing -- original draft, Writing -- review \& editing. \textbf{Rodrigo Barraza:} Formal analysis, Writing -- original draft, Writing -- review \& editing, Funding acquisition. \textbf{Yen Chean Soo Too:} Formal analysis, Writing -- original draft, Writing -- review \& editing.
 
 \section*{Funding}
 % [Texto del autor, 18-12]
@@ -808,7 +808,7 @@ The authors would like to sincerely thank the Fondecyt Initiation program (Proje
 The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
 
 \section*{Data availability}
-% Pendiente al elegir revista: repositorio con DOI (crudos con SHA-256, scripts congelados, resultados, P5 con historial).
+The data and code that support this study are openly available in Mendeley Data at \url{https://doi.org/10.17632/x58k9jmm5p.1}. The package contains the raw data of all campaign runs, valid and invalid, the frozen design documents, the frozen models, the analysis scripts and their results, the campaign log and the SHA-256 checksums of all files, including those listed in Supplementary Table~\ref{tab:s-prereg}.
 
 \bibliography{references}
 
@@ -1007,7 +1007,7 @@ Measured over lossless static gain & 0.86 & 0.90 & 0.91 \\
 
 \begin{table}[htbp]
 \centering
-\caption{Timeline of the pre-specified design: frozen versions of the experimental design, with the campaign data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents; commits refer to the project repository.}
+\caption{Timeline of the pre-specified design: frozen versions of the experimental design, with the campaign data that existed when each version was frozen. SHA-256 prefixes identify the frozen documents, scripts and models, which are included in the data package.}
 \label{tab:s-prereg}
 \scriptsize
 \begin{tabular}{@{}L{0.9cm}L{2.4cm}L{4.0cm}L{3.3cm}@{}}
@@ -1036,7 +1036,7 @@ Date & Version & Main change & Campaign data existing \\
 \bottomrule
 \end{tabular}
 \par\smallskip
-\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; VD to VL, extension runs with masks D to L; r, replicate. Versions v1--v1.2 predate the version-control history (first commit 13 Nov); their dates come from the design document. From v1.3 onward each version has a dated commit.
+\raggedright\footnotesize Run codes: K, daily current check; NL200, NL300 and NL400, fixed-flow runs; IS and IP, smooth and PRBS identification runs; VB and VC, validation runs with masks B and C; VD to VL, extension runs with masks D to L; r, replicate. The dates of versions v1 to v1.2 come from the design document itself, and those of later versions from the version-control history of the project, which is not public. Each fingerprint in the table can be checked against the files of the data package.
 % Fuente: P5_Diseno.md y P5_Extension_Diseno.md (historial), estado.json (versiones_previas, P5X_congelada, SHA-256) y bitácora (10-12 a 16-12).
 \end{table}
 

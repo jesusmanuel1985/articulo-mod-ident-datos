@@ -222,6 +222,13 @@ Segunda ronda de la revisión simulada (21-12). Los dos revisores recomiendan ac
 - Pie de la Tabla 4: $\bar T_4 = 27.34$ °C (R1 3).
 
 Los demás avisos de notación ($\hat d$, $n_\mathrm{comb}$, $\tilde e$, $d_t$, $T_A$, $s(T_k)$, $R_\rho$) se revisaron en el fuente y en el PDF renderizado, y están correctos: son artefactos de la extracción de texto que hicieron los revisores. N3 (alcance del caudal en las Conclusiones) no se agrega, por decisión del autor [AUTOR, 2026-12-21].
+
+## Disponibilidad de datos y CRediT (21-12)
+
+- **Paquete en Mendeley Data**, por decisión del autor [AUTOR, 2026-12-21]. DOI reservado 10.17632/x58k9jmm5p.1 (V1, en borrador). Autores del conjunto de datos: Loreto Baima y Jesús García. Yen Chean Soo Too queda fuera por la sensibilidad de CSIRO sobre datos. Arévalo y Barraza quedan fuera porque no generaron ni curaron los datos.
+- **Data availability:** texto con el DOI y el contenido del paquete, incluidas las huellas de la Tabla S4.
+- **Tabla S4:** el pie y la nota ya no remiten a commits del repositorio, que no es público. Las huellas se comprueban con el paquete, y se aclara de dónde vienen las fechas.
+- **CRediT:** se quitó *Resources* a Arévalo y a Barraza. El autor lo había puesto por el tiempo que invirtieron, y CRediT reserva ese rol para aportes materiales [AUTOR, 2026-12-21].
 - $T_\mathrm{amb}$: como todas las $h_i$ quedaron en cero, no influye en las predicciones del bilineal (R1 3.4). Se corrige «dos entradas medidas» por $T_0$ en §2.2, en el primer párrafo de la Discusión y en S2.
 
 ## 6. Pendiente
