@@ -239,3 +239,12 @@ Los demás avisos de notación ($\hat d$, $n_\mathrm{comb}$, $\tilde e$, $d_t$, 
 | Conclusiones | Autor | Solo H0 mediante H1 y H1x y sus apoyos (R7) |
 | §2.8 Pre-especificación y desviaciones | Autor | **Omitida** por decisión del autor (17-12); su contenido quedó en §2.5, §2.6, §2.7, Tabla 2 (desviación 4 completada) y Tabla S3 |
 | Filas de esas partes en esta tabla | Claude, al recibir el texto | — |
+
+## Medición de T1 (22-12)
+
+Otro agente informó que la medición de $T_1$ responde lento. Se verificó con los ensayos a caudal fijo de la campaña: t63 de $T_1$ entre 118 y 175 s, frente a 54 a 98 s de $T_2$, aguas abajo; en NL300, $T_1$ sube 2.65 °C y $T_2 - T_1$ sube 4.39 °C. Son cifras descriptivas, calculadas después de la evaluación. El costo de `estimar_modelos.py` incluye $T_1$ con igual peso. Cambios en la Discusión, aprobados por el autor [AUTOR, 2026-12-22]:
+
+- Simplificaciones: la medición de $T_1$ es otra posible fuente del sesgo, sin afirmar la causa; explica también $g_2 > 1$ y que $g_1$ sea el menor de los cuatro; el cierre menciona los offsets y $T_1$.
+- Capacidades térmicas: la concordancia vale como propiedad física solo para $C_3$ y $C_4$.
+- No se vuelven a estimar los modelos sin $T_1$, por coherencia con la respuesta a los revisores (sin análisis de predicción post hoc).
+
