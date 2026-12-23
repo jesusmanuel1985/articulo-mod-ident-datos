@@ -1,6 +1,6 @@
 # Informe de análisis: `Paper_Loreto_Baima.tex`
 
-91 párrafos de prosa, 10207 palabras, 18 secciones analizadas. Todas las métricas son indicadores para orientar la revisión, no veredictos: cada hallazgo debe confirmarse leyendo el pasaje.
+91 párrafos de prosa, 10368 palabras, 18 secciones analizadas. Todas las métricas son indicadores para orientar la revisión, no veredictos: cada hallazgo debe confirmarse leyendo el pasaje.
 
 ## 1. Estructura y cohesión (figuras 1 a 5)
 
@@ -10,9 +10,9 @@
 |---|---|---|---|---|
 | Resumen | 305 | 3 % | — | 0 |
 | 1 | 950 | 9 % | 0.30 | 23 |
-| 2 | 4390 | 43 % | 0.13 | 11 |
+| 2 | 4390 | 42 % | 0.14 | 11 |
 | 3 | 2054 | 20 % | 0.23 | 0 |
-| 4 | 2080 | 20 % | 0.19 | 23 |
+| 4 | 2241 | 22 % | 0.19 | 23 |
 | 5 | 428 | 4 % | 0.39 | 0 |
 
 
@@ -21,19 +21,18 @@
 - Similitud resumen ↔ conclusiones: **0.62**.
 - Similitud resultados ↔ introducción: **0.08**.
 - Coherencia local media entre párrafos consecutivos: 0.32. Transiciones más débiles dentro de una misma sección:
-  - p21→p22 (sección 2.2, sim = -0.18): «The two identification branches move the flow in the same range, from 200 to 400 L/h, with the same cloud mask…»
-  - p44→p45 (sección 2.5, sim = -0.03): «All rules were fixed in the design, before the data they apply to were acquired, and Supplementary Table 0 doc…»
+  - p21→p22 (sección 2.2, sim = -0.17): «The two identification branches move the flow in the same range, from 200 to 400 L/h, with the same cloud mask…»
+  - p44→p45 (sección 2.5, sim = -0.04): «All rules were fixed in the design, before the data they apply to were acquired, and Supplementary Table 0 doc…»
   - p8→p9 (sección 2, sim = -0.02): «The test bench uses water as the heat transfer fluid and consists of four FP3.0E flat-plate collectors connect…»
-  - p78→p79 (sección 4, sim = 0.05): «The durations of the protocol are also common to the two branches. The initial discard, the 1000 s horizon and…»
-  - p48→p49 (sección 2.6, sim = 0.05): «For each new mask, the excess of the smooth-branch model over the margin is, with and computed as for H1. A ne…»
+  - p52→p53 (sección 2.7, sim = 0.05): «The comparison between the branches is only fair if the flow command is the only thing that distinguishes them…»
+  - p78→p79 (sección 4, sim = 0.06): «The durations of the protocol are also common to the two branches. The initial discard, the 1000 s horizon and…»
 
 **Red de conceptos** (modularidad Q = 0.31):
-- C1: cloud mask, prediction error, non-inferiority margin, mask b, smooth branch model, replicate, difference, extension, fig, interval
-- C2: model, flow rate, PRBS, smooth command, branch, bilinear model, FOPDT model, plant, gain, l h
-- C3: heater, run, test bench, collector/stage, heater power, campaign
-- C4: datum, rule, hypothesis, outcome, test, band
-- C5: cost, level error
-- Conceptos puente (mayor intermediación): cloud mask (0.65), model (0.18), flow rate (0.14), heater (0.10), prediction error (0.06).
+- C1: cloud mask, prediction error, non-inferiority margin, smooth branch model, mask b, replicate, extension, difference, fig, level error
+- C2: model, flow rate, PRBS, smooth command, branch, FOPDT model, bilinear model, plant, gain, l h
+- C3: datum, rule, hypothesis, outcome, test, band
+- C4: run, heater, test bench, collector/stage, heater power, campaign
+- Conceptos puente (mayor intermediación): cloud mask (0.66), model (0.18), flow rate (0.14), heater (0.09), prediction error (0.06).
 - Conceptos periféricos (una sola conexión; revisar si alguno es central para el argumento): input.
 - En el resumen pero no en las conclusiones: heater, replicate, collector/stage, extension, cloud.
 - Conceptos que desaparecen durante varias secciones y reaparecen: cost.
@@ -41,7 +40,7 @@
 **Referencias cruzadas:**
 - Etiquetas nunca referenciadas: ninguna.
 - Referencias a etiquetas inexistentes: ninguna.
-- Referencias hacia adelante fuera de la introducción: 2 → tab:claims (definida en 2.5); 2 → tab:claims (definida en 2.5); 2 → tab:s-prereg (definida en S6. Robustness log); 2 → tab:claims (definida en 2.5); 2.2 → tab:s-energy (definida en S6. Robustness log); 2.4 → tab:robustness (definida en S6. Robustness log); 2.5 → fig:c0 (definida en 3.4); 2.5 → fig:c1 (definida en 3.3); 2.5 → fig:nl (definida en 3.1); 2.5 → fig:c3 (definida en 3.2); 2.5 → fig:c1 (definida en 3.3); 2.5 → tab:s-prereg (definida en S6. Robustness log); 2.6 → fig:s-masks (definida en S6. Robustness log); 2.6 → tab:robustness (definida en S6. Robustness log); 3.3 → tab:rmse (definida en 3.4); 4 → tab:s-energy (definida en S6. Robustness log); S1. Test bench det → tab:s-k (definida en S6. Robustness log); S1. Test bench det → tab:robustness (definida en S6. Robustness log); S3. Protocol detai → tab:robustness (definida en S6. Robustness log); S5. Extension deta → fig:s-masks (definida en S6. Robustness log); S5. Extension deta → tab:robustness (definida en S6. Robustness log).
+- Referencias hacia adelante fuera de la introducción: 2 → tab:claims (definida en 2.5); 2 → tab:claims (definida en 2.5); 2 → tab:s-prereg (definida en S6. Robustness log); 2 → tab:claims (definida en 2.5); 2.2 → tab:s-energy (definida en S6. Robustness log); 2.4 → tab:robustness (definida en S6. Robustness log); 2.5 → fig:c0 (definida en 3.4); 2.5 → fig:c1 (definida en 3.3); 2.5 → fig:nl (definida en 3.1); 2.5 → fig:c3 (definida en 3.2); 2.5 → fig:c1 (definida en 3.3); 2.5 → tab:s-prereg (definida en S6. Robustness log); 2.6 → fig:s-masks (definida en S6. Robustness log); 2.6 → tab:robustness (definida en S6. Robustness log); 3.3 → tab:rmse (definida en 3.4); 4 → tab:s-energy (definida en S6. Robustness log); Data availability → tab:s-prereg (definida en S6. Robustness log); S1. Test bench det → tab:s-k (definida en S6. Robustness log); S1. Test bench det → tab:robustness (definida en S6. Robustness log); S3. Protocol detai → tab:robustness (definida en S6. Robustness log); S5. Extension deta → fig:s-masks (definida en S6. Robustness log); S5. Extension deta → tab:robustness (definida en S6. Robustness log).
 - Secciones de resultados/conclusiones sin citas bibliográficas: 3, 5 (la discusión no se contrasta con la literatura).
 
 ![](fig01_red_conceptos.png)
@@ -105,7 +104,7 @@ Algunas diferencias pueden ser intencionales (dos símbolos distintos, o un adje
 
 | Tema (términos clave) | Nº | Secciones | ¿En conclusiones? |
 |---|---|---|---|
-| mask, isolate, cause | 2 | 2, 4 | sí |
+| mask, isolate, new | 2 | 2, 4 | sí |
 | open, remain, smoothly | 2 | 4, 5 | sí |
 | bounded, partial, outcome | 1 | 4 | sí |
 
@@ -162,6 +161,7 @@ Algunas diferencias pueden ser intencionales (dos símbolos distintos, o un adje
 | 4 | 3× | coincidencia solo numérica | The dwell times are random, from 300 to 900 s, for the same reason as  (300 → 900 = 3.0) | What the smooth command loses is precision, because those intervals are about three times … |
 | 4 | 13% | no reproducida | — | Mask B kept the four heaters on for 13% of the time, against 2% for mask C. With more powe… |
 | 4 | 2% | no reproducida | — | Mask B kept the four heaters on for 13% of the time, against 2% for mask C. With more powe… |
+| 4 | 63% | coincidencia solo numérica | 2.72 (12 → 19.8 = 65.0) | took 118 to 175 s to cover 63% of its rise, against 54 to 98 s for, and it rose less than.… |
 | 4 | 91% | coincidencia solo numérica | Both successive drops exceed twice their uncertainty, 1.31 against 0.1 (1.31 → 0.1 = 92.4) | The measured static gains were 86 to 91% of the lossless values, as Supplementary Table 0 … |
 
 
